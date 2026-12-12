@@ -1,1 +1,72 @@
-{"updated":"2026-12-12 12:07 UTC","shows":[{"id":"hardfork","name":"Hard Fork","by":"The New York Times","zh":"AI 與科技新聞","apple":"1528594034"},{"id":"scaling","name":"Scaling Laws","by":"Lawfare × UT Austin","zh":"AI 與法律","apple":"1607949880"},{"id":"fcm","name":"Financial Crime Matters","by":"ACAMS","zh":"洗錢防制／金融犯罪","apple":"1456666158"},{"id":"lawnext","name":"LawNext","by":"Robert Ambrogi","zh":"法律科技","apple":"1408859036"},{"id":"ltw","name":"Legaltech Week","by":"LawNext Media","zh":"法律科技週報","apple":"1505615678"},{"id":"ipf","name":"IP Fridays","by":"Rolf Claessen & Ken Suzan","zh":"智慧財產權","apple":"872589233"}],"episodes":[{"eid":"5405de48c1","show":"hardfork","title":"The Chips at the Center of Everything","title_zh":"晶片是一切的中心","date":"2026-12-11","total":3484.7,"cut":false,"n":551,"nv":18},{"eid":"b7acd42eff","show":"fcm","title":"Countering Terror and Terror Finance, with the FBI’s Myron Byrd","title_zh":"與聯邦調查局 (FBI) 邁倫伯德 (Myron Byrd) 一起打擊恐怖主義和恐怖金融","date":"2026-12-10","total":1033.5,"cut":false,"n":146,"nv":18},{"eid":"ba76bf23ca","show":"scaling","title":"Live at ASU Law with Dr. Nathan Johnson on Energy Abundance","title_zh":"在亞利桑那州立大學法學院與內森·約翰遜博士一起探討能源豐富度","date":"2026-12-08","total":3683.7,"cut":false,"n":540,"nv":18},{"eid":"9409c58002","show":"lawnext","title":"Jason Boehmig on Building AGI for Law at OpenAI","title_zh":"Jason Boehmig 在 OpenAI 上談論為法律構建 AGI","date":"2026-12-08","total":3310.3,"cut":false,"n":485,"nv":15},{"eid":"b63a95f8d0","show":"ltw","title":"11/20/2026: How AI Output is Being Tagged, Baker McKenzie considers ditching billable hour, and more","title_zh":"2026 年 11 月 20 日：如何標記人工智慧輸出、貝克麥堅時 (Baker McKenzie) 考慮放棄按小時計費等","date":"2026-12-08","total":3591.4,"cut":false,"n":594,"nv":17},{"eid":"923354e72c","show":"hardfork","title":"Can A.I. Help You Get a Second Date?","title_zh":"人工智慧可以嗎？幫助你獲得第二次約會？","date":"2026-12-04","total":3831.5,"cut":false,"n":724,"nv":17},{"eid":"6bb3fa207e","show":"scaling","title":"Covering AI: How Journalists Contribute to Accountability with Rocket Drew and Jared Perlo","title_zh":"報導人工智慧：記者如何與 Rocket Drew 和 Jared Perlo 一起為問責做出貢獻","date":"2026-12-01","total":2926.5,"cut":false,"n":504,"nv":17},{"eid":"146ec9591a","show":"ipf","title":"Interview With Dr. Jörg Thomaier, former Chief IP Counsel of Bayer – the View From the Buyer’s Chair – Portfolios in Motion – the UPC: Speed Changes Everything – When Chemistry Meets Electrons and Software – Doing More With Less – IP Fridays Podcast – Episode 181","title_zh":"採訪拜耳前首席知識產權顧問 Jörg Thomaier 博士 – 買方主席的觀點 – 動態組合 – UPC：速度改變一切 – 當化學遇到電子和軟體時 – 用更少的錢做更多的事 – IP Fridays 播客 – 第 181 集","date":"2026-11-27","total":5013.4,"cut":false,"n":813,"nv":17},{"eid":"540a0b69c8","show":"fcm","title":"Fighting Fraudsters with Deep Fakes, with Sandeep Abraham","title_zh":"與桑迪普·亞伯拉罕 (Sandeep Abraham) 一起打擊深度造假的詐欺者","date":"2026-11-20","total":1535.6,"cut":false,"n":250,"nv":14},{"eid":"42d6282a40","show":"ltw","title":"11/13/2026: Legaltech Hub CEO steps down, Microsoft 364, and more","title_zh":"2026 年 11 月 13 日：Legaltech Hub 執行長辭職、Microsoft 364 等","date":"2026-11-16","total":3573.3,"cut":false,"n":593,"nv":18},{"eid":"1bb7eae553","show":"ipf","title":"Interview With Angela Dunning, who defends Midjourney and Meta, explains where AI copyright litigation in the US stands and where it is heading – IP Fridays – Episode 180","title_zh":"採訪 Midjourney 和 Meta 的辯護人 Angela Dunning，解釋美國人工智慧版權訴訟的現狀及其發展方向 – IP Fridays – 第 180 集","date":"2026-10-30","total":1862.6,"cut":false,"n":209,"nv":14}]}
+{
+ "updated": "2026-12-12 16:33 UTC",
+ "shows": [
+  {
+   "sid": "hardfork",
+   "name": "Hard Fork",
+   "by": "The New York Times",
+   "zh": "AI 與科技新聞",
+   "apple": "1528594034",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/de/c5/20/dec52092-6be0-9007-875c-6aa8e690a905/mza_12490014444602578825.jpg/600x600bb.jpg",
+   "feed": "https://feeds.simplecast.com/6HKOhNgS",
+   "sub": true,
+   "df": true
+  },
+  {
+   "sid": "scaling",
+   "name": "Scaling Laws",
+   "by": "Lawfare × UT Austin",
+   "zh": "AI 與法律",
+   "apple": "1607949880",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dc/53/44/dc5344a5-fa60-8b04-a282-8c18dd4e0ad5/mza_16125141423964533799.jpeg/600x600bb.jpg",
+   "feed": "https://feeds.acast.com/public/shows/61e878a1419a9b0013b27134",
+   "sub": true,
+   "df": true
+  },
+  {
+   "sid": "fcm",
+   "name": "Financial Crime Matters",
+   "by": "ACAMS",
+   "zh": "洗錢防制／金融犯罪",
+   "apple": "1456666158",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/36/5b/45/365b457d-7c09-cb97-29a0-c433dfd6ce7f/mza_7709393005277872102.jpg/600x600bb.jpg",
+   "feed": "https://feeds.soundcloud.com/users/soundcloud:users:591367959/sounds.rss",
+   "sub": true,
+   "df": true
+  },
+  {
+   "sid": "lawnext",
+   "name": "LawNext",
+   "by": "Robert Ambrogi",
+   "zh": "法律科技",
+   "apple": "1408859036",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/ff/81/95/ff819589-b2e2-827f-309e-c13afc581388/mza_6891176077836551064.png/600x600bb.jpg",
+   "feed": "https://rss.pdrl.fm/f11e7b/feeds.libsyn.com/125768/rss/?redirect=false",
+   "sub": true,
+   "df": true
+  },
+  {
+   "sid": "ltw",
+   "name": "Legaltech Week",
+   "by": "LawNext Media",
+   "zh": "法律科技週報",
+   "apple": "1505615678",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/b8/63/67/b86367ab-c040-1578-19f2-5eb2e57f549c/mza_3790941445148291757.png/600x600bb.jpg",
+   "feed": "https://rss.libsyn.com/shows/259733/destinations/1970093.xml",
+   "sub": true,
+   "df": true
+  },
+  {
+   "sid": "ipf",
+   "name": "IP Fridays",
+   "by": "Rolf Claessen & Ken Suzan",
+   "zh": "智慧財產權",
+   "apple": "872589233",
+   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/cd/b7/d7/cdb7d7a0-e3a3-ac25-7619-9d31f5630861/mza_7623930924450081061.jpg/600x600bb.jpg",
+   "feed": "http://www.ipfridays.com/feed/podcast/",
+   "sub": true,
+   "df": true
+  }
+ ],
+ "episodes": []
+}

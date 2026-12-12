@@ -1,0 +1,74 @@
+[
+ {
+  "sid": "hardfork",
+  "name": "Hard Fork",
+  "by": "The New York Times",
+  "zh": "AI 與科技新聞",
+  "feed": "https://feeds.simplecast.com/6HKOhNgS",
+  "apple": "1528594034",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/de/c5/20/dec52092-6be0-9007-875c-6aa8e690a905/mza_12490014444602578825.jpg/600x600bb.jpg",
+  "at": 1797093104
+ },
+ {
+  "sid": "scaling",
+  "name": "Scaling Laws",
+  "by": "Lawfare × UT Austin",
+  "zh": "AI 與法律",
+  "feed": "https://feeds.acast.com/public/shows/61e878a1419a9b0013b27134",
+  "apple": "1607949880",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dc/53/44/dc5344a5-fa60-8b04-a282-8c18dd4e0ad5/mza_16125141423964533799.jpeg/600x600bb.jpg",
+  "at": 1797093104
+ },
+ {
+  "sid": "fcm",
+  "name": "Financial Crime Matters",
+  "by": "ACAMS",
+  "zh": "洗錢防制／金融犯罪",
+  "feed": "https://feeds.soundcloud.com/users/soundcloud:users:591367959/sounds.rss",
+  "apple": "1456666158",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/36/5b/45/365b457d-7c09-cb97-29a0-c433dfd6ce7f/mza_7709393005277872102.jpg/600x600bb.jpg",
+  "at": 1797093104
+ },
+ {
+  "sid": "lawnext",
+  "name": "LawNext",
+  "by": "Robert Ambrogi",
+  "zh": "法律科技",
+  "feed": "https://rss.pdrl.fm/f11e7b/feeds.libsyn.com/125768/rss/?redirect=false",
+  "apple": "1408859036",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts125/v4/ff/81/95/ff819589-b2e2-827f-309e-c13afc581388/mza_6891176077836551064.png/600x600bb.jpg",
+  "at": 1797093104
+ },
+ {
+  "sid": "ltw",
+  "name": "Legaltech Week",
+  "by": "LawNext Media",
+  "zh": "法律科技週報",
+  "feed": "https://rss.libsyn.com/shows/259733/destinations/1970093.xml",
+  "apple": "1505615678",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/b8/63/67/b86367ab-c040-1578-19f2-5eb2e57f549c/mza_3790941445148291757.png/600x600bb.jpg",
+  "at": 1797093104
+ },
+ {
+  "sid": "ipf",
+  "name": "IP Fridays",
+  "by": "Rolf Claessen & Ken Suzan",
+  "zh": "智慧財產權",
+  "feed": "http://www.ipfridays.com/feed/podcast/",
+  "apple": "872589233",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/cd/b7/d7/cdb7d7a0-e3a3-ac25-7619-9d31f5630861/mza_7623930924450081061.jpg/600x600bb.jpg",
+  "at": 1797093104
+ }
+]

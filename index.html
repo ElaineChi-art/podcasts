@@ -1,269 +1,938 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="英中Podcast">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="apple-touch-icon" href="icon180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<title>Podcast 逐句英中</title>
+<!-- 刻意不放 manifest：iPhone 加到主畫面時才會記住含鑰匙（#k=）的完整網址 -->
+<title>英中 Podcast</title>
 <style>
-:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--fg:#f1f5f9;--mut:#94a3b8;--acc:#fb7185;--hi:#fde68a;--ok:#4ade80}
+:root{
+  --bg:#fff;--bg2:#f2f2f7;--bg3:#fff;--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);
+  --lab:#000;--lab2:rgba(60,60,67,.6);--lab3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.18);
+  --acc:#7357f6;--acc2:#a78bfa;--ok:#22a55a;--warn:#e8890c;--bad:#e5484d;
+  --bar:rgba(249,249,249,.86);--sh:0 8px 30px rgba(0,0,0,.12);
+  --sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);
+  --tabh:calc(50px + var(--sab));--minih:64px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--bg2:#1c1c1e;--bg3:#1c1c1e;--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);
+  --lab:#fff;--lab2:rgba(235,235,245,.6);--lab3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.6);
+  --acc:#9b85ff;--acc2:#c4b5fd;--bar:rgba(22,22,24,.86);--sh:0 8px 30px rgba(0,0,0,.6)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:var(--acc)}
-.top{position:sticky;top:0;z-index:5;background:rgba(15,23,42,.94);backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
-.top h1{font-size:20px;margin:0}.top small{color:var(--mut)}
-.wrap{padding:12px 16px 40px}
-.tip{background:#172554;border:1px solid #1e3a8a;border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14px}
-.tip b{color:var(--hi)}
-.show{margin:18px 0 6px;display:flex;align-items:baseline;gap:8px}.show h2{font-size:16px;margin:0;color:var(--acc)}.show span{color:var(--mut);font-size:13px}
-.ep{display:block;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}
-.ep .t{font-weight:600}.ep .z{color:#cbd5e1;font-size:14px;margin-top:2px}.ep .m{color:var(--mut);font-size:12px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
-.bar{height:4px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
-.empty{color:var(--mut);text-align:center;padding:40px 10px}
-/* 播放頁 */
-#player{display:none;position:fixed;inset:0;flex-direction:column;background:var(--bg)}
-#player.on{display:flex}
-.ph{padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
-.ph .back{font-size:22px;padding:4px 8px}
-.ph .tt{flex:1;min-width:0}.ph .tt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .tt small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs{display:flex;gap:6px;padding:8px 12px 4px;white-space:nowrap}.tabs button{flex:none;padding:5px 12px;border-radius:999px;background:var(--card);font-size:14px;color:var(--mut)}.tabs button.on{background:var(--acc);color:#fff}
-.warn{margin:8px 12px 0;padding:8px 10px;border-radius:10px;background:#422006;border:1px solid #92400e;font-size:13px;display:none}
-.warn.on{display:block}
-#list{flex:1;overflow-y:auto;padding:6px 12px 12px;-webkit-overflow-scrolling:touch}
-.s{display:flex;gap:6px;padding:9px 8px;border-radius:12px;margin:2px 0}
-.s.cur{background:#1e293b;outline:1px solid #475569}
-.s .n{flex:none;width:30px;color:var(--mut);font-size:11px;padding-top:4px;text-align:center}
-.s .b{flex:1;min-width:0}
-.s .en{font-size:17px}.s.cur .en{color:var(--hi)}.s.cur .en span{border-radius:4px}.s.cur .en span.sel{background:#475569}
-.s .zh{color:#cbd5e1;font-size:14px;margin-top:2px}
-.s .st{flex:none;font-size:18px;color:#475569;padding:0 4px}.s .st.on{color:#facc15}
-body.m-en .s .zh,body.m-zh .s .en{display:none}
-body.m-none .s .en,body.m-none .s .zh{filter:blur(6px);opacity:.6}
-body.m-none .s.peek .en,body.m-none .s.peek .zh{filter:none;opacity:1}
-body.align .s .n{color:var(--acc);font-weight:700}
-.desc{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;color:#cbd5e1}
-.v{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
-.v .w{font-size:18px;font-weight:700}.v .w small{color:var(--mut);font-weight:400;margin-left:6px}.v .zz{color:var(--hi)}.v .x{color:var(--mut);font-size:13px;margin-top:4px}
-/* 目前這句（大字＋點字查詞） */
-.now{border-top:1px solid var(--line);background:#111c33;padding:8px 14px 4px;max-height:22vh;overflow-y:auto}
-.now .en{font-size:17px;line-height:1.45}.now .en span{border-radius:4px;padding:0 1px}.now .en span:active,.now .en span.sel{background:#334155}
-.now .zh{color:#cbd5e1;font-size:14px;margin-top:2px}
-.now .hint{color:var(--mut);font-size:11px;margin-top:4px}
-.ctl{padding:6px 10px calc(env(safe-area-inset-bottom) + 8px);background:#0b1222;border-top:1px solid var(--line)}
-.seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}.seek input{flex:1;accent-color:var(--acc)}
-.btns{display:flex;justify-content:space-around;align-items:center;margin-top:4px}
-.btns button{font-size:22px;padding:4px 10px}.btns .play{font-size:28px;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
-.opts{display:flex;gap:6px;justify-content:space-between;margin-top:6px}
-.opts button{flex:1;font-size:12.5px;padding:7px 2px;border-radius:10px;background:var(--card);color:#cbd5e1}
-.opts button.on{background:#334155;color:var(--hi);outline:1px solid var(--hi)}
-.pop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 150px);background:#0b1222;border:1px solid #475569;border-radius:14px;padding:12px 14px;z-index:20;display:none;box-shadow:0 10px 30px #000a}
-.pop.on{display:block}.pop b{font-size:20px}.pop .zz{color:var(--hi);font-size:17px;margin:4px 0}.pop small{color:var(--mut)}
-.pop .x{position:absolute;right:8px;top:6px;font-size:20px;color:var(--mut)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 200px);background:#334155;padding:8px 14px;border-radius:999px;font-size:14px;z-index:30;display:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--lab);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input{font:inherit}
+img{display:block}
+svg{display:block}
+.ic{width:24px;height:24px;fill:currentColor}
+/* ── 分頁與頁面堆疊 ── */
+.tabview{position:fixed;inset:0;display:none}
+.tabview.on{display:block}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);padding-bottom:calc(var(--tabh) + var(--minih) + 24px);transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s}
+.page.enter{transform:translateX(100%)}
+.page.under{transform:translateX(-28%);opacity:.6}
+.nav{position:sticky;top:0;z-index:5;height:calc(44px + var(--sat));padding-top:var(--sat);display:flex;align-items:center;gap:6px;padding-left:8px;padding-right:12px;background:transparent;transition:background .2s}
+.nav.solid{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 var(--sep)}
+.nav .back{display:flex;align-items:center;color:var(--acc);font-size:17px;padding:6px 4px;min-width:44px}
+.nav .back svg{width:22px;height:22px}
+.nav .ttl{flex:1;text-align:center;font-weight:600;font-size:17px;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav.solid .ttl{opacity:1}
+.nav .r{min-width:44px;display:flex;justify-content:flex-end}
+.lt{font-size:34px;font-weight:700;letter-spacing:.2px;margin:2px 20px 10px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 20px 10px}
+.sec h2{font-size:22px;margin:0;font-weight:700}
+.sec a,.sec button{color:var(--acc);font-size:15px}
+.sub{color:var(--lab2);font-size:13px}
+.pad{padding:0 20px}
+/* ── 底部：迷你播放器＋分頁列 ── */
+#tabbar{position:fixed;left:0;right:0;bottom:0;height:var(--tabh);padding-bottom:var(--sab);display:flex;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -.5px 0 var(--sep);z-index:20}
+#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;color:var(--lab2);font-weight:500}
+#tabbar button.on{color:var(--acc)}
+#tabbar .ic{width:26px;height:26px}
+#mini{position:fixed;left:8px;right:8px;bottom:calc(var(--tabh) + 6px);height:56px;border-radius:14px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:var(--sh),0 0 0 .5px var(--sep);display:none;align-items:center;gap:10px;padding:0 6px 0 8px;z-index:19;overflow:hidden}
+#mini.on{display:flex}
+#mini img{width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--fill)}
+#mini .mt{flex:1;min-width:0}
+#mini .mt b{display:block;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .mt small{display:block;font-size:12.5px;color:var(--lab2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .mb{width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+#mini .mb .ic{width:26px;height:26px}
+#mini .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:0}
+/* ── 卡片、格狀、清單 ── */
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tile{flex:none;width:150px;scroll-snap-align:start;text-align:left}
+.tile img,.gtile img{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;background:var(--fill);box-shadow:0 0 0 .5px var(--sep)}
+.tile b,.gtile b{display:block;font-size:14px;font-weight:500;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile small,.gtile small{display:block;font-size:12.5px;color:var(--lab2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;padding:0 20px}
+.gtile{text-align:left}
+.cont{flex:none;width:280px;scroll-snap-align:start;background:var(--bg2);border-radius:14px;padding:12px;display:flex;gap:12px;text-align:left;align-items:center}
+.cont img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none;background:var(--fill)}
+.cont .ct{min-width:0;flex:1}
+.cont .ct small{color:var(--lab2);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont .ct b{font-size:14.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pbar{height:3px;border-radius:2px;background:var(--fill2);margin-top:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
+.list{margin:0 0 0 20px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 20px 11px 0;border-bottom:.5px solid var(--sep);text-align:left;width:100%}
+.row .ic{color:var(--acc)}
+.row .rt{flex:1;font-size:17px}
+.row .rv{color:var(--lab2);font-size:15px}
+.row .chev{color:var(--lab3);width:14px;height:14px}
+/* 單集列 */
+.ep{display:flex;gap:12px;padding:14px 20px 14px 0;border-bottom:.5px solid var(--sep);text-align:left;width:100%;align-items:flex-start}
+.ep .eart{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none;background:var(--fill)}
+.ep .em{flex:1;min-width:0}
+.ep .ed{font-size:12px;color:var(--lab2);font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep .et{font-size:16px;font-weight:600;margin-top:2px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ep .ez{font-size:14px;color:var(--lab2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep .eb{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px 0 9px;border-radius:14px;background:var(--fill);color:var(--acc);font-size:13.5px;font-weight:600}
+.pill .ic{width:15px;height:15px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+.chip.ready{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.chip.making{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.chip.failed{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.chip.req{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.chip.played{color:var(--lab2);background:var(--fill)}
+/* 節目頁 */
+.hero{display:flex;flex-direction:column;align-items:center;padding:6px 20px 0;text-align:center}
+.hero img{width:min(62vw,250px);aspect-ratio:1;border-radius:12px;object-fit:cover;box-shadow:0 12px 40px rgba(0,0,0,.25);background:var(--fill)}
+.hero h1{font-size:22px;margin:18px 0 2px;font-weight:700}
+.hero .by{color:var(--acc);font-size:16px}
+.hero .zh{color:var(--lab2);font-size:14px;margin-top:2px}
+.hbtns{display:flex;gap:10px;margin:16px 0 4px;width:100%}
+.btn{flex:1;height:44px;border-radius:12px;background:var(--fill);color:var(--acc);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.pri{background:var(--acc);color:#fff}
+.btn .ic{width:18px;height:18px}
+.desc{color:var(--lab2);font-size:15px;line-height:1.45;margin:14px 20px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desc.open{-webkit-line-clamp:unset}
+/* 搜尋 */
+.sbox{margin:0 20px 8px;display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:11px;padding:0 10px;height:38px}
+.sbox .ic{width:18px;height:18px;color:var(--lab2)}
+.sbox input{flex:1;border:0;background:none;outline:none;color:var(--lab);font-size:17px;min-width:0}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.cat{height:96px;border-radius:12px;color:#fff;font-weight:700;font-size:17px;text-align:left;padding:12px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.cat small{position:absolute;top:10px;left:12px;font-weight:500;font-size:12px;opacity:.85}
+.sres{display:flex;gap:12px;padding:10px 20px 10px 0;border-bottom:.5px solid var(--sep);align-items:center;width:100%;text-align:left}
+.sres img{width:60px;height:60px;border-radius:8px;object-fit:cover;flex:none;background:var(--fill)}
+.sres .st{flex:1;min-width:0}.sres b{font-weight:500;font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sres small{color:var(--lab2);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{margin:14px 20px;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:14px;line-height:1.5;color:var(--lab2)}
+.note b{color:var(--lab)}
+.note.key{background:color-mix(in srgb,var(--acc) 10%,var(--bg2))}
+.note input{width:100%;margin-top:8px;padding:9px 10px;border-radius:9px;border:.5px solid var(--sep);background:var(--bg);color:var(--lab)}
+.note .btn{margin-top:8px;height:38px}
+.empty{color:var(--lab2);text-align:center;padding:40px 30px;font-size:15px}
+.foot{color:var(--lab3);font-size:12px;line-height:1.5;margin:34px 20px 0}
+.seg{display:flex;background:var(--fill);border-radius:9px;padding:2px;margin:0 20px 12px}
+.seg button{flex:1;height:30px;border-radius:7px;font-size:14px;font-weight:500}
+.seg button.on{background:var(--bg3);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+/* 常出現的詞 */
+.term{border-bottom:.5px solid var(--sep);padding:12px 20px 12px 0}
+.term .th{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left}
+.term .tk{font-size:18px;font-weight:600}
+.term .tz{flex:1;color:var(--lab2);font-size:14.5px;min-width:0}
+.term .tn{color:var(--acc);font-size:12.5px;font-weight:600;white-space:nowrap}
+.term .occ{display:none;margin-top:8px}
+.term.open .occ{display:block}
+.oc{display:block;text-align:left;width:100%;background:var(--bg2);border-radius:10px;padding:9px 11px;margin-top:6px;font-size:14.5px}
+.oc small{display:block;color:var(--lab2);font-size:12px;margin-top:3px}
+.oc mark{background:color-mix(in srgb,var(--acc) 25%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}
+.tchip{padding:7px 12px;border-radius:999px;background:var(--bg2);font-size:14.5px}
+.tchip small{color:var(--lab2);margin-left:5px}
+/* 複習卡 */
+.card{margin:8px 20px;border-radius:18px;background:var(--bg2);padding:22px 20px;min-height:220px;display:flex;flex-direction:column}
+.card .cen{font-size:21px;font-weight:600;line-height:1.4}
+.card .czh{font-size:16px;color:var(--lab2);margin-top:12px;line-height:1.5}
+.card .czh.hide{filter:blur(7px);user-select:none}
+.card .csrc{margin-top:auto;padding-top:16px;color:var(--lab3);font-size:12.5px}
+.cbtns{display:flex;gap:10px;margin:12px 20px}
+/* ── 正在播放（全螢幕） ── */
+#np{position:fixed;inset:0;z-index:40;transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.85,.25,1);color:#fff;display:flex;flex-direction:column;overflow:hidden;background:#222}
+#np.on{transform:none}
+#np.drag{transition:none}
+.npbg{position:absolute;inset:-20%;background:var(--npc,#3b3355);transition:background 1s}
+.npbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.45))}
+.npbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(70px) saturate(1.6);opacity:.55;transform:scale(1.2)}
+#np>*:not(.npbg){position:relative}
+.nph{padding:calc(var(--sat) + 6px) 16px 4px;display:flex;flex-direction:column;align-items:center}
+.grab{width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.45);margin-bottom:8px}
+.nprow{display:flex;align-items:center;gap:10px;width:100%;min-height:44px}
+.nprow .down{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:rgba(255,255,255,.14)}
+.nprow .sm{display:flex;gap:10px;align-items:center;flex:1;min-width:0;opacity:0;transition:opacity .25s}
+#np.ly .nprow .sm{opacity:1}
+.nprow .sm img{width:44px;height:44px;border-radius:6px;object-fit:cover}
+.nprow .sm div{min-width:0}
+.nprow .sm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nprow .sm small{display:block;font-size:13px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circ{width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.circ .ic{width:20px;height:20px}
+.circ.on{background:#fff;color:#222}
+.npmid{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.npcover{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 28px}
+.npcover img{width:100%;max-width:min(84vw,52vh);aspect-ratio:1;border-radius:14px;object-fit:cover;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .4s}
+#np.paused .npcover img{transform:scale(.86)}
+.npinfo{padding:22px 4px 0}
+.npinfo b{display:block;font-size:20px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.npinfo small{display:block;font-size:16px;opacity:.7;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npinfo .zh{font-size:14px;opacity:.75;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#np.ly .npcover{display:none}
+#np:not(.ly) .nply,#np:not(.ly) .nppanel{display:none}
+.npstat{margin:10px 24px 0;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px;line-height:1.45;display:none}
+.npstat.on{display:block}
+.npstat button{color:#fff;font-weight:700;text-decoration:underline}
+.npstat .lbar{height:4px;border-radius:2px;background:rgba(255,255,255,.2);margin-top:8px;overflow:hidden}.npstat .lbar i{display:block;height:100%;background:#fff;width:0;transition:width .2s}
+/* 字幕（歌詞式） */
+.nply{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24vh 26px 40vh;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 80%,transparent);scrollbar-width:none}
+.nply::-webkit-scrollbar{display:none}
+.ln{padding:9px 0 13px;opacity:.33;transition:opacity .35s,filter .35s,transform .35s;transform-origin:left center;cursor:pointer;position:relative}
+.ln .en{font-size:27px;font-weight:800;line-height:1.22;letter-spacing:-.2px}
+.ln .zh{font-size:17px;font-weight:600;line-height:1.4;margin-top:5px;opacity:.85}
+.ln.cur{opacity:1;filter:none}
+.ln.near{opacity:.45}
+#np.blurfar .ln:not(.cur):not(.near){filter:blur(1.2px)}
+.ln .en span{border-radius:5px;transition:color .15s}
+.ln.cur .en span{color:rgba(255,255,255,.5)}
+.ln.cur .en span.on{color:#fff}
+.ln.cur .en span.sel{background:rgba(255,255,255,.28)}
+.ln .star{position:absolute;right:-18px;top:14px;font-size:14px;color:#ffd54a}
+#np.m-en .ln .zh,#np.m-zh .ln .en{display:none}
+#np.m-zh .ln .zh{font-size:24px;font-weight:800}
+#np.m-none .ln .en,#np.m-none .ln .zh{filter:blur(9px)}
+#np.m-none .ln.peek .en,#np.m-none .ln.peek .zh{filter:none}
+.follow{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.9);color:#222;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.follow.on{display:block}
+.nppanel{flex:1;overflow-y:auto;padding:10px 24px 30px;display:none}
+#np.pv .nply{display:none}#np.pv .nppanel{display:block}
+.nppanel h3{font-size:15px;opacity:.7;margin:16px 0 6px;font-weight:600}
+.nppanel p{font-size:15px;line-height:1.55;opacity:.92;margin:0 0 10px}
+.vw{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin:8px 0;text-align:left;width:100%}
+.vw b{font-size:18px}.vw b small{opacity:.6;font-weight:500;margin-left:6px;font-size:13px}
+.vw .z{color:#ffe08a;margin-top:2px}.vw .x{font-size:13px;opacity:.7;margin-top:5px;line-height:1.45}
+/* 控制區 */
+.npctl{padding:6px 28px calc(var(--sab) + 12px)}
+.scrub{position:relative;height:28px;display:flex;align-items:center;touch-action:none}
+.scrub .tr{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;transition:height .15s}
+.scrub .tr i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.85);width:0}
+.scrub.act .tr{height:11px;border-radius:6px}
+.times{display:flex;justify-content:space-between;font-size:12px;opacity:.65;font-variant-numeric:tabular-nums;margin-top:-2px}
+.trans{display:flex;align-items:center;justify-content:space-evenly;margin:8px 0 6px}
+.trans button{width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:32px;transition:transform .12s,background .2s}
+.trans button:active{transform:scale(.88);background:rgba(255,255,255,.12)}
+.trans .ic{width:36px;height:36px}
+.trans .pp .ic{width:52px;height:52px}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.tools button{height:36px;min-width:44px;padding:0 10px;border-radius:18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;opacity:.85}
+.tools button.on{background:rgba(255,255,255,.92);color:#222;opacity:1}
+.tools .ic{width:22px;height:22px}
+/* 查字卡片 */
+#scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.25);display:none}
+#scrim.on{display:block}
+#pop{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 10px);z-index:61;background:var(--bg3);color:var(--lab);border-radius:20px;padding:18px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.85,.25,1);max-height:60vh;overflow-y:auto}
+#pop.on{transform:none}
+#pop .pw{font-size:26px;font-weight:700;display:flex;align-items:center;gap:10px}
+#pop .pz{font-size:19px;color:var(--acc);margin:6px 0 8px;font-weight:600}
+#pop .pd{font-size:14.5px;color:var(--lab2);line-height:1.55}
+#pop .pd b{color:var(--lab);font-weight:600}
+#pop .say{width:34px;height:34px;border-radius:17px;background:var(--fill);display:flex;align-items:center;justify-content:center;color:var(--acc)}
+#pop .say .ic{width:18px;height:18px}
+#toast{position:fixed;left:50%;top:calc(var(--sat) + 12px);transform:translate(-50%,-160%);background:var(--bar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--lab);padding:10px 16px;border-radius:999px;font-size:14.5px;font-weight:500;z-index:80;box-shadow:var(--sh);transition:transform .3s;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skel{background:linear-gradient(90deg,var(--fill),var(--fill2),var(--fill));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
 </style>
 </head>
-<body class="m-both">
+<body>
+<div class="tabview on" id="tv-home"></div>
+<div class="tabview" id="tv-explore"></div>
+<div class="tabview" id="tv-library"></div>
+<div class="tabview" id="tv-search"></div>
 
-<div id="home">
-  <div class="top"><h1>🎧 Podcast 逐句英中</h1><small id="upd">載入中…</small></div>
-  <div class="wrap">
-    <div class="tip">
-      <b>聽不懂很正常，照這三遍聽：</b><br>
-      ① 第一遍按「字幕：英中」<b>看著聽</b>，速度 0.85×，不懂的句子按 ☆ 收藏<br>
-      ② 第二遍切「只英文」，再聽一次，聽不出來就點那句重播<br>
-      ③ 第三遍「盲聽」，只在卡住時點一下偷看<br>正在播的那句（黃字）<b>點任何一個字</b>就跳出中文意思
-    </div>
-    <div id="eps"></div>
-    <div class="show"><h2>⭐ 我的句庫</h2><span id="starN"></span></div>
-    <div id="stars"></div>
-    <p style="margin-top:28px;font-size:13px;color:var(--mut)">逐字稿由語音辨識自動產生、中文為機器翻譯，可能有錯，以原音為準。音檔直接串流自各節目官方來源，版權屬原節目。<br><a href="shows.html">我追蹤的所有節目清單 →</a></p>
-  </div>
+<div id="mini" role="button" aria-label="打開正在播放">
+  <img id="mImg" alt="">
+  <div class="mt"><b id="mT"></b><small id="mS"></small></div>
+  <button class="mb" id="mPP" aria-label="播放或暫停"></button>
+  <button class="mb" id="mFF" aria-label="快轉 30 秒"></button>
+  <div class="prog" id="mProg"></div>
 </div>
+<nav id="tabbar">
+  <button data-tab="home" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.2 2.8 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1.5 1.5 0 0 0 1.5 1.5H10v-6h4v6h3.5A1.5 1.5 0 0 0 19 20v-8.3l.9.8a1 1 0 1 0 1.3-1.5Z"/></svg>首頁</button>
+  <button data-tab="explore"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" opacity=".95"/></svg>探索</button>
+  <button data-tab="library"><svg class="ic" viewBox="0 0 24 24"><path d="M4 3.5h3v17H4zM9 3.5h3v17H9zM14.2 4.3l2.9-.8 4.4 16.4-2.9.8z"/></svg>資料庫</button>
+  <button data-tab="search"><svg class="ic" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3a1.1 1.1 0 0 1-1.6 1.6L15 16.6A7.5 7.5 0 1 1 10.5 3Zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6Z"/></svg>搜尋</button>
+</nav>
 
-<div id="player">
-  <div class="ph"><button class="back" onclick="closeEp()">‹</button><div class="tt"><b id="pT"></b><small id="pS"></small></div></div>
-  <div class="tabs"><button class="on" data-t="tx">逐句</button><button data-t="voc">單字</button><button data-t="info">介紹</button><button onclick="startAlign()" style="margin-left:auto;background:none;color:var(--mut);padding:5px 4px">🎯 字幕不同步</button></div>
-  <div class="warn" id="warn"></div>
-  <div id="list"></div>
-  <div class="ctl">
-    <div class="seek"><span id="tc">0:00</span><input type="range" id="sk" min="0" max="100" step="0.1" value="0"><span id="td">0:00</span></div>
-    <div class="btns">
-      <button onclick="jump(-15)" aria-label="倒退15秒">↺</button>
-      <button onclick="go(-1)" aria-label="上一句">⏮</button>
-      <button class="play" id="pp" onclick="toggle()">▶</button>
-      <button onclick="go(1)" aria-label="下一句">⏭</button>
-      <button onclick="jump(15)" aria-label="快轉15秒">↻</button>
-    </div>
-    <div class="opts">
-      <button id="oSub" onclick="cycleSub()">字幕：英中</button>
-      <button id="oSpd" onclick="cycleSpd()">速度 1×</button>
-      <button id="oRep" onclick="setMode('rep')">🔁 單句重複</button>
-      <button id="oSha" onclick="setMode('sha')">🗣 每句停</button>
+<section id="np" class="m-both" aria-label="正在播放">
+  <div class="npbg"><img id="npBg" alt=""></div>
+  <div class="nph" id="npHead">
+    <div class="grab"></div>
+    <div class="nprow">
+      <button class="down" id="npDown" aria-label="收起"><svg class="ic" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M5.3 8.8a1 1 0 0 1 1.4 0L12 14l5.3-5.2a1 1 0 1 1 1.4 1.4l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.4Z"/></svg></button>
+      <div class="sm"><img id="npSmImg" alt=""><div><b id="npSmT"></b><small id="npSmS"></small></div></div>
+      <span style="flex:1" id="npSp"></span>
+      <button class="circ" id="npStar" aria-label="收藏這句"><svg class="ic" viewBox="0 0 24 24"><path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8Z"/></svg></button>
     </div>
   </div>
-</div>
-<div class="pop" id="pop"><button class="x" onclick="pop.classList.remove('on')">×</button><div id="popC"></div></div>
-<div class="toast" id="toast"></div>
-<audio id="au" preload="metadata" playsinline></audio>
+  <div class="npmid">
+    <div class="npcover">
+      <img id="npArt" alt="">
+      <div class="npinfo"><b id="npT"></b><small id="npS"></small><div class="zh" id="npZ"></div></div>
+    </div>
+    <div class="npstat" id="npStat"></div>
+    <div class="nply" id="npLy"></div>
+    <div class="nppanel" id="npPanel"></div>
+    <button class="follow" id="npFollow">回到正在播的句子</button>
+  </div>
+  <div class="npctl">
+    <div class="scrub" id="scrub"><div class="tr"><i id="scrubFill"></i></div></div>
+    <div class="times"><span id="tCur">0:00</span><span id="tLeft">-0:00</span></div>
+    <div class="trans">
+      <button id="bBack" aria-label="倒退 15 秒"><svg class="ic" viewBox="0 0 36 36"><path d="M18 6.5V3l-6 4.8 6 4.8V9a10 10 0 1 1-10 10H5.5A12.5 12.5 0 1 0 18 6.5Z"/><text x="18.2" y="23.6" font-size="9.5" font-weight="700" text-anchor="middle" font-family="-apple-system,sans-serif">15</text></svg></button>
+      <button id="bPP" class="pp" aria-label="播放"></button>
+      <button id="bFwd" aria-label="快轉 30 秒"><svg class="ic" viewBox="0 0 36 36"><path d="M18 6.5V3l6 4.8-6 4.8V9a10 10 0 1 0 10 10h2.5A12.5 12.5 0 1 1 18 6.5Z"/><text x="17.8" y="23.6" font-size="9.5" font-weight="700" text-anchor="middle" font-family="-apple-system,sans-serif">30</text></svg></button>
+    </div>
+    <div class="tools">
+      <button id="tSpd" aria-label="播放速度">1×</button>
+      <button id="tLy" aria-label="字幕"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4.5 3.6c-.5.4-1.2 0-1.2-.6V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2.5 5.5h9v-1.8h-9Zm0 3.6h6v-1.8h-6Z"/></svg></button>
+      <button id="tSub" aria-label="字幕語言">英中</button>
+      <button id="tRep" aria-label="單句重複"><svg class="ic" viewBox="0 0 24 24"><path d="M7 7h10V4.5L21 8l-4 3.5V9H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4Zm10 10H7v2.5L3 16l4-3.5V15h10a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4Z"/><text x="12" y="14.6" font-size="7" font-weight="800" text-anchor="middle" font-family="-apple-system,sans-serif">1</text></svg></button>
+      <button id="tSha" aria-label="跟讀模式"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12Z"/></svg></button>
+      <button id="tInfo" aria-label="單字與介紹"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v2H4zm0 5.5h16v2H4zm0 5.5h10v2H4z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<div id="scrim"></div>
+<div id="pop" role="dialog" aria-label="查字"></div>
+<div id="toast" role="status"></div>
+<audio id="au" playsinline preload="auto"></audio>
 
 <script>
-const $=s=>document.querySelector(s), au=$('#au'), pop=$('#pop');
-const LS={get:(k,d)=>{try{const v=localStorage.getItem('pc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>localStorage.setItem('pc_'+k,JSON.stringify(v))};
-let IDX=null, EP=null, cur=-1, AN=[], ADJ=[], mode=null, shaTimer=null, lastSave=0, aligning=false;
-const SUBS=[['both','英中'],['en','只英文'],['zh','只中文'],['none','盲聽']];
-const SPDS=[0.75,0.85,1,1.15,1.3];
-const fmt=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1800)}
+'use strict';
+/* ================================================================
+   英中 Podcast — 像一般 Podcast App 一樣聽，但每句有英中字幕
+   ‧ 有字幕的單集：播放雲端「做字幕用的同一份音檔」（加密，鑰匙在安裝連結 #k=），時間完全對得上
+   ‧ 還沒字幕的單集：直接播節目原始音檔；按「做字幕」→ 送到 ntfy 祕密主題 → GitHub Actions 製作
+   ================================================================ */
+const REPO_RAW='https://raw.githubusercontent.com/ElaineChi-art/podcasts/main/';
+const IT='https://itunes.apple.com/';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const au=$('#au');
+const enc=new TextEncoder();
+const LS={get(k,d){try{const v=localStorage.getItem('pc2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pc2_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const mins=s=>{s=Math.round((s||0)/60);return s>=60?Math.floor(s/60)+' 小時'+(s%60?' '+s%60+' 分':''):s+' 分鐘'};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async(alg,s)=>hex(await crypto.subtle.digest(alg,enc.encode(s)));
+const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+function dateZh(d){if(!d)return '';const t=new Date(d+'T12:00:00');if(isNaN(t))return d;const n=new Date(),days=Math.round((n-t)/864e5);
+  if(days<=0)return '今天';if(days===1)return '昨天';if(days<7)return days+' 天前';
+  return (t.getFullYear()!==n.getFullYear()?t.getFullYear()+'年':'')+(t.getMonth()+1)+'月'+t.getDate()+'日'}
+function toast(t,ms=2200){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)}
+const ICON={
+  play:'<svg class="ic" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.9l11.3-7.2a1 1 0 0 0 0-1.8L8.5 3.9A1 1 0 0 0 7 4.8Z"/></svg>',
+  pause:'<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>',
+  ff:'<svg class="ic" viewBox="0 0 36 36"><path d="M18 6.5V3l6 4.8-6 4.8V9a10 10 0 1 0 10 10h2.5A12.5 12.5 0 1 1 18 6.5Z"/><text x="17.8" y="23.6" font-size="9.5" font-weight="700" text-anchor="middle" font-family="-apple-system,sans-serif">30</text></svg>',
+  back:'<svg class="ic" viewBox="0 0 24 24"><path d="M15.7 4.3a1 1 0 0 1 0 1.4L9.4 12l6.3 6.3a1 1 0 1 1-1.4 1.4l-7-7a1 1 0 0 1 0-1.4l7-7a1 1 0 0 1 1.4 0Z"/></svg>',
+  chev:'<svg class="ic chev" viewBox="0 0 24 24"><path d="M8.3 4.3a1 1 0 0 1 1.4 0l7 7a1 1 0 0 1 0 1.4l-7 7a1 1 0 1 1-1.4-1.4l6.3-6.3-6.3-6.3a1 1 0 0 1 0-1.4Z"/></svg>',
+  plus:'<svg class="ic" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+  check:'<svg class="ic" viewBox="0 0 24 24"><path d="m9.5 16.2-4-4L4 13.7l5.5 5.5L20.5 8.2 19 6.7Z"/></svg>',
+  sub:'<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4.5 3.6c-.5.4-1.2 0-1.2-.6V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2.5 5.5h9v-1.8h-9Zm0 3.6h6v-1.8h-6Z"/></svg>',
+  speak:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2Zm2.8-2.8a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8Z"/></svg>',
+  star:'<svg class="ic" viewBox="0 0 24 24"><path d="m12 3.6 2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8Z"/></svg>',
+  shows:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 4 12.7V20a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-5.3A7 7 0 0 1 12 2Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>',
+  words:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 4h10l6 6v10a0 0 0 0 1 0 0H4Zm9 1.5V11h5.5M7 14h10v1.6H7zm0 3h7v1.6H7z"/></svg>',
+  cards:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm17-2.6V16h1.5V4a2 2 0 0 0-2-2H8v1.5h11a1 1 0 0 1 1 .9Z"/></svg>',
+  key:'<svg class="ic" viewBox="0 0 24 24"><path d="M14.5 3a6.5 6.5 0 1 1-2.2 12.6L10 18h-2v2H6v2H3v-3l6.4-6.4A6.5 6.5 0 0 1 14.5 3Zm2 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>',
+  clock:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1 5v6l5 3 1-1.7-4-2.4V7Z"/></svg>',
+};
+
+/* ── 鑰匙（安裝連結 #k=…；網址 # 後面不會送到任何伺服器）── */
+let KEY=null, KEYB64=LS.get('key',''), TOPIC='';
+function keyFromLink(s){const h=String(s||'').split('#')[1]||'';const k=new URLSearchParams(h).get('k');try{return k&&b64u(k).length===32?k:null}catch(e){return null}}
+async function setupKey(){
+  const k=keyFromLink(location.href);
+  if(k&&k!==KEYB64){KEYB64=k;LS.set('key',k)}
+  if(!KEYB64)return false;
+  try{KEY=await crypto.subtle.importKey('raw',b64u(KEYB64),'AES-GCM',false,['decrypt']);
+    TOPIC='pc-'+(await sha('SHA-256','podcasts-ntfy:'+KEYB64)).slice(0,24);return true}
+  catch(e){KEY=null;return false}
+}
+async function useLink(v){const k=keyFromLink(v);if(!k){toast('這個連結裡沒有鑰匙，請貼完整的安裝連結');return}
+  LS.set('key',k);KEYB64=k;await setupKey();toast('鑰匙已安裝');rerender()}
+
+/* ── 資料：雲端索引、待做清單、常出現的詞 ── */
+let IDX={shows:[],episodes:[]}, QUEUE=[], TERMS=null;
+const EPS=new Map();           // key "sid/eid" → 單集物件
+const SHOWS=new Map();         // sid → 節目物件
+async function getJSON(u,opt){const r=await fetch(u,opt);if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadIndex(){
+  try{IDX=await getJSON('data/index.json?'+Date.now())}catch(e){}
+  for(const s of IDX.shows||[])SHOWS.set(s.sid,Object.assign(SHOWS.get(s.sid)||{},s));
+  for(const e of IDX.episodes||[]){const k=e.show+'/'+e.eid;EPS.set(k,Object.assign(EPS.get(k)||{},{sid:e.show,eid:e.eid,guid:e.guid,title:e.title,title_zh:e.title_zh,date:e.date,dur:e.total,art:e.art,ready:true,n:e.n,size:e.size}))}
+  if(!LS.get('subsInit',false)){LS.set('subs',(IDX.shows||[]).filter(s=>s.sub).map(slim));LS.set('subsInit',true)}
+}
+async function loadQueue(){
+  try{QUEUE=await getJSON(REPO_RAW+'state/queue.json?'+Math.floor(Date.now()/60000))}
+  catch(e){try{QUEUE=await getJSON('data/queue.json?'+Date.now())}catch(e2){}}
+}
+async function loadTerms(){if(TERMS)return TERMS;try{TERMS=await getJSON('data/terms.json?'+Date.now())}catch(e){TERMS={terms:[],patterns:[]}}return TERMS}
+const slim=s=>({sid:s.sid,name:s.name,by:s.by||'',art:s.art||'',feed:s.feed||'',apple:String(s.apple||''),zh:s.zh||''});
+const subs=()=>LS.get('subs',[]);
+const isSub=sid=>subs().some(s=>s.sid===sid);
+
+/* 節目身分：預設節目用 Apple ID 對應；其他用 RSS 網址雜湊（與雲端 build.py 相同規則） */
+async function showFromItunes(r){
+  const apple=String(r.collectionId||'');
+  const known=[...SHOWS.values()].find(s=>apple&&String(s.apple)===apple)||[...SHOWS.values()].find(s=>r.feedUrl&&s.feed===r.feedUrl);
+  const sid=known?known.sid:(r.feedUrl?'f'+(await sha('SHA-1',r.feedUrl)).slice(0,8):'i'+apple);
+  const s=Object.assign({},known||{},{sid,name:known?.name||r.collectionName,by:known?.by||r.artistName||'',art:r.artworkUrl600||known?.art||'',feed:known?.feed||r.feedUrl||'',apple,genre:r.primaryGenreName||'',count:r.trackCount||0});
+  SHOWS.set(sid,Object.assign(SHOWS.get(sid)||{},s));return SHOWS.get(sid);
+}
+async function epFromItunes(show,r){
+  const guid=r.episodeGuid||r.episodeUrl;const eid=(await sha('SHA-1',guid)).slice(0,10);const k=show.sid+'/'+eid;
+  const e=Object.assign({sid:show.sid,eid,guid},EPS.get(k)||{});
+  Object.assign(e,{title:e.title||r.trackName,date:e.date||(r.releaseDate||'').slice(0,10),dur:e.dur||(r.trackTimeMillis||0)/1000,audio:r.episodeUrl||e.audio,art:r.artworkUrl600||e.art||show.art,desc:(r.description||'').slice(0,1200)});
+  EPS.set(k,e);return e;
+}
+async function itunes(path){
+  const k='it_'+path;const c=sessionStorage.getItem(k);if(c)return JSON.parse(c);
+  const d=await getJSON(IT+path);try{sessionStorage.setItem(k,JSON.stringify(d))}catch(e){}return d;
+}
+async function showEpisodes(show){
+  let list=[];
+  try{
+    if(show.apple){const d=await itunes(`lookup?id=${show.apple}&entity=podcastEpisode&limit=60&country=US`);
+      for(const r of d.results||[]){if(r.wrapperType==='track'){if(!show.art)show.art=r.artworkUrl600;continue}if(r.episodeUrl)list.push(await epFromItunes(show,r))}}
+  }catch(e){}
+  if(!list.length){try{const f=await getJSON('data/feeds/'+show.sid+'.json?'+Date.now());if(!show.art)show.art=f.art;show.desc=show.desc||f.desc;
+    for(const it of f.items){const k=show.sid+'/'+it.eid;const e=Object.assign({sid:show.sid},it,EPS.get(k)||{});e.audio=it.audio;e.desc=e.desc||it.desc;EPS.set(k,e);list.push(e)}}catch(e){}}
+  const have=new Set(list.map(e=>e.eid));
+  for(const e of EPS.values())if(e.sid===show.sid&&e.ready&&!have.has(e.eid))list.push(e);
+  list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  return list;
+}
+const artOf=e=>[e.art,(SHOWS.get(e.sid)||{}).art].find(a=>a&&a.startsWith('https:'))||'icon512.png';
+const showName=sid=>(SHOWS.get(sid)||{}).name||'';
+
+/* ── 單集狀態：有字幕／製作中／點一下做字幕 ── */
+function status(e){
+  if(e.ready)return {k:'ready',t:'有字幕'};
+  const q=QUEUE.find(q=>q.sid===e.sid&&q.eid===e.eid);
+  if(q){if(q.status==='making'){const left=Math.max(1,Math.round((q.start*1000+etaMs(q.dur||e.dur)-Date.now())/60000));return {k:'making',t:left>1?`製作中・約 ${left} 分鐘`:'製作中・快好了'}}
+    if(q.status==='queued')return {k:'making',t:'排隊中・下一輪開始做'};
+    const r0=LS.get('req',{})[e.sid+'/'+e.eid];
+    if(q.status==='failed'&&!(r0&&r0>q.at*1000+1000))return {k:'failed',t:q.tries>=9?'找不到這集':'雲端做失敗・點一下重試'}}
+  const r=LS.get('req',{})[e.sid+'/'+e.eid];
+  if(r&&Date.now()-r<6*3600e3)return {k:'making',t:'已送出・等雲端接單（最多約 15 分鐘）'};
+  return {k:'none',t:'點一下做字幕'};
+}
+const etaMs=d=>(4+(d||3600)/60*0.25+3)*60e3;   // 實測：一小時的節目轉文字＋翻譯約 13 分鐘，再加上架 3 分鐘
+
+async function request(e){
+  if(!TOPIC){toast('這台裝置還沒安裝鑰匙，到「資料庫 › 這台裝置」貼上安裝連結');return}
+  const show=SHOWS.get(e.sid)||{};
+  if(!show.feed){toast('找不到這個節目的 RSS，無法做字幕');return}
+  try{
+    const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify({v:1,t:'ep',feed:show.feed,guid:e.guid,title:(e.title||'').slice(0,150)})});
+    if(!r.ok)throw new Error(r.status);
+    const m=LS.get('req',{});m[e.sid+'/'+e.eid]=Date.now();LS.set('req',m);toast('已送出！雲端每 10 分鐘接一次單，做好會自動出現');rerender();startPoll();
+  }catch(err){toast('送出失敗，請檢查網路')}
+}
+async function subscribe(show,on){
+  let s=subs().filter(x=>x.sid!==show.sid);
+  if(on)s.unshift(slim(show));LS.set('subs',s);
+  toast(on?'已追蹤 '+show.name:'已取消追蹤');
+  if(TOPIC&&show.feed){try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify({v:1,t:on?'sub':'unsub',feed:show.feed})})}catch(e){}}
+  rerender();
+}
+let pollT=null;
+function startPoll(){if(pollT)return;pollT=setInterval(async()=>{if(document.hidden)return;const before=(IDX.episodes||[]).length;await loadQueue();await loadIndex();
+  if((IDX.episodes||[]).length>before){toast('有新的字幕做好了');TERMS=null}rerender();
+  const pend=Object.entries(LS.get('req',{})).some(([k,t])=>Date.now()-t<6*3600e3&&!EPS.get(k)?.ready);
+  if(!pend&&!QUEUE.some(q=>q.status!=='failed')){clearInterval(pollT);pollT=null}},60000)}
+
+/* ── 頁面堆疊 ── */
+const TABS={home:[],explore:[],library:[],search:[]};
+let TAB='home';
+function newPage(tab,title,build,{root=false}={}){
+  const tv=$('#tv-'+tab);const p=document.createElement('div');p.className='page';
+  const depth=TABS[tab].length;
+  p.innerHTML=`<div class="nav">${depth?`<button class="back">${ICON.back}<span>返回</span></button>`:'<span style="min-width:44px"></span>'}<div class="ttl">${esc(title)}</div><div class="r"></div></div><div class="body"></div>`;
+  const body=$('.body',p), nav=$('.nav',p);
+  p.addEventListener('scroll',()=>nav.classList.toggle('solid',p.scrollTop>30),{passive:true});
+  if(depth){$('.back',p).onclick=()=>popPage(tab);p.classList.add('enter');const prev=TABS[tab][depth-1];
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{p.classList.remove('enter');prev.el.classList.add('under')}));}
+  tv.appendChild(p);const pg={el:p,body,nav,title,build};TABS[tab].push(pg);
+  build(body,pg);return pg;
+}
+function popPage(tab){const st=TABS[tab];if(st.length<2)return;const top=st.pop();top.el.classList.add('enter');const prev=st[st.length-1];prev.el.classList.remove('under');
+  setTimeout(()=>top.el.remove(),360);prev.build(prev.body,prev)}
+function switchTab(t){
+  if(t===TAB){const st=TABS[t];if(st.length>1){while(st.length>1)st.pop().el.remove();st[0].el.classList.remove('under');st[0].build(st[0].body,st[0])}else st[0]?.el.scrollTo({top:0,behavior:'smooth'});return}
+  TAB=t;$$('.tabview').forEach(v=>v.classList.toggle('on',v.id==='tv-'+t));$$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  const st=TABS[t];if(st.length)st[st.length-1].build(st[st.length-1].body,st[st.length-1]);
+}
+function rerender(){const st=TABS[TAB];if(st.length){const p=st[st.length-1];const y=p.el.scrollTop;p.build(p.body,p);p.el.scrollTop=y}}
+$$('#tabbar button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+
+/* ── 共用元件 ── */
+function epRow(e,{art=true,showName:sn=true}={}){
+  const st=status(e), pos=LS.get('pos',{})[e.sid+'/'+e.eid]||0, d=e.dur||0;
+  const left=pos>5&&d?`剩 ${mins(d-pos)}`:mins(d);
+  const playedPct=d?Math.min(100,pos/d*100):0;
+  const k=esc(e.sid+'/'+e.eid);
+  return `<div class="ep" data-ep="${k}">${art?`<img class="eart" loading="lazy" src="${esc(artOf(e))}" alt="">`:''}<div class="em">
+  <div class="ed">${esc(dateZh(e.date))}${sn&&showName(e.sid)?' · '+esc(showName(e.sid)):''}</div>
+  <div class="et">${esc(e.title)}</div>${e.title_zh?`<div class="ez">${esc(e.title_zh)}</div>`:''}
+  <div class="eb"><button class="pill" data-play="${k}">${ICON.play}${playedPct>97?'再聽一次':esc(left)}</button>
+  ${st.k==='none'?`<button class="chip req" data-req="${k}">${ICON.sub.replace('class="ic"','class="ic" style="width:14px;height:14px"')}做字幕</button>`:
+    st.k==='failed'?`<button class="chip failed" data-req="${k}">${esc(st.t)}</button>`:`<span class="chip ${st.k}">${st.k==='making'?'<span class="spin" style="width:11px;height:11px;border-width:2px"></span>':''}${esc(st.t)}</span>`}
+  ${playedPct>0&&playedPct<=97?`<span class="pbar" style="width:60px;margin:0"><i style="width:${playedPct}%"></i></span>`:''}</div></div></div>`;
+}
+function tileShow(s,{grid=false}={}){return `<button class="${grid?'gtile':'tile'}" data-show="${esc(s.sid)}"><img loading="lazy" src="${esc(s.art||'icon512.png')}" alt=""><b>${esc(s.name)}</b><small>${esc(s.zh||s.by||'')}</small></button>`}
+document.addEventListener('click',async ev=>{
+  const t=ev.target.closest('[data-play],[data-req],[data-ep],[data-show],[data-it],[data-go],[data-occ]');if(!t)return;
+  if(t.dataset.play){ev.stopPropagation();const e=EPS.get(t.dataset.play);if(e)play(e);return}
+  if(t.dataset.req){ev.stopPropagation();const e=EPS.get(t.dataset.req);if(e)request(e);return}
+  if(t.dataset.ep){const e=EPS.get(t.dataset.ep);if(e)play(e);return}
+  if(t.dataset.show){const s=SHOWS.get(t.dataset.show);if(s)openShow(s);return}
+  if(t.dataset.it){openItunesShow(t.dataset.it);return}
+  if(t.dataset.occ){const [sid,eid,i]=t.dataset.occ.split('/');const e=EPS.get(sid+'/'+eid);if(e)play(e,{seg:+i});return}
+  if(t.dataset.go){GO[t.dataset.go]?.();}
+});
+const GO={terms:()=>newPage(TAB,'常出現的詞與句型',buildTerms),review:()=>newPage(TAB,'複習收藏的句子',buildReview),shows:()=>newPage(TAB,'節目',buildShows),device:()=>newPage(TAB,'這台裝置',buildDevice)};
 
 /* ── 首頁 ── */
-async function loadIndex(){
-  try{IDX=await (await fetch('data/index.json?'+Date.now())).json()}catch(e){IDX={episodes:[],shows:[]}}
-  $('#upd').textContent=IDX.updated?('每天自動更新・最近一次 '+IDX.updated.replace(' UTC','')+'（UTC）'):'第一批單集製作中，約 30–60 分鐘後出現';
-  renderHome();
+function buildHome(b){
+  const hist=LS.get('hist',[]).map(k=>EPS.get(k)).filter(Boolean).filter(e=>{const p=LS.get('pos',{})[e.sid+'/'+e.eid]||0;return p>10&&(!e.dur||p<e.dur-30)}).slice(0,8);
+  const ready=[...EPS.values()].filter(e=>e.ready).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const making=QUEUE.filter(q=>q.status==='queued'||q.status==='making');
+  const pendLocal=Object.entries(LS.get('req',{})).filter(([k,t])=>Date.now()-t<6*3600e3&&!EPS.get(k)?.ready&&!QUEUE.some(q=>q.sid+'/'+q.eid===k));
+  const due=LS.get('stars',[]).filter(x=>(x.due||0)<=Date.now()).length;
+  let h=`<div class="lt">首頁</div>`;
+  if(!KEY)h+=keyNote();
+  if(hist.length)h+=`<div class="sec"><h2>繼續收聽</h2></div><div class="rail">${hist.map(e=>{const p=LS.get('pos',{})[e.sid+'/'+e.eid]||0;return `<button class="cont" data-ep="${esc(e.sid+'/'+e.eid)}"><img src="${esc(artOf(e))}" alt=""><div class="ct"><small>${esc(showName(e.sid))}</small><b>${esc(e.title)}</b><small style="margin-top:4px">剩 ${mins((e.dur||0)-p)}${e.ready?' · 有字幕':''}</small><div class="pbar"><i style="width:${e.dur?Math.min(100,p/e.dur*100):0}%"></i></div></div></button>`}).join('')}</div>`;
+  if(making.length||pendLocal.length)h+=`<div class="sec"><h2>字幕製作中</h2><span class="sub">${making.length+pendLocal.length} 集</span></div><div class="list">${[...making.map(q=>{const k=q.sid+'/'+q.eid;if(!EPS.get(k))EPS.set(k,{sid:q.sid,eid:q.eid,guid:q.guid,title:q.title,date:q.date,dur:q.dur});return EPS.get(k)}),...pendLocal.map(([k])=>EPS.get(k)).filter(Boolean)].slice(0,6).map(e=>epRow(e)).join('')}</div>`;
+  if(due)h+=`<div class="note" style="display:flex;align-items:center;gap:12px" data-go="review"><span style="color:var(--acc)">${ICON.cards}</span><div style="flex:1"><b>今天有 ${due} 句要複習</b><br>收藏的句子會隔 1、3、7、14 天再出現</div>${ICON.chev}</div>`;
+  h+=`<div class="sec"><h2>最新有字幕</h2><span class="sub">${ready.length} 集</span></div>`;
+  h+=ready.length?`<div class="list">${ready.slice(0,12).map(e=>epRow(e)).join('')}</div>`:`<div class="empty">雲端正在做第一批字幕…</div>`;
+  h+=`<div class="sec"><h2>常出現的詞</h2><button data-go="terms">全部</button></div><div class="chips" id="homeTerms"><span class="sub">載入中…</span></div>`;
+  h+=foot();
+  b.innerHTML=h;
+  loadTerms().then(T=>{const box=$('#homeTerms',b);if(!box)return;const top=(T.terms||[]).slice(0,10);
+    box.innerHTML=top.length?top.map(t=>`<button class="tchip" data-go="terms">${esc(t.sf)}<small>${esc((t.zh||'').split(/[；;,，、]/)[0])}</small></button>`).join(''):'<span class="sub">累積兩集以上就會出現</span>'});
 }
-function renderHome(){
-  const box=$('#eps'); let h='';
-  for(const sh of IDX.shows){
-    const eps=IDX.episodes.filter(e=>e.show===sh.id);
-    h+=`<div class="show"><h2>${esc(sh.name)}</h2><span>${esc(sh.zh)}・${esc(sh.by)}</span></div>`;
-    if(!eps.length){h+='<div class="ep" style="color:var(--mut)">新單集製作中…</div>';continue}
-    for(const e of eps){
-      const p=LS.get('pos_'+e.eid,0), pct=e.total?Math.min(100,p/e.total*100):0;
-      h+=`<button class="ep" onclick="openEp('${e.show}','${e.eid}')"><div class="t">${esc(e.title)}</div><div class="z">${esc(e.title_zh)}</div>
-      <div class="m"><span>${e.date}</span><span>${Math.round(e.total/60)} 分鐘</span><span>${e.n} 句</span><span>${e.nv} 個單字</span>${p>5?'<span style="color:var(--ok)">▶ 從 '+fmt(p)+' 繼續</span>':''}${e.cut?'<span>只做前 95 分</span>':''}</div>
-      ${pct>0?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</button>`;
-    }
-  }
-  box.innerHTML=h||'<div class="empty">第一批單集製作中…</div>';
-  const st=LS.get('star',[]); $('#starN').textContent=st.length?st.length+' 句':'按逐句旁的 ☆ 收藏聽不懂的句子';
-  $('#stars').innerHTML=st.slice().reverse().map(x=>`<button class="ep" onclick="openEp('${x.show}','${x.eid}',${x.i})"><div class="t" style="font-weight:400">${esc(x.en)}</div><div class="z">${esc(x.zh)}</div><div class="m"><span>${esc(x.title)}</span></div></button>`).join('');
+const foot=()=>`<p class="foot">逐字稿由語音辨識自動產生、中文為機器翻譯，可能有錯，以原音為準。節目、封面與音檔版權屬各原節目，本站僅供個人學習使用，不公開索引。<br>雲端更新：${esc((IDX.updated||'—').replace(' UTC',' (UTC)'))}</p>`;
+function keyNote(){return `<div class="note key"><b>這台裝置還沒有鑰匙</b><br>有字幕的單集用加密的對齊音檔，需要安裝連結（網址裡 #k= 那一段）才能播放與送出做字幕請求。請貼上完整的安裝連結：<input id="keyIn" placeholder="https://elainechi-art.github.io/podcasts/#k=…" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn pri" onclick="useLink(document.getElementById('keyIn').value)">安裝鑰匙</button></div>`}
+
+/* ── 探索 ── */
+const PICKS=['1896929292','1751625159','1560950411','1636532588','1547327662','361392982','1042827113','1800393391'];
+const CATS=[
+  {t:'洗錢防制',q:'anti-money laundering compliance',c:'#0f766e,#14b8a6',e:'AML／CFT'},
+  {t:'金融犯罪與詐騙',q:'financial crime fraud',c:'#9f1239,#f43f5e',e:'Financial Crime'},
+  {t:'法律科技',q:'legal tech',c:'#4338ca,#818cf8',e:'Legal Tech'},
+  {t:'AI 與法律',q:'artificial intelligence law',c:'#6d28d9,#c084fc',e:'AI & Law'},
+  {t:'金融科技監理',q:'fintech regulation',c:'#0369a1,#38bdf8',e:'FinTech'},
+  {t:'加密資產與區塊鏈',q:'crypto regulation blockchain law',c:'#b45309,#fbbf24',e:'Crypto'},
+  {t:'智慧財產權',q:'intellectual property law',c:'#15803d,#4ade80',e:'IP'},
+  {t:'隱私與資安法',q:'privacy law cybersecurity',c:'#334155,#94a3b8',e:'Privacy'},
+];
+async function railItunes(box,path,{grid=false}={}){
+  box.innerHTML=Array(4).fill(`<div class="${grid?'gtile':'tile'}"><div class="skel" style="aspect-ratio:1;border-radius:10px"></div></div>`).join('');
+  try{const d=await itunes(path);const out=[];
+    for(const r of d.results||[]){if(r.kind!=='podcast'&&r.wrapperType!=='track')continue;if(!r.feedUrl)continue;out.push(await showFromItunes(r))}
+    box.innerHTML=out.length?out.map(s=>tileShow(s,{grid})).join(''):'<div class="sub pad">找不到節目</div>';
+  }catch(e){box.innerHTML='<div class="sub pad">連不上 Apple Podcasts 目錄，請稍後再試</div>'}
+}
+function buildExplore(b){
+  if(b.dataset.built)return;b.dataset.built=1;
+  b.innerHTML=`<div class="lt">探索</div><div class="sec"><h2>編輯精選・你的領域</h2></div><div class="rail" id="exPick"></div>`+
+    CATS.map((c,i)=>`<div class="sec"><h2>${esc(c.t)}</h2><button data-cat="${i}">更多</button></div><div class="rail" id="exC${i}"></div>`).join('')+foot();
+  railItunes($('#exPick',b),`lookup?id=${PICKS.join(',')}&country=US`);
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);const i=+x.target.id.slice(3);railItunes(x.target,`search?media=podcast&entity=podcast&limit=15&country=US&term=${encodeURIComponent(CATS[i].q)}`)}}),{root:b.parentNode,rootMargin:'300px'});
+  CATS.forEach((c,i)=>io.observe($('#exC'+i,b)));
+  $$('[data-cat]',b).forEach(x=>x.onclick=()=>openCat(+x.dataset.cat));
+}
+function openCat(i){const c=CATS[i];newPage(TAB,c.t,(b)=>{if(b.dataset.built)return;b.dataset.built=1;b.innerHTML=`<div class="lt">${esc(c.t)}</div><div class="grid" id="cg"></div>`;railItunes($('#cg',b),`search?media=podcast&entity=podcast&limit=30&country=US&term=${encodeURIComponent(c.q)}`,{grid:true})})}
+async function openItunesShow(id){try{const d=await itunes(`lookup?id=${id}&country=US`);const r=(d.results||[])[0];if(!r)throw 0;openShow(await showFromItunes(r))}catch(e){toast('找不到這個節目')}}
+
+/* ── 節目頁 ── */
+function openShow(s){newPage(TAB,s.name,(b,pg)=>buildShow(b,pg,s))}
+async function buildShow(b,pg,s){
+  const sub=isSub(s.sid);
+  if(!pg._eps){b.innerHTML=showHead(s,sub)+`<div class="list" id="shL">${Array(4).fill('<div class="ep"><div class="em"><div class="skel" style="height:14px;width:30%;border-radius:4px"></div><div class="skel" style="height:18px;margin-top:8px;border-radius:4px"></div></div></div>').join('')}</div>`;
+    wireShow(b,s);pg._eps=await showEpisodes(s);}
+  const eps=pg._eps;
+  b.innerHTML=showHead(s,isSub(s.sid))+(eps.length?`<div class="sec" style="margin-top:22px"><h2>單集</h2><span class="sub">${eps.filter(e=>e.ready).length} 集有字幕</span></div><div class="list">${eps.slice(0,pg._more?200:25).map(e=>epRow(e,{art:false,showName:false})).join('')}</div>${eps.length>25&&!pg._more?'<div class="pad" style="margin-top:12px"><button class="btn" id="shMore">顯示更多單集</button></div>':''}`
+    :`<div class="note">${s.feed?'這個節目的單集清單在雲端還沒抓到。按「追蹤」後雲端會讀 RSS，約 10–20 分鐘後出現。':'找不到這個節目的 RSS。'}</div>`)+foot();
+  wireShow(b,s);const m=$('#shMore',b);if(m)m.onclick=()=>{pg._more=1;buildShow(b,pg,s)};
+}
+function showHead(s,sub){return `<div class="hero"><img src="${esc(s.art||'icon512.png')}" alt=""><h1>${esc(s.name)}</h1><div class="by">${esc(s.by||'')}</div>${s.zh?`<div class="zh">${esc(s.zh)}</div>`:''}
+  <div class="hbtns"><button class="btn pri" id="shPlay">${ICON.play}播放最新</button><button class="btn" id="shSub">${sub?ICON.check+'已追蹤':ICON.plus+'追蹤'}</button></div></div>${s.desc?`<div class="desc" id="shDesc">${esc(s.desc)}</div>`:''}`}
+function wireShow(b,s){
+  const sb=$('#shSub',b);if(sb)sb.onclick=()=>subscribe(s,!isSub(s.sid));
+  const pl=$('#shPlay',b);if(pl)pl.onclick=async()=>{const eps=await showEpisodes(s);const e=eps.find(x=>x.ready)||eps[0];if(e)play(e)};
+  const d=$('#shDesc',b);if(d)d.onclick=()=>d.classList.toggle('open');
 }
 
-/* ── 播放頁 ── */
-async function openEp(show,eid,at){
-  let r; try{r=await (await fetch(`data/${show}/${eid}.json`)).json()}catch(e){toast('這集已下架或載入失敗');return}
-  EP=r; cur=-1; AN=LS.get('an_'+eid,[]); buildAdj(); aligning=false; document.body.classList.remove('align');
-  const sh=(IDX.shows||[]).find(s=>s.id===show)||{name:show};
-  $('#pT').textContent=r.title; $('#pS').textContent=(r.title_zh||'')+'・'+sh.name+'・'+r.date;
-  au.src=r.audio; au.playbackRate=LS.get('spd',1); updOpts();
-  $('#player').classList.add('on'); $('#home').style.display='none';
-  if(location.hash!=='#'+show+'/'+eid)history.pushState({ep:1},'','#'+show+'/'+eid);
-  tab('tx'); $('#warn').classList.remove('on');
-  const start=at!=null?ADJ[at]:LS.get('pos_'+eid,0);
-  au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);
-    au.currentTime=start||0; $('#sk').max=au.duration||r.total; $('#td').textContent=fmt(au.duration||r.total);
-    const diff=(au.duration||0)-r.total;
-    if(!r.cut&&au.duration&&Math.abs(diff)>3){
-      $('#warn').innerHTML=`⚠️ 你收到的音檔比我們做字幕的版本${diff>0?'長':'短'} ${Math.abs(diff|0)} 秒（節目方插的廣告不同），字幕可能會對不上。<button onclick="startAlign()" style="color:var(--hi);text-decoration:underline">對齊字幕</button>`;
-      $('#warn').classList.add('on');
-    }
-    tick(true);
-  });
-  setMS();
+/* ── 資料庫 ── */
+function buildLibrary(b){
+  const ss=subs(), st=LS.get('stars',[]), due=st.filter(x=>(x.due||0)<=Date.now()).length;
+  b.innerHTML=`<div class="lt">資料庫</div><div class="list">
+  <button class="row" data-go="shows">${ICON.shows}<span class="rt">節目</span><span class="rv">${ss.length}</span>${ICON.chev}</button>
+  <button class="row" data-go="review">${ICON.cards}<span class="rt">收藏的句子・複習</span><span class="rv">${due?due+' 句到期':st.length+' 句'}</span>${ICON.chev}</button>
+  <button class="row" data-go="terms">${ICON.words}<span class="rt">常出現的詞與句型</span>${ICON.chev}</button>
+  <button class="row" data-go="device">${ICON.key}<span class="rt">這台裝置</span><span class="rv">${KEY?'鑰匙已安裝':'需要安裝連結'}</span>${ICON.chev}</button></div>
+  <div class="sec"><h2>我追蹤的節目</h2></div>${ss.length?`<div class="grid">${ss.map(s=>{SHOWS.set(s.sid,Object.assign(SHOWS.get(s.sid)||{},s));return tileShow(SHOWS.get(s.sid),{grid:true})}).join('')}</div>`:'<div class="empty">到「搜尋」或「探索」找節目，按追蹤</div>'}`+foot();
 }
-function closeEp(){au.pause();savePos();$('#player').classList.remove('on');$('#home').style.display='';pop.classList.remove('on');renderHome();if(location.hash)history.replaceState(null,'',location.pathname)}
-window.addEventListener('popstate',()=>{if($('#player').classList.contains('on'))closeEp()});
-document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
-function tab(t){
-  document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  const L=$('#list'), st=new Set(LS.get('star',[]).filter(x=>x.eid===EP.eid).map(x=>x.i));
-  if(t==='tx'){
-    L.innerHTML=EP.segs.map((s,i)=>`<div class="s" id="s${i}" onclick="tapS(${i},event)"><div class="n">${fmt(s.s)}</div><div class="b"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh)}</div></div><button class="st${st.has(i)?' on':''}" onclick="star(${i},this,event)">${st.has(i)?'★':'☆'}</button></div>`).join('');
-    cur=-1; tick(true);
-  }else if(t==='voc'){
-    L.innerHTML='<div class="desc">本集挑出的進階單字（點一下跳到原句）</div>'+EP.voc.map(v=>`<div class="v" onclick="findWord('${esc(v.w)}')"><div class="w">${esc(v.sf||v.w)}<small>${esc(v.pos)}</small></div><div class="zz">${esc(v.zh)}</div>${v.tip?`<div class="x">${esc(v.tip).replace(/　\|　/g,'<br>')}</div>`:''}</div>`).join('');
+function buildShows(b){const ss=subs();b.innerHTML=`<div class="lt">節目</div>`+(ss.length?ss.map(s=>`<button class="sres" style="margin-left:20px;width:calc(100% - 20px)" data-show="${esc(s.sid)}"><img src="${esc(s.art||'icon512.png')}" alt=""><div class="st"><b>${esc(s.name)}</b><small>${esc(s.zh||s.by)}</small><small>${[...EPS.values()].filter(e=>e.sid===s.sid&&e.ready).length} 集有字幕</small></div>${ICON.chev}</button>`).join(''):'<div class="empty">還沒有追蹤任何節目</div>')}
+function buildDevice(b){
+  b.innerHTML=`<div class="lt">這台裝置</div>${KEY?`<div class="note"><b>鑰匙已安裝 ✓</b><br>可以播放加密的對齊音檔，也可以送出「做字幕」與「追蹤」請求。<br>如果把這個 App 從主畫面刪掉重加，請用完整的安裝連結（含 #k=）打開後再加入主畫面。</div>`:keyNote()}
+  <div class="note"><b>做字幕要多久？</b><br>雲端每 10 分鐘看一次你的請求（GitHub 排程有時會晚 5–15 分鐘）；接單後一小時的節目約 13–20 分鐘做好，再加 2–3 分鐘上架。所以通常 <b>20–45 分鐘</b>。追蹤中的節目每天清晨 4 點自動做最新一集。</div>
+  <div class="note"><b>為什麼字幕一定對得上？</b><br>有字幕的單集播的是雲端「做字幕時用的同一份音檔」（加密後放在網站上，只有這台裝置的鑰匙打得開），不是重新向節目方下載，所以不會因為每次插的廣告不同而跑掉。還沒字幕的單集直接播節目原始音檔。</div>
+  <div class="note"><b>已下載的對齊音檔</b><br><span id="dvC">計算中…</span><br><button class="btn" id="dvClr" style="margin-top:8px">清除下載（之後播放會重新下載）</button></div>`+foot();
+  cacheInfo().then(t=>{const e=$('#dvC',b);if(e)e.textContent=t});
+  const c=$('#dvClr',b);if(c)c.onclick=async()=>{await caches.delete(ACACHE);toast('已清除');buildDevice(b)};
+}
+
+/* ── 搜尋 ── */
+function buildSearch(b,pg){
+  if(b.dataset.built){return}b.dataset.built=1;
+  b.innerHTML=`<div class="lt">搜尋</div><div class="sbox"><svg class="ic" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 6 12l4.3 4.3a1.1 1.1 0 0 1-1.6 1.6L15 16.6A7.5 7.5 0 1 1 10.5 3Zm0 2.2a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6Z"/></svg><input id="sq" type="search" enterkeyhint="search" placeholder="節目、主題，或貼上 RSS／Apple Podcasts 連結" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div id="sr"></div>`;
+  const sr=$('#sr',b), sq=$('#sq',b);
+  const cats=()=>{sr.innerHTML=`<div class="sec"><h2>瀏覽類別</h2></div><div class="cats">${CATS.map((c,i)=>`<button class="cat" data-c="${i}" style="background:linear-gradient(135deg,${c.c})"><small>${esc(c.e)}</small>${esc(c.t)}</button>`).join('')}</div>
+    <div class="note" style="margin-top:22px"><b>匯入任何 Podcast</b><br>在上面搜尋節目名稱，或直接貼上 Apple Podcasts 連結、RSS 網址。任何單集都能馬上播原音；按「做字幕」雲端就會轉成英中逐句字幕。</div>`;
+    $$('[data-c]',sr).forEach(x=>x.onclick=()=>openCat(+x.dataset.c))};
+  cats();
+  let t=null;
+  const run=async()=>{const q=sq.value.trim();if(!q){cats();return}
+    const ap=q.match(/podcasts\.apple\.com\/.*?id(\d{5,})/)||q.match(/^id?(\d{6,})$/);
+    if(ap){sq.blur();openItunesShow(ap[1]);return}
+    if(/^https?:\/\//i.test(q)){await openFeedUrl(q);return}
+    sr.innerHTML='<div class="empty"><span class="spin"></span></div>';
+    try{const [p,e]=await Promise.all([itunes(`search?media=podcast&entity=podcast&limit=20&country=US&term=${encodeURIComponent(q)}`),itunes(`search?media=podcast&entity=podcastEpisode&limit=12&country=US&term=${encodeURIComponent(q)}`)]);
+      if(sq.value.trim()!==q)return;
+      const shows=[];for(const r of p.results||[])if(r.feedUrl)shows.push(await showFromItunes(r));
+      const eps=[];for(const r of e.results||[]){if(!r.episodeUrl||!r.feedUrl)continue;const s=await showFromItunes({collectionId:r.collectionId,collectionName:r.collectionName,feedUrl:r.feedUrl,artworkUrl600:r.artworkUrl600,artistName:r.artistName||''});eps.push(await epFromItunes(s,r))}
+      sr.innerHTML=(shows.length?`<div class="sec"><h2>節目</h2></div>${shows.map(s=>`<button class="sres" style="margin-left:20px;width:calc(100% - 20px)" data-show="${esc(s.sid)}"><img src="${esc(s.art)}" alt="" loading="lazy"><div class="st"><b>${esc(s.name)}</b><small>${esc(s.by)}</small><small>${esc(s.genre||'')}${s.count?' · '+s.count+' 集':''}</small></div>${ICON.chev}</button>`).join('')}`:'')+
+        (eps.length?`<div class="sec"><h2>單集</h2></div><div class="list">${eps.map(x=>epRow(x)).join('')}</div>`:'')+(!shows.length&&!eps.length?'<div class="empty">找不到，換個關鍵字試試（英文較準）</div>':'');
+    }catch(err){sr.innerHTML='<div class="empty">連不上 Apple Podcasts 目錄，請稍後再試</div>'}};
+  sq.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(run,450)});
+  sq.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(t);run();sq.blur()}});
+}
+async function openFeedUrl(url){
+  const sid='f'+(await sha('SHA-1',url)).slice(0,8);
+  let s=[...SHOWS.values()].find(x=>x.feed===url)||{sid,name:'',by:'',art:'',feed:url,apple:''};
+  try{const r=await fetch(url);const x=new DOMParser().parseFromString(await r.text(),'text/xml');const ch=x.querySelector('channel');if(!ch)throw 0;
+    s.name=ch.querySelector(':scope>title')?.textContent||url;s.by=[...ch.children].find(n=>n.localName==='author')?.textContent||'';
+    s.art=[...ch.children].find(n=>n.localName==='image'&&n.getAttribute('href'))?.getAttribute('href')||ch.querySelector('image>url')?.textContent||'';
+    s.desc=(ch.querySelector(':scope>description')?.textContent||'').replace(/<[^>]+>/g,' ').slice(0,600);
+    SHOWS.set(sid,s);const items=[];
+    for(const it of [...x.querySelectorAll('item')].slice(0,40)){const en=it.querySelector('enclosure');if(!en)continue;const guid=it.querySelector('guid')?.textContent.trim()||en.getAttribute('url');
+      const eid=(await sha('SHA-1',guid)).slice(0,10);const k=sid+'/'+eid;const pd=new Date(it.querySelector('pubDate')?.textContent||'');
+      const du=[...it.children].find(n=>n.localName==='duration')?.textContent||'';const dsec=du.includes(':')?du.split(':').reduce((a,b)=>a*60+(+b||0),0):+du||0;
+      EPS.set(k,Object.assign({sid,eid,guid,title:it.querySelector('title')?.textContent||'',date:isNaN(pd)?'':pd.toISOString().slice(0,10),dur:dsec,audio:en.getAttribute('url'),desc:(it.querySelector('description')?.textContent||'').replace(/<[^>]+>/g,' ').slice(0,1200)},EPS.get(k)||{}));items.push(EPS.get(k))}
+    newPage(TAB,s.name,(b,pg)=>{pg._eps=items;buildShow(b,pg,s)});
+  }catch(e){
+    SHOWS.set(sid,s);s.name=s.name||'RSS 節目';
+    newPage(TAB,s.name,(b,pg)=>{buildShow(b,pg,s)});
+    toast('手機無法直接讀這個 RSS，按「追蹤」讓雲端去抓',3500);
+  }
+}
+
+/* ── 常出現的詞與句型 ── */
+async function buildTerms(b,pg){
+  pg._m=pg._m||'terms';
+  const T=await loadTerms();const list=pg._m==='terms'?T.terms:T.patterns;
+  b.innerHTML=`<div class="lt">常出現的詞</div><div class="seg"><button data-m="terms" class="${pg._m==='terms'?'on':''}">專業詞彙</button><button data-m="patterns" class="${pg._m==='patterns'?'on':''}">說法・句型</button></div>
+  <p class="sub pad" style="margin:0 0 6px">從 ${T.n||0} 集有字幕的節目整理：在兩集以上重複出現的${pg._m==='terms'?'詞':'說法'}。你的領域會一直聽到它們，點開看原句、點原句直接跳去聽。</p>
+  <div class="list">${(list||[]).map((t,i)=>`<div class="term" data-i="${i}"><button class="th"><span class="tk">${esc(t.sf||t.k)}</span><span class="tz">${esc(t.zh||'')}</span><span class="tn">${t.df} 集・${t.tf} 次</span></button><div class="occ"></div></div>`).join('')||'<div class="empty">累積兩集以上有字幕的節目後就會出現</div>'}</div>`+foot();
+  $$('.seg button',b).forEach(x=>x.onclick=()=>{pg._m=x.dataset.m;buildTerms(b,pg)});
+  $$('.term',b).forEach(el=>$('.th',el).onclick=async()=>{el.classList.toggle('open');if(!el.classList.contains('open')||el._f)return;el._f=1;const t=list[+el.dataset.i];const box=$('.occ',el);box.innerHTML='<span class="spin"></span>';
+    const rx=new RegExp('('+(t.k.split(' ').map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]").slice(0,Math.max(4,w.length-2))).join('\\w*\\s+')+'\\w*)','i');
+    let h='';for(const [sid,eid,i] of t.occ){const tr=await transcript(sid,eid).catch(()=>null);const s=tr?.segs?.[i];if(!s)continue;
+      h+=`<button class="oc" data-occ="${esc(sid+'/'+eid+'/'+i)}">${esc(s.en).replace(rx,'<mark>$1</mark>')}<small>${esc(s.zh||'')}</small><small>${esc(showName(sid))}・${fmt(s.s)}</small></button>`}
+    box.innerHTML=h||'<span class="sub">原句已下架</span>'});
+}
+const TR=new Map();
+async function transcript(sid,eid){const k=sid+'/'+eid;if(!TR.has(k))TR.set(k,getJSON(`data/${sid}/${eid}.json`).catch(e=>{TR.delete(k);throw e}));return TR.get(k)}
+
+/* ── 複習收藏的句子（間隔 0→1→3→7→14→30 天）── */
+const GAPS=[1,3,7,14,30];
+function buildReview(b,pg){
+  const st=LS.get('stars',[]);const due=st.filter(x=>(x.due||0)<=Date.now()).sort((a,b)=>(a.due||0)-(b.due||0));
+  const c=due[0];
+  b.innerHTML=`<div class="lt">複習</div>`+(c?`<p class="sub pad" style="margin:0 0 4px">今天還有 ${due.length} 句。先聽、自己說說看意思，再看中文。</p>
+  <div class="card"><div class="cen">${esc(c.en)}</div><div class="czh hide" id="rvZ">${esc(c.zh)}</div><div class="csrc">${esc(showName(c.sid)||'')}・${esc(c.title||'')}</div></div>
+  <div class="cbtns"><button class="btn" id="rvPlay">${ICON.play}聽原音</button><button class="btn" id="rvShow">看中文</button></div>
+  <div class="cbtns"><button class="btn" id="rvAgain" style="color:var(--bad)">還不熟</button><button class="btn pri" id="rvOk">記住了</button></div>`
+  :`<div class="note">${st.length?'今天的句子都複習完了 👏 明天再來。':'還沒有收藏的句子。播放時按右上角的 ☆，把聽不懂的句子收進來。'}</div>`)+
+  (st.length?`<div class="sec"><h2>全部收藏</h2><span class="sub">${st.length} 句</span></div><div class="list">${st.slice().reverse().map(x=>`<button class="oc" style="margin:0 20px 8px 0;width:calc(100% - 20px)" data-occ="${esc(x.sid+'/'+x.eid+'/'+x.i)}">${esc(x.en)}<small>${esc(x.zh)}</small><small>${esc(showName(x.sid))}・${(x.due||0)<=Date.now()?'今天複習':'下次 '+new Date(x.due).toLocaleDateString('zh-TW')}</small></button>`).join('')}</div>`:'')+foot();
+  if(!c)return;
+  $('#rvShow',b).onclick=()=>$('#rvZ',b).classList.remove('hide');
+  $('#rvPlay',b).onclick=()=>{const e=EPS.get(c.sid+'/'+c.eid)||{sid:c.sid,eid:c.eid,title:c.title,ready:true};EPS.set(c.sid+'/'+c.eid,e);play(e,{seg:c.i,rep:true})};
+  const grade=ok=>{const all=LS.get('stars',[]);const x=all.find(y=>y.sid===c.sid&&y.eid===c.eid&&y.i===c.i);if(x){x.lvl=ok?Math.min((x.lvl||0)+1,GAPS.length):0;x.due=Date.now()+(ok?GAPS[x.lvl-1]:0.0035)*864e5}LS.set('stars',all);buildReview(b,pg)};
+  $('#rvOk',b).onclick=()=>grade(true);$('#rvAgain',b).onclick=()=>grade(false);
+}
+
+/* ================================================================
+   播放器
+   ================================================================ */
+const ACACHE='pc-audio-v1';
+let P={e:null,tr:null,pinned:false,blob:null,cur:-1,mode:null,shaT:null,loadId:0,peek:new Set(),follow:true,userT:0};
+const SPDS=[0.75,0.85,1,1.15,1.3,1.5];
+const SUBM=[['both','英中'],['en','英'],['zh','中'],['none','盲聽']];
+// 一小段靜音：點下去的當下先播它，iPhone 才允許解密完成後自動開始播
+const SILENT=(()=>{const n=800,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+
+async function cacheInfo(){try{const c=await caches.open(ACACHE);const ks=await c.keys();let n=0;for(const k of ks){const r=await c.match(k);n+=+(r.headers.get('content-length')||0)}return `${ks.length} 集、約 ${(n/1e6).toFixed(0)} MB（最多保留最近 6 集，可離線播放）`}catch(e){return '—'}}
+async function fetchSealed(sid,eid,onp){
+  const url=`audio/${sid}__${eid}.bin`;
+  let c=null;try{c=await caches.open(ACACHE);const hit=await c.match(url);if(hit)return new Uint8Array(await hit.arrayBuffer())}catch(e){}
+  const r=await fetch(url);if(!r.ok)throw new Error('音檔下載失敗 '+r.status);
+  const total=+r.headers.get('content-length')||0;let got=0;const parts=[];
+  if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(total?got/total:0,got)}}
+  else{parts.push(new Uint8Array(await r.arrayBuffer()))}
+  const all=new Uint8Array(parts.reduce((a,p)=>a+p.length,0));let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+  try{if(c){await c.put(url,new Response(all,{headers:{'content-length':String(all.length)}}));const ks=await c.keys();for(const k of ks.slice(0,Math.max(0,ks.length-6)))await c.delete(k)}}catch(e){}
+  return all;
+}
+async function openSealed(sid,eid,all){
+  if(String.fromCharCode(...all.slice(0,4))!=='PCA1')throw new Error('音檔格式不對');
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(4,16),additionalData:enc.encode(sid+'/'+eid)},KEY,all.slice(16));
+  return new Blob([plain],{type:'audio/mp4'});
+}
+function stat(html){const s=$('#npStat');s.innerHTML=html||'';s.classList.toggle('on',!!html)}
+
+async function play(e,{seg=null,rep=false}={}){
+  const same=P.e&&P.e.sid===e.sid&&P.e.eid===e.eid&&au.src;
+  openNP();
+  if(same){if(seg!=null&&P.tr)seekSeg(seg);if(rep)setMode('rep',true);if(au.paused)au.play().catch(()=>{});return}
+  savePos();
+  const id=++P.loadId;
+  au.src=SILENT;au.play().catch(()=>{});            // 先在點擊當下解鎖播放
+  if(P.blob){URL.revokeObjectURL(P.blob);P.blob=null}
+  P.e=e;P.tr=null;P.cur=-1;P.pinned=false;P.peek.clear();
+  const h=LS.get('hist',[]).filter(k=>k!==e.sid+'/'+e.eid);h.unshift(e.sid+'/'+e.eid);LS.set('hist',h.slice(0,30));
+  fillNP();renderLyrics();
+  const start=seg!=null?null:(LS.get('pos',{})[e.sid+'/'+e.eid]||0);
+  if(e.ready){
+    if(!KEY){stat(`這集有字幕，但這台裝置還沒安裝鑰匙，所以打不開對齊音檔。<br><button onclick="switchTab('library');GO.device();closeNP()">去安裝鑰匙</button>　或　<button id="npOrig">先播原始音檔（字幕可能對不上）</button>`);
+      const o=$('#npOrig');if(o)o.onclick=()=>playStream(e,start,id);transcript(e.sid,e.eid).then(tr=>{if(id!==P.loadId)return;P.tr=tr;renderLyrics()}).catch(()=>{});return}
+    stat(`<span class="spin" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span>　正在載入對齊音檔…<div class="lbar"><i id="npLb"></i></div>`);
+    try{
+      const [tr,all]=await Promise.all([transcript(e.sid,e.eid),fetchSealed(e.sid,e.eid,(f,n)=>{const b=$('#npLb');if(b)b.style.width=(f*100).toFixed(0)+'%';const s=$('#npStat');if(s&&s.firstChild&&s.childNodes[1])s.childNodes[1].nodeValue=`　正在載入對齊音檔… ${(n/1e6).toFixed(1)} MB`})]);
+      if(id!==P.loadId)return;
+      P.tr=tr;Object.assign(e,{title_zh:tr.title_zh,desc:tr.desc,desc_zh:tr.desc_zh,art:e.art||tr.art,dur:tr.total});
+      const blob=await openSealed(e.sid,e.eid,all);if(id!==P.loadId)return;
+      P.blob=URL.createObjectURL(blob);P.pinned=true;stat('');
+      fillNP();renderLyrics();
+      au.src=P.blob;au.playbackRate=LS.get('spd',1);
+      await once(au,'loadedmetadata');if(id!==P.loadId)return;
+      if(seg!=null)au.currentTime=tr.segs[seg]?.s||0;else if(start>3&&start<au.duration-5)au.currentTime=Math.max(0,start-2);
+      au.play().catch(()=>{});if(rep)setMode('rep',true);
+      setTab(LS.get('npTab','ly'));
+    }catch(err){if(id!==P.loadId)return;
+      stat(`載入失敗：${esc(err.message||err)}。<button id="npRetry">再試一次</button>　或　<button id="npOrig">播原始音檔</button>`);
+      $('#npRetry').onclick=()=>{P.e=null;play(e,{seg,rep})};$('#npOrig').onclick=()=>playStream(e,start,id)}
   }else{
-    L.innerHTML=`<div class="desc"><b>節目介紹（中譯）</b><br>${esc(EP.desc_zh||'—')}</div><div class="desc" style="color:var(--mut)">${esc(EP.desc||'')}</div>
-    <div class="desc">原節目頁面：${EP.link?`<a href="${esc(EP.link)}" target="_blank">打開</a>`:'—'}<br>字幕製作：${esc(EP.made)}・共 ${EP.segs.length} 句<br>字幕對齊點：${AN.length?AN.map(a=>'第'+(a[0]+1)+'句 '+(a[1]>=0?'+':'')+a[1].toFixed(1)+'秒').join('、'):'無（原始時間）'} <button onclick="AN=[];LS.set('an_'+EP.eid,AN);buildAdj();toast('已清除');tab('info')" style="color:var(--acc)">清除</button></div>`;
+    const st=status(e);
+    playStream(e,start,id);
+    stat(st.k==='none'?`這集還沒有字幕，正在播節目原始音檔。<br><button id="npReq">做英中字幕</button>（約 20–45 分鐘，做好會出現在首頁）`
+      :st.k==='failed'?`雲端做字幕失敗。<button id="npReq">再試一次</button>`:`${esc(st.t)}。先聽原音，做好後重新點這集就有字幕。`);
+    const r=$('#npReq');if(r)r.onclick=()=>{request(e);stat('已送出，做好後首頁「最新有字幕」會出現這集。')};
   }
 }
-function findWord(w){const re=new RegExp('\\b'+w.slice(0,Math.max(4,w.length-2)),'i');const i=EP.segs.findIndex(s=>re.test(s.en));tab('tx');if(i>=0){seekTo(i);}}
-function star(i,btn,ev){ev.stopPropagation();let st=LS.get('star',[]);const k=st.findIndex(x=>x.eid===EP.eid&&x.i===i);
-  if(k>=0){st.splice(k,1);btn.textContent='☆';btn.classList.remove('on')}else{const s=EP.segs[i];st.push({eid:EP.eid,show:EP.show,i,en:s.en,zh:s.zh,title:EP.title});btn.textContent='★';btn.classList.add('on');toast('已收藏到句庫')}
-  LS.set('star',st)}
-function tapS(i,ev){
-  if(aligning){const o=au.currentTime-EP.segs[i].s;AN=AN.filter(a=>a[0]<i);AN.push([i,o]);LS.set('an_'+EP.eid,AN);buildAdj();aligning=false;document.body.classList.remove('align');$('#warn').classList.remove('on');toast('已對齊，從這句之後都跟上了');tick(true);return}
-  if(document.body.classList.contains('m-none')){const e=$('#s'+i);if(!e.classList.contains('peek')){e.classList.add('peek');return}}
-  seekTo(i);
+function playStream(e,start,id){
+  if(!e.audio){stat('找不到這集的音檔網址');return}
+  P.pinned=false;au.src=e.audio;au.playbackRate=LS.get('spd',1);
+  once(au,'loadedmetadata').then(()=>{if(id!==P.loadId)return;if(start>3)au.currentTime=start});au.play().catch(()=>{});
 }
-function startAlign(){if(!EP)return;tab('tx');aligning=true;document.body.classList.add('align');$('#warn').classList.add('on');if(au.paused)au.play();$('#warn').innerHTML='🎯 對齊中：等你<b>聽到</b>某一句開始念的時候，立刻點那一句。之後如果中途又跑掉（插了廣告），再按一次 🎯 就好。';}
-function seekTo(i){i=Math.max(0,Math.min(EP.segs.length-1,i));clearTimeout(shaTimer);au.currentTime=ADJ[i]+0.01;tick(true);if(au.paused)au.play()}
-function go(d){const i=cur<0?0:cur+d;seekTo(i)}
-function jump(d){au.currentTime=Math.max(0,au.currentTime+d)}
-function toggle(){au.paused?au.play():au.pause()}
-function offOf(i){let o=AN.length?AN[0][1]:0;for(const a of AN){if(a[0]<=i)o=a[1];else break}return o}
-function buildAdj(){AN.sort((a,b)=>a[0]-b[0]);ADJ=EP.segs.map((s,i)=>s.s+offOf(i));for(let i=1;i<ADJ.length;i++)if(ADJ[i]<ADJ[i-1])ADJ[i]=ADJ[i-1]}
-function idxAt(T){let lo=0,hi=ADJ.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(ADJ[m]<=T){r=m;lo=m+1}else hi=m-1}return r}
+const once=(el,ev)=>new Promise((ok,no)=>{const f=()=>{el.removeEventListener(ev,f);el.removeEventListener('error',g);ok()};const g=()=>{el.removeEventListener(ev,f);el.removeEventListener('error',g);no(new Error('音檔無法播放'))};el.addEventListener(ev,f);el.addEventListener('error',g)});
+
+/* 全螢幕播放頁 */
+function openNP(){$('#np').classList.add('on');document.body.style.overflow='hidden';if(P.tr)scrollCur(true)}
+function closeNP(){$('#np').classList.remove('on');closePop()}
+function fillNP(){
+  const e=P.e;if(!e)return;const art=artOf(e),sn=showName(e.sid);
+  ['#npArt','#npSmImg','#npBg','#mImg'].forEach(s=>{if($(s).getAttribute('src')!==art)$(s).src=art});
+  $('#npT').textContent=$('#npSmT').textContent=$('#mT').textContent=e.title||'';
+  $('#npS').textContent=$('#npSmS').textContent=$('#mS').textContent=sn+(e.date?' · '+dateZh(e.date):'');
+  $('#npZ').textContent=e.title_zh||'';
+  $('#mini').classList.add('on');
+  tint(art);setMS();updTools();
+}
+function tint(src){
+  const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');x.drawImage(im,0,0,12,12);const d=x.getImageData(0,0,12,12).data;
+    let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);const w=1+(mx-mn)/40;r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}
+    r/=n;g/=n;b/=n;const k=Math.min(1,150/Math.max(r,g,b,1));$('#np').style.setProperty('--npc',`rgb(${r*k|0},${g*k|0},${b*k|0})`)}catch(e){fallbackTint(src)}};
+  im.onerror=()=>fallbackTint(src);im.src=src}
+function fallbackTint(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;$('#np').style.setProperty('--npc',`hsl(${h},35%,28%)`)}
+
+function renderLyrics(){
+  const L=$('#npLy');const tr=P.tr;
+  if(!tr){L.innerHTML=P.e&&!P.e.ready?`<div style="opacity:.7;font-size:20px;font-weight:700;padding-top:6vh">這集還沒有字幕</div>`:'';$('#np').classList.remove('ly');return}
+  const stars=new Set(LS.get('stars',[]).filter(x=>x.sid===P.e.sid&&x.eid===P.e.eid).map(x=>x.i));
+  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
+  P.cur=-1;tick(true);
+}
+function setTab(t){LS.set('npTab',t);const np=$('#np');
+  np.classList.toggle('ly',(t==='ly'||t==='pv')&&!!P.e);np.classList.toggle('pv',t==='pv');
+  $('#tLy').classList.toggle('on',t==='ly');$('#tInfo').classList.toggle('on',t==='pv');
+  if(t==='pv')renderPanel();if(t==='ly')scrollCur(true)}
+function renderPanel(){const e=P.e,tr=P.tr;const p=$('#npPanel');if(!e){p.innerHTML='';return}
+  p.innerHTML=`${tr&&tr.voc&&tr.voc.length?`<h3>本集單字（點一下跳到原句）</h3>${tr.voc.map(v=>`<button class="vw" data-w="${esc(v.w)}"><b>${esc(v.sf||v.w)}<small>${esc(v.pos)}</small></b><div class="z">${esc(v.zh)}</div>${v.tip?`<div class="x">${esc(v.tip).replace(/　\|　/g,'<br>')}</div>`:''}</button>`).join('')}`:''}
+  <h3>本集介紹</h3>${e.desc_zh?`<p>${esc(e.desc_zh)}</p>`:''}<p style="opacity:.7">${esc(e.desc||'—')}</p>
+  ${tr?`<h3>字幕資訊</h3><p style="opacity:.7">雲端製作：${esc(tr.made||'')}・${tr.segs.length} 句${tr.cut?'・只做前 95 分鐘':''}<br>${P.pinned?'播放的是做字幕用的同一份音檔，時間完全對齊。':'目前播放原始音檔。'}</p>`:''}`;
+  $$('[data-w]',p).forEach(b=>b.onclick=()=>{const w=b.dataset.w;const re=new RegExp('\\b'+w.slice(0,Math.max(4,w.length-2)),'i');const i=tr.segs.findIndex(s=>re.test(s.en));setTab('ly');if(i>=0)seekSeg(i)});
+}
+function segAt(T){const S=P.tr.segs;let lo=0,hi=S.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(S[m].s<=T+0.05){r=m;lo=m+1}else hi=m-1}return r}
+function seekSeg(i){if(!P.tr)return;i=Math.max(0,Math.min(P.tr.segs.length-1,i));clearTimeout(P.shaT);au.currentTime=P.tr.segs[i].s+0.01;P.follow=true;$('#npFollow').classList.remove('on');tick(true);if(au.paused)au.play().catch(()=>{})}
+function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');L.scrollTo({top:el.offsetTop-L.clientHeight*0.3,behavior:instant?'auto':'smooth'})}
+function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;
+  return ws.map((x,j)=>`<span data-t="${w?(s.s+w[j]/100).toFixed(2):''}">${esc(x)}</span>`).join(' ')}
 function tick(force){
-  if(!EP)return;
-  const T=au.currentTime, i=idxAt(T);
-  $('#tc').textContent=fmt(au.currentTime); if(!$('#sk')._drag)$('#sk').value=au.currentTime;
-  if(cur>=0&&mode&&!force){
-    const s=EP.segs[cur], t=T-offOf(cur);
-    if(t>=s.e+0.12&&t<s.e+3){
-      if(mode==='rep'){au.currentTime=ADJ[cur];return}
-      if(mode==='sha'&&!au.paused){au.pause();clearTimeout(shaTimer);const nx=Math.min(cur+1,EP.segs.length-1);
-        shaTimer=setTimeout(()=>{if(mode==='sha'){au.currentTime=ADJ[nx]+0.01;au.play()}},Math.min(9000,(s.e-s.s)*1300+700));return}
+  const T=au.currentTime||0, d=au.duration||P.e?.dur||0;
+  if(!scrub._drag){$('#scrubFill').style.width=(d?T/d*100:0)+'%';$('#tCur').textContent=fmt(T);$('#tLeft').textContent='-'+fmt(Math.max(0,d-T))}
+  $('#mProg').style.width=(d?T/d*100:0)+'%';
+  if(P.tr){
+    const S=P.tr.segs;
+    if(P.cur>=0&&P.mode&&!force){const s=S[P.cur];
+      if(T>=s.e+0.15&&T<s.e+3){
+        if(P.mode==='rep'){au.currentTime=s.s+0.01;return}
+        if(P.mode==='sha'&&!au.paused){au.pause();clearTimeout(P.shaT);const nx=Math.min(P.cur+1,S.length-1);
+          stat('🗣 換你跟著說一次…');P.shaT=setTimeout(()=>{if(P.mode==='sha'){stat('');au.currentTime=S[nx].s+0.01;au.play()}},Math.min(10000,(s.e-s.s)*1300+800));return}}}
+    const i=segAt(T);
+    if(i!==P.cur||force){
+      const L=$('#npLy');const old=$('.ln.cur',L);if(old){old.classList.remove('cur');$('.en',old).textContent=S[+old.dataset.i].en}
+      $$('.ln.near',L).forEach(x=>x.classList.remove('near'));
+      P.cur=i;const el=L.children[i];
+      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
+        if(P.follow&&$('#np').classList.contains('on'))scrollCur(force)}
+      $('#npStar').classList.toggle('on',isStar(i));
     }
+    const el=$('#npLy .ln.cur');if(el)for(const sp of el.querySelectorAll('.en span')){const t=+sp.dataset.t;sp.classList.toggle('on',!sp.dataset.t||t<=T+0.08)}
   }
-  if(i!==cur||force){
-    document.querySelectorAll('.s.cur').forEach(o=>{o.classList.remove('cur');o.querySelector('.en').textContent=EP.segs[+o.id.slice(1)].en});
-    cur=i; const el=$('#s'+i);
-    if(el){el.classList.add('cur'); const L=$('#list'); const r=el.getBoundingClientRect(), lr=L.getBoundingClientRect();
-      if(r.top<lr.top+20||r.bottom>lr.bottom-20)L.scrollTo({top:el.offsetTop-L.clientHeight*0.3,behavior:force?'auto':'smooth'})}
-    if(el)el.querySelector('.en').innerHTML=EP.segs[i].en.split(/(\s+)/).map(w=>/\S/.test(w)?`<span onclick="lookup(this,event)">${esc(w)}</span>`:w).join('');
-  }
-  if(performance.now()-lastSave>5000){savePos();lastSave=performance.now()}
+  if(performance.now()-(tick._s||0)>4000){tick._s=performance.now();savePos();posState()}
 }
-au.addEventListener('timeupdate',()=>tick());
-setInterval(()=>{if(!au.paused&&mode)tick()},120);
-au.addEventListener('play',()=>{$('#pp').textContent='❚❚'});
-au.addEventListener('pause',()=>{$('#pp').textContent='▶';savePos()});
-au.addEventListener('error',()=>toast('音檔載入失敗，請檢查網路'));
-const sk=$('#sk'); sk.addEventListener('input',()=>{sk._drag=true;$('#tc').textContent=fmt(sk.value)}); sk.addEventListener('change',()=>{sk._drag=false;au.currentTime=+sk.value});
-function savePos(){if(EP&&au.currentTime>1)LS.set('pos_'+EP.eid,au.currentTime)}
-function updOpts(){
-  const sm=LS.get('sub','both'); document.body.className='m-'+sm+(aligning?' align':'');
-  $('#oSub').textContent='字幕：'+SUBS.find(x=>x[0]===sm)[1];
-  $('#oSpd').textContent='速度 '+au.playbackRate+'×';
-  $('#oRep').classList.toggle('on',mode==='rep'); $('#oSha').classList.toggle('on',mode==='sha');
-}
-function cycleSub(){const sm=LS.get('sub','both');const k=(SUBS.findIndex(x=>x[0]===sm)+1)%SUBS.length;LS.set('sub',SUBS[k][0]);updOpts();toast('字幕：'+SUBS[k][1])}
-function cycleSpd(){const k=(SPDS.indexOf(au.playbackRate)+1)%SPDS.length;au.playbackRate=SPDS[k];LS.set('spd',SPDS[k]);updOpts()}
-function setMode(m){mode=mode===m?null:m;clearTimeout(shaTimer);updOpts();toast(mode==='rep'?'單句重複：同一句一直播':mode==='sha'?'每句停：每句播完停一下讓你跟著念':'恢復連續播放');if(mode==='sha'&&au.paused)au.play()}
-async function lookup(el,ev){
-  if(ev)ev.stopPropagation();
-  document.querySelectorAll('.s .sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
-  const w=el.textContent.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,''); if(!w)return;
-  const vv=(EP.voc||[]).find(v=>v.w.toLowerCase()===w.toLowerCase()||(v.sf||'').toLowerCase()===w.toLowerCase());
-  $('#popC').innerHTML=`<b>${esc(w)}</b><div class="zz">查詢中…</div>`;pop.classList.add('on');
-  try{
-    const d=await (await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&dt=bd&dj=1&q='+encodeURIComponent(w))).json();
+let raf=0;function loop(){tick();raf=au.paused?0:requestAnimationFrame(loop)}
+au.addEventListener('play',()=>{updPP();if(!raf)raf=requestAnimationFrame(loop)});
+au.addEventListener('pause',()=>{updPP();savePos()});
+au.addEventListener('timeupdate',()=>{if(!raf)tick()});
+au.addEventListener('ratechange',posState);
+au.addEventListener('loadedmetadata',posState);
+au.addEventListener('ended',()=>{savePos();updPP()});
+function updPP(){const p=au.paused||au.src===SILENT;$('#bPP').innerHTML=p?ICON.play:ICON.pause;$('#mPP').innerHTML=p?ICON.play:ICON.pause;$('#np').classList.toggle('paused',p);
+  if('mediaSession' in navigator)navigator.mediaSession.playbackState=p?'paused':'playing'}
+function savePos(){if(!P.e||au.src===SILENT||!(au.currentTime>1))return;const m=LS.get('pos',{});m[P.e.sid+'/'+P.e.eid]=Math.round(au.currentTime);LS.set('pos',m)}
+const toggle=()=>{if(!P.e)return;if(au.paused)au.play().catch(()=>{});else au.pause()};
+const jump=d=>{au.currentTime=Math.max(0,Math.min((au.duration||1e9)-1,au.currentTime+d));tick(true)};
+$('#bPP').onclick=toggle;$('#mPP').onclick=e=>{e.stopPropagation();toggle()};
+$('#mFF').innerHTML=ICON.ff;$('#mFF').onclick=e=>{e.stopPropagation();jump(30)};
+$('#bBack').onclick=()=>jump(-15);$('#bFwd').onclick=()=>jump(30);
+$('#mini').onclick=openNP;$('#npDown').onclick=closeNP;
+$('#tLy').onclick=()=>setTab($('#np').classList.contains('ly')&&!$('#np').classList.contains('pv')?'cover':'ly');
+$('#tInfo').onclick=()=>setTab($('#np').classList.contains('pv')?'ly':'pv');
+$('#tSpd').onclick=()=>{const k=(SPDS.indexOf(au.playbackRate)+1)%SPDS.length;au.playbackRate=SPDS[k];LS.set('spd',SPDS[k]);updTools();toast('播放速度 '+SPDS[k]+'×',1200)};
+$('#tSub').onclick=()=>{const m=LS.get('sub','both');const k=(SUBM.findIndex(x=>x[0]===m)+1)%SUBM.length;LS.set('sub',SUBM[k][0]);P.peek.clear();$$('.ln.peek').forEach(x=>x.classList.remove('peek'));updTools();
+  toast({both:'英文＋中文',en:'只看英文',zh:'只看中文',none:'盲聽：字幕模糊，點一下偷看'}[SUBM[k][0]],1500)};
+$('#tRep').onclick=()=>setMode('rep');$('#tSha').onclick=()=>setMode('sha');
+function setMode(m,force){P.mode=force?m:(P.mode===m?null:m);clearTimeout(P.shaT);stat('');updTools();
+  toast(P.mode==='rep'?'單句重複：這一句一直播':P.mode==='sha'?'跟讀：每句播完停下來讓你跟著說':'恢復連續播放',1600);if(P.mode&&au.paused&&P.e)au.play().catch(()=>{})}
+function updTools(){const m=LS.get('sub','both');const np=$('#np');np.classList.remove('m-both','m-en','m-zh','m-none');np.classList.add('m-'+m);
+  $('#tSub').textContent=SUBM.find(x=>x[0]===m)[1];$('#tSpd').textContent=au.playbackRate+'×';
+  $('#tRep').classList.toggle('on',P.mode==='rep');$('#tSha').classList.toggle('on',P.mode==='sha');
+  const has=!!P.tr;['#tSub','#tRep','#tSha'].forEach(s=>$(s).style.visibility=has?'':'hidden');$('#npStar').style.visibility=has?'':'hidden';updPP()}
+
+/* 拖曳進度條 */
+const scrub=$('#scrub');
+function scrubAt(x){const r=scrub.getBoundingClientRect();return Math.max(0,Math.min(1,(x-r.left)/r.width))}
+scrub.addEventListener('pointerdown',e=>{scrub._drag=true;scrub.classList.add('act');scrub.setPointerCapture(e.pointerId);mv(e)});
+const mv=e=>{if(!scrub._drag)return;const f=scrubAt(e.clientX),d=au.duration||0;$('#scrubFill').style.width=f*100+'%';$('#tCur').textContent=fmt(f*d);$('#tLeft').textContent='-'+fmt(d-f*d);scrub._f=f};
+scrub.addEventListener('pointermove',mv);
+scrub.addEventListener('pointerup',()=>{if(!scrub._drag)return;scrub._drag=false;scrub.classList.remove('act');if(au.duration)au.currentTime=scrub._f*au.duration;P.follow=true;tick(true)});
+scrub.addEventListener('pointercancel',()=>{scrub._drag=false;scrub.classList.remove('act')});
+
+/* 字幕互動：點句子跳過去；點正在播那句的字查中文；盲聽時先偷看 */
+const ly=$('#npLy');
+ly.addEventListener('click',e=>{const ln=e.target.closest('.ln');if(!ln)return;const i=+ln.dataset.i;
+  const sp=e.target.closest('span[data-t]');
+  if(sp&&ln.classList.contains('cur')){lookup(sp);return}
+  if(LS.get('sub','both')==='none'&&!ln.classList.contains('peek')){ln.classList.add('peek');return}
+  seekSeg(i)});
+const unfollow=()=>{P.follow=false;P.userT=Date.now();$('#npFollow').classList.add('on')};
+ly.addEventListener('touchmove',unfollow,{passive:true});ly.addEventListener('wheel',unfollow,{passive:true});
+$('#npFollow').onclick=()=>{P.follow=true;$('#npFollow').classList.remove('on');scrollCur()};
+setInterval(()=>{if(!P.follow&&Date.now()-P.userT>6000){P.follow=true;$('#npFollow').classList.remove('on');scrollCur()}},1000);
+
+/* 往下拉收起 */
+(()=>{const h=$('#npHead'),np=$('#np');let y0=null,dy=0;
+  h.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;np.classList.add('drag')},{passive:true});
+  h.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);np.style.transform=`translateY(${dy}px)`},{passive:true});
+  h.addEventListener('touchend',()=>{np.classList.remove('drag');np.style.transform='';if(dy>110)closeNP();y0=null})})();
+
+/* ☆ 收藏目前這句 */
+const isStar=i=>LS.get('stars',[]).some(x=>x.sid===P.e?.sid&&x.eid===P.e?.eid&&x.i===i);
+$('#npStar').onclick=()=>{if(!P.tr||P.cur<0)return;const i=P.cur,s=P.tr.segs[i];let st=LS.get('stars',[]);const k=st.findIndex(x=>x.sid===P.e.sid&&x.eid===P.e.eid&&x.i===i);
+  if(k>=0){st.splice(k,1);toast('已取消收藏',1200)}else{st.push({sid:P.e.sid,eid:P.e.eid,i,en:s.en,zh:s.zh,title:P.e.title,added:Date.now(),due:Date.now()+864e5,lvl:0});toast('已收藏，明天會出現在「複習」',1600)}
+  LS.set('stars',st);const el=$('#npLy').children[i];if(el){$('.star',el)?.remove();if(k<0)el.insertAdjacentHTML('beforeend','<span class="star">★</span>')}$('#npStar').classList.toggle('on',k<0)};
+
+/* 查字 */
+function closePop(){$('#pop').classList.remove('on');$('#scrim').classList.remove('on');$$('.ln .sel').forEach(x=>x.classList.remove('sel'))}
+$('#scrim').onclick=closePop;
+async function lookup(sp){
+  $$('.ln .sel').forEach(x=>x.classList.remove('sel'));sp.classList.add('sel');
+  const w=sp.textContent.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,'').replace(/[’]/g,"'");if(!w)return;
+  const v=(P.tr?.voc||[]).find(v=>v.w.toLowerCase()===w.toLowerCase()||(v.sf||'').toLowerCase()===w.toLowerCase());
+  const pop=$('#pop');pop.innerHTML=`<div class="pw">${esc(w)}<button class="say" id="say">${ICON.speak}</button></div><div class="pz">查詢中…</div>`;
+  pop.classList.add('on');$('#scrim').classList.add('on');$('#say').onclick=()=>speak(w);
+  const sent=P.tr?.segs?.[P.cur];
+  try{const d=await getJSON('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&dt=bd&dj=1&q='+encodeURIComponent(w));
     const main=(d.sentences||[]).map(x=>x.trans||'').join('');
-    const more=(d.dict||[]).slice(0,3).map(e=>`<small>${esc(e.pos)}：${esc(e.terms.slice(0,5).join('、'))}</small>`).join('<br>');
-    $('#popC').innerHTML=`<b>${esc(w)}</b> <button onclick="speak('${esc(w)}')" style="font-size:18px">🔈</button><div class="zz">${esc(main)}</div>${more}${vv&&vv.tip?'<br><small>'+esc(vv.tip).replace(/　\|　/g,'<br>')+'</small>':''}`;
-  }catch(e){$('#popC').innerHTML=`<b>${esc(w)}</b><div class="zz">${vv?esc(vv.zh):'查不到（網路問題）'}</div>`}
+    const more=(d.dict||[]).slice(0,3).map(e=>`<b>${esc(POS[e.pos]||e.pos)}</b>　${esc(e.terms.slice(0,6).join('、'))}`).join('<br>');
+    pop.innerHTML=`<div class="pw">${esc(w)}<button class="say" id="say">${ICON.speak}</button></div><div class="pz">${esc(main)}</div><div class="pd">${more}${v&&v.tip?'<br><br>'+esc(v.tip).replace(/　\|　/g,'<br>'):''}${sent?`<br><br><b>這句</b>　${esc(sent.zh||'')}`:''}</div>`;
+    $('#say').onclick=()=>speak(w);
+  }catch(e){pop.querySelector('.pz').textContent=v?v.zh:'查不到（網路問題）'}
 }
-function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
-function setMS(){
-  if(!('mediaSession' in navigator))return;
-  navigator.mediaSession.metadata=new MediaMetadata({title:EP.title,artist:((IDX.shows||[]).find(s=>s.id===EP.show)||{}).name||'',artwork:[{src:'icon512.png',sizes:'512x512',type:'image/png'}]});
-  const A=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
-  A('play',()=>au.play());A('pause',()=>au.pause());A('previoustrack',()=>go(-1));A('nexttrack',()=>go(1));
-  A('seekbackward',()=>jump(-15));A('seekforward',()=>jump(15));
-}
+const POS={noun:'名詞',verb:'動詞',adjective:'形容詞',adverb:'副詞',preposition:'介系詞',conjunction:'連接詞',pronoun:'代名詞',interjection:'感嘆詞',abbreviation:'縮寫',phrase:'片語'};
+function speak(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+
+/* 鎖定畫面／控制中心 */
+function setMS(){if(!('mediaSession' in navigator)||!P.e)return;const e=P.e,a=artOf(e);
+  navigator.mediaSession.metadata=new MediaMetadata({title:e.title||'',artist:showName(e.sid),album:e.ready?'英中字幕':'英中 Podcast',artwork:[{src:a,sizes:'600x600',type:'image/jpeg'},{src:new URL('icon512.png',location.href).href,sizes:'512x512',type:'image/png'}]});
+  const A=(n,f)=>{try{navigator.mediaSession.setActionHandler(n,f)}catch(x){}};
+  A('play',()=>au.play());A('pause',()=>au.pause());A('seekbackward',()=>jump(-15));A('seekforward',()=>jump(30));
+  A('seekto',d=>{au.currentTime=d.seekTime;tick(true)});
+  A('previoustrack',()=>P.tr?seekSeg(P.cur-1):jump(-15));A('nexttrack',()=>P.tr?seekSeg(P.cur+1):jump(30))}
+function posState(){try{if('mediaSession' in navigator&&au.duration&&isFinite(au.duration)&&au.src!==SILENT)navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate,position:Math.min(au.currentTime,au.duration)})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos()});
+
+/* ── 開始 ── */
+(async function boot(){
+  await setupKey();
+  await loadIndex();
+  newPage('home','首頁',buildHome);newPage('explore','探索',buildExplore);newPage('library','資料庫',buildLibrary);newPage('search','搜尋',buildSearch);
+  loadQueue().then(()=>{rerender();if(QUEUE.some(q=>q.status==='queued'||q.status==='making'))startPoll()});
+  if(Object.entries(LS.get('req',{})).some(([k,t])=>Date.now()-t<6*3600e3))startPoll();
+  updTools();
+})();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
-function fromHash(){const m=location.hash.match(/^#(\w+)\/(\w+)/);if(m&&(!EP||EP.eid!==m[2]||!$('#player').classList.contains('on')))openEp(m[1],m[2])}
-window.addEventListener('hashchange',fromHash);
-loadIndex().then(fromHash);
 </script>
 </body>
 </html>

@@ -1,12 +1,26 @@
-name: Podcast 逐句英中每日更新
+name: 英中 Podcast 雲端製作
 
+# 每 10 分鐘看一次手機送來的請求（ntfy 祕密主題）；每天台灣 04:10 追蹤中的節目各做最新一集。
+# 字幕與「加密的對齊音檔」由同一次解碼產生；音檔放 release audio-store，網站用 Pages artifact 發佈。
 on:
   schedule:
-    - cron: "10 20 * * *"     # 每天 20:10 UTC = 台灣 04:10
+    - cron: "*/10 * * * *"
+    - cron: "10 20 * * *"
   workflow_dispatch:
+    inputs:
+      auto:
+        description: "也檢查追蹤中節目的新集數"
+        type: boolean
+        default: false
+      deploy:
+        description: "沒有新集數也重新發佈網站"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: podcast-build
@@ -15,24 +29,39 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
-      shows: ${{ steps.l.outputs.shows }}
+      jobs: ${{ steps.p.outputs.jobs }}
+      changed: ${{ steps.c.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - id: l
-        run: echo "shows=$(python _gen/build.py list)" >> "$GITHUB_OUTPUT"
+      - run: pip install --quiet wordfreq opencc-python-reimplemented
+      - id: p
+        env:
+          PODCAST_KEY: ${{ secrets.PODCAST_KEY }}
+          AUTO: ${{ (github.event.schedule == '10 20 * * *' || inputs.auto) && '1' || '0' }}
+        run: echo "jobs=$(python _gen/build.py inbox)" >> "$GITHUB_OUTPUT"
+      - id: c
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A state data
+          if git diff --staged --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; else
+            git commit -q -m "收到請求／更新待做清單"; git push; echo "changed=1" >> "$GITHUB_OUTPUT"; fi
 
   episode:
     needs: plan
-    if: needs.plan.outputs.shows != '[]'
+    if: needs.plan.outputs.jobs != '[]' && needs.plan.outputs.jobs != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 10
       matrix:
-        show: ${{ fromJson(needs.plan.outputs.shows) }}
+        job: ${{ fromJson(needs.plan.outputs.jobs) }}
+    name: episode ${{ matrix.job.sid }}-${{ matrix.job.eid }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,32 +70,55 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-en
-      - run: pip install --quiet faster-whisper wordfreq imageio-ffmpeg opencc-python-reimplemented
-      - run: python _gen/build.py one ${{ matrix.show }}
-      - uses: actions/upload-artifact@v4
+      - run: pip install --quiet faster-whisper wordfreq imageio-ffmpeg opencc-python-reimplemented cryptography
+      - env:
+          PODCAST_KEY: ${{ secrets.PODCAST_KEY }}
+          JOB: ${{ toJson(matrix.job) }}
+        run: python _gen/build.py one out
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: ep-${{ matrix.show }}
-          path: data/${{ matrix.show }}/
+          name: ep-${{ matrix.job.sid }}-${{ matrix.job.eid }}
+          path: out/
           if-no-files-found: ignore
+          retention-days: 2
 
   publish:
     needs: [plan, episode]
-    if: always() && needs.plan.outputs.shows != '[]'
+    if: always() && needs.plan.result == 'success' && (needs.plan.outputs.jobs != '[]' || needs.plan.outputs.changed == '1' || inputs.deploy)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - run: pip install --quiet wordfreq opencc-python-reimplemented
       - uses: actions/download-artifact@v4
-        with: { path: _art }
-      - run: |
-          for d in _art/ep-*; do [ -d "$d" ] || continue; s=${d#_art/ep-}; mkdir -p data/$s; cp -n $d/*.json data/$s/ 2>/dev/null || true; done
+        with: { path: _art, pattern: "ep-*" }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _art
+          python _gen/build.py publish _art
           rm -rf _art
-          python _gen/build.py index
-      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A data
-          git diff --staged --quiet || git commit -m "Podcast 逐句英中更新"
-          git pull --rebase -X theirs origin main
+          git add -A state data
+          git diff --staged --quiet || git commit -q -m "Podcast 逐句英中更新"
           git push
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python _gen/build.py site _site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
