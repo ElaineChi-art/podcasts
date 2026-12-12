@@ -8,10 +8,11 @@
   "date": "2026-11-27",
   "dur": 5013,
   "req": false,
-  "status": "queued",
+  "status": "making",
   "at": 1797093175,
   "tries": 0,
-  "err": ""
+  "err": "",
+  "start": 1797094515
  },
  {
   "sid": "ipf",
@@ -22,9 +23,10 @@
   "date": "2026-10-30",
   "dur": 1863,
   "req": false,
-  "status": "queued",
+  "status": "making",
   "at": 1797093175,
   "tries": 0,
-  "err": ""
+  "err": "",
+  "start": 1797094515
  }
 ]
