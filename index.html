@@ -1,21 +1,266 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的 Podcast 清單</title>
-<style>body{font:16px -apple-system,"PingFang TC";background:#0f172a;color:#f1f5f9;margin:0;padding:20px 16px 40px}h1{font-size:22px}h2{font-size:15px;color:#fb7185;margin:22px 0 6px}a{display:block;background:#1e293b;border-radius:14px;padding:12px 14px;margin:8px 0;color:#f1f5f9;text-decoration:none}b{display:block}small{color:#94a3b8}</style>
-<h1>🎧 我的 Podcast 清單</h1><small>點一下打開 Apple Podcasts → 按「＋追蹤」。資料來源：Apple Podcasts 目錄（2026-12-12 查詢）。</small>
-<h2>法律（中文）</h2>
-<a href="https://podcasts.apple.com/tw/podcast/id1482463498"><b>法客電台 BY 法律白話文</b><small>法律白話文運動｜856 集，12/10 更新｜時事法律白話講解</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id1867666044"><b>法白放大鏡 by 法客電台</b><small>法律白話文｜⚠️ 多數單集要付費訂閱（每月 $290），沒幫你追蹤</small></a>
-<h2>法律科技 Legal Tech（英文）</h2>
-<a href="https://podcasts.apple.com/tw/podcast/id1408859036"><b>LawNext</b><small>Robert Ambrogi｜359 集，12/8 更新｜你課綱列的 lawnext.com 同一位作者</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id1505615678"><b>Legaltech Week</b><small>LawNext Media｜每週法律科技新聞</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id1607949880"><b>Scaling Laws</b><small>Lawfare × 德州大學法學院｜AI 與法律</small></a>
-<h2>洗錢防制／金融犯罪（配合 Deloitte FC 實習）</h2>
-<a href="https://podcasts.apple.com/tw/podcast/id1456666158"><b>Financial Crime Matters</b><small>Kieran Beer（ACAMS）｜12/10 更新｜AML 業界</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id1651554265"><b>洗錢防制金流透明</b><small>行政院洗錢防制辦公室｜22 集（最後更新 2025/12）</small></a>
-<h2>金融科技／區塊鏈</h2>
-<a href="https://podcasts.apple.com/tw/podcast/id1489144351"><b>馬克解讀金融科技 MarkReadFintech</b><small>Mark Lin｜10/28 更新</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id1628956645"><b>金融科技人才培育計劃－焦點主題趨勢講座</b><small>台灣金融研訓院｜9/17 更新</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id1568968663"><b>加密貨幣配置觀察</b><small>Cryptor 等｜325 集，11/26 更新</small></a>
-<h2>科技新聞與智財</h2>
-<a href="https://podcasts.apple.com/tw/podcast/id1528594034"><b>Hard Fork</b><small>紐約時報｜12/11 更新｜AI 與科技</small></a>
-<a href="https://podcasts.apple.com/tw/podcast/id872589233"><b>IP Fridays</b><small>商標、專利、設計｜11/27 更新</small></a>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="英中Podcast">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Podcast 逐句英中</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--line:#334155;--fg:#f1f5f9;--mut:#94a3b8;--acc:#fb7185;--hi:#fde68a;--ok:#4ade80}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:5;background:rgba(15,23,42,.94);backdrop-filter:blur(10px);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid var(--line)}
+.top h1{font-size:20px;margin:0}.top small{color:var(--mut)}
+.wrap{padding:12px 16px 40px}
+.tip{background:#172554;border:1px solid #1e3a8a;border-radius:14px;padding:12px 14px;margin:6px 0 14px;font-size:14px}
+.tip b{color:var(--hi)}
+.show{margin:18px 0 6px;display:flex;align-items:baseline;gap:8px}.show h2{font-size:16px;margin:0;color:var(--acc)}.show span{color:var(--mut);font-size:13px}
+.ep{display:block;width:100%;text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0}
+.ep .t{font-weight:600}.ep .z{color:#cbd5e1;font-size:14px;margin-top:2px}.ep .m{color:var(--mut);font-size:12px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+.bar{height:4px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.empty{color:var(--mut);text-align:center;padding:40px 10px}
+/* 播放頁 */
+#player{display:none;position:fixed;inset:0;flex-direction:column;background:var(--bg)}
+#player.on{display:flex}
+.ph{padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.ph .back{font-size:22px;padding:4px 8px}
+.ph .tt{flex:1;min-width:0}.ph .tt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .tt small{color:var(--mut);font-size:12px}
+.tabs{display:flex;gap:6px;padding:8px 12px 0}.tabs button{padding:6px 12px;border-radius:999px;background:var(--card);font-size:14px;color:var(--mut)}.tabs button.on{background:var(--acc);color:#fff}
+.warn{margin:8px 12px 0;padding:8px 10px;border-radius:10px;background:#422006;border:1px solid #92400e;font-size:13px;display:none}
+.warn.on{display:block}
+#list{flex:1;overflow-y:auto;padding:6px 12px 12px;-webkit-overflow-scrolling:touch}
+.s{display:flex;gap:6px;padding:9px 8px;border-radius:12px;margin:2px 0}
+.s.cur{background:#1e293b;outline:1px solid #475569}
+.s .n{flex:none;width:30px;color:var(--mut);font-size:11px;padding-top:4px;text-align:center}
+.s .b{flex:1;min-width:0}
+.s .en{font-size:17px}.s.cur .en{color:var(--hi)}
+.s .zh{color:#cbd5e1;font-size:14px;margin-top:2px}
+.s .st{flex:none;font-size:18px;color:#475569;padding:0 4px}.s .st.on{color:#facc15}
+body.m-en .s .zh,body.m-zh .s .en{display:none}
+body.m-none .s .en,body.m-none .s .zh{filter:blur(6px);opacity:.6}
+body.m-none .s.peek .en,body.m-none .s.peek .zh{filter:none;opacity:1}
+body.align .s .n{color:var(--acc);font-weight:700}
+.desc{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;color:#cbd5e1}
+.v{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
+.v .w{font-size:18px;font-weight:700}.v .w small{color:var(--mut);font-weight:400;margin-left:6px}.v .zz{color:var(--hi)}.v .x{color:var(--mut);font-size:13px;margin-top:4px}
+/* 目前這句（大字＋點字查詞） */
+.now{border-top:1px solid var(--line);background:#111c33;padding:10px 14px 6px;max-height:34vh;overflow-y:auto}
+.now .en{font-size:19px;line-height:1.5}.now .en span{border-radius:4px;padding:0 1px}.now .en span:active,.now .en span.sel{background:#334155}
+.now .zh{color:#cbd5e1;font-size:15px;margin-top:4px}
+.now .hint{color:var(--mut);font-size:11px;margin-top:4px}
+.ctl{padding:6px 10px calc(env(safe-area-inset-bottom) + 8px);background:#0b1222;border-top:1px solid var(--line)}
+.seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}.seek input{flex:1;accent-color:var(--acc)}
+.btns{display:flex;justify-content:space-around;align-items:center;margin-top:4px}
+.btns button{font-size:24px;padding:6px 10px}.btns .play{font-size:34px;width:60px;height:60px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+.opts{display:flex;gap:6px;justify-content:space-between;margin-top:6px}
+.opts button{flex:1;font-size:12.5px;padding:7px 2px;border-radius:10px;background:var(--card);color:#cbd5e1}
+.opts button.on{background:#334155;color:var(--hi);outline:1px solid var(--hi)}
+.pop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 190px);background:#0b1222;border:1px solid #475569;border-radius:14px;padding:12px 14px;z-index:20;display:none;box-shadow:0 10px 30px #000a}
+.pop.on{display:block}.pop b{font-size:20px}.pop .zz{color:var(--hi);font-size:17px;margin:4px 0}.pop small{color:var(--mut)}
+.pop .x{position:absolute;right:8px;top:6px;font-size:20px;color:var(--mut)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 200px);background:#334155;padding:8px 14px;border-radius:999px;font-size:14px;z-index:30;display:none}
+</style>
+</head>
+<body class="m-both">
+
+<div id="home">
+  <div class="top"><h1>🎧 Podcast 逐句英中</h1><small id="upd">載入中…</small></div>
+  <div class="wrap">
+    <div class="tip">
+      <b>聽不懂很正常，照這三遍聽：</b><br>
+      ① 第一遍按「字幕：英中」<b>看著聽</b>，速度 0.85×，不懂的句子按 ☆ 收藏<br>
+      ② 第二遍切「只英文」，再聽一次，聽不出來就點那句重播<br>
+      ③ 第三遍「盲聽」，只在卡住時點一下偷看
+    </div>
+    <div id="eps"></div>
+    <div class="show"><h2>⭐ 我的句庫</h2><span id="starN"></span></div>
+    <div id="stars"></div>
+    <p style="margin-top:28px;font-size:13px;color:var(--mut)">逐字稿由語音辨識自動產生、中文為機器翻譯，可能有錯，以原音為準。音檔直接串流自各節目官方來源，版權屬原節目。<br><a href="shows.html">我追蹤的所有節目清單 →</a></p>
+  </div>
+</div>
+
+<div id="player">
+  <div class="ph"><button class="back" onclick="closeEp()">‹</button><div class="tt"><b id="pT"></b><small id="pS"></small></div></div>
+  <div class="tabs"><button class="on" data-t="tx">逐句</button><button data-t="voc">本集單字</button><button data-t="info">這集在講什麼</button></div>
+  <div class="warn" id="warn"></div>
+  <div id="list"></div>
+  <div class="now" id="now"></div>
+  <div class="ctl">
+    <div class="seek"><span id="tc">0:00</span><input type="range" id="sk" min="0" max="100" step="0.1" value="0"><span id="td">0:00</span></div>
+    <div class="btns">
+      <button onclick="jump(-15)" aria-label="倒退15秒">↺</button>
+      <button onclick="go(-1)" aria-label="上一句">⏮</button>
+      <button class="play" id="pp" onclick="toggle()">▶</button>
+      <button onclick="go(1)" aria-label="下一句">⏭</button>
+      <button onclick="jump(15)" aria-label="快轉15秒">↻</button>
+    </div>
+    <div class="opts">
+      <button id="oSub" onclick="cycleSub()">字幕：英中</button>
+      <button id="oSpd" onclick="cycleSpd()">速度 1×</button>
+      <button id="oRep" onclick="setMode('rep')">🔁 單句重複</button>
+      <button id="oSha" onclick="setMode('sha')">🗣 每句停</button>
+    </div>
+  </div>
+</div>
+<div class="pop" id="pop"><button class="x" onclick="pop.classList.remove('on')">×</button><div id="popC"></div></div>
+<div class="toast" id="toast"></div>
+<audio id="au" preload="metadata" playsinline></audio>
+
+<script>
+const $=s=>document.querySelector(s), au=$('#au'), pop=$('#pop');
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('pc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>localStorage.setItem('pc_'+k,JSON.stringify(v))};
+let IDX=null, EP=null, cur=-1, off=0, mode=null, shaTimer=null, lastSave=0, aligning=false;
+const SUBS=[['both','英中'],['en','只英文'],['zh','只中文'],['none','盲聽']];
+const SPDS=[0.75,0.85,1,1.15,1.3];
+const fmt=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1800)}
+
+/* ── 首頁 ── */
+async function loadIndex(){
+  try{IDX=await (await fetch('data/index.json?'+Date.now())).json()}catch(e){IDX={episodes:[],shows:[]}}
+  $('#upd').textContent=IDX.updated?('每天自動更新・最近一次 '+IDX.updated.replace(' UTC','')+'（UTC）'):'第一批單集製作中，約 30–60 分鐘後出現';
+  renderHome();
+}
+function renderHome(){
+  const box=$('#eps'); let h='';
+  for(const sh of IDX.shows){
+    const eps=IDX.episodes.filter(e=>e.show===sh.id);
+    h+=`<div class="show"><h2>${esc(sh.name)}</h2><span>${esc(sh.zh)}・${esc(sh.by)}</span></div>`;
+    if(!eps.length){h+='<div class="ep" style="color:var(--mut)">新單集製作中…</div>';continue}
+    for(const e of eps){
+      const p=LS.get('pos_'+e.eid,0), pct=e.total?Math.min(100,p/e.total*100):0;
+      h+=`<button class="ep" onclick="openEp('${e.show}','${e.eid}')"><div class="t">${esc(e.title)}</div><div class="z">${esc(e.title_zh)}</div>
+      <div class="m"><span>${e.date}</span><span>${Math.round(e.total/60)} 分鐘</span><span>${e.n} 句</span><span>${e.nv} 個單字</span>${p>5?'<span style="color:var(--ok)">▶ 從 '+fmt(p)+' 繼續</span>':''}${e.cut?'<span>只做前 95 分</span>':''}</div>
+      ${pct>0?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</button>`;
+    }
+  }
+  box.innerHTML=h||'<div class="empty">第一批單集製作中…</div>';
+  const st=LS.get('star',[]); $('#starN').textContent=st.length?st.length+' 句':'按逐句旁的 ☆ 收藏聽不懂的句子';
+  $('#stars').innerHTML=st.slice().reverse().map(x=>`<button class="ep" onclick="openEp('${x.show}','${x.eid}',${x.i})"><div class="t" style="font-weight:400">${esc(x.en)}</div><div class="z">${esc(x.zh)}</div><div class="m"><span>${esc(x.title)}</span></div></button>`).join('');
+}
+
+/* ── 播放頁 ── */
+async function openEp(show,eid,at){
+  let r; try{r=await (await fetch(`data/${show}/${eid}.json`)).json()}catch(e){toast('這集已下架或載入失敗');return}
+  EP=r; cur=-1; off=LS.get('off_'+eid,0); aligning=false; document.body.classList.remove('align');
+  const sh=(IDX.shows||[]).find(s=>s.id===show)||{name:show};
+  $('#pT').textContent=r.title; $('#pS').textContent=sh.name+'・'+r.date+(r.title_zh?'・'+r.title_zh:'');
+  au.src=r.audio; au.playbackRate=LS.get('spd',1); updOpts();
+  $('#player').classList.add('on'); $('#home').style.display='none';
+  history.pushState({ep:1},'' ,'#'+show+'/'+eid);
+  tab('tx'); $('#warn').classList.remove('on');
+  const start=at!=null?r.segs[at].s+off:LS.get('pos_'+eid,0);
+  au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);
+    au.currentTime=start||0; $('#sk').max=au.duration||r.total; $('#td').textContent=fmt(au.duration||r.total);
+    const diff=(au.duration||0)-r.total;
+    if(!r.cut&&au.duration&&Math.abs(diff)>3){
+      $('#warn').innerHTML=`⚠️ 你收到的音檔比我們做字幕的版本${diff>0?'長':'短'} ${Math.abs(diff|0)} 秒（節目方插的廣告不同），字幕可能會對不上。<button onclick="startAlign()" style="color:var(--hi);text-decoration:underline">對齊字幕</button>`;
+      $('#warn').classList.add('on');
+    }
+    tick(true);
+  });
+  setMS();
+}
+function closeEp(){au.pause();savePos();$('#player').classList.remove('on');$('#home').style.display='';pop.classList.remove('on');renderHome();if(location.hash)history.replaceState(null,'',location.pathname)}
+window.addEventListener('popstate',()=>{if($('#player').classList.contains('on'))closeEp()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const L=$('#list'), st=new Set(LS.get('star',[]).filter(x=>x.eid===EP.eid).map(x=>x.i));
+  if(t==='tx'){
+    L.innerHTML=EP.segs.map((s,i)=>`<div class="s" id="s${i}" onclick="tapS(${i},event)"><div class="n">${fmt(s.s)}</div><div class="b"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh)}</div></div><button class="st${st.has(i)?' on':''}" onclick="star(${i},this,event)">${st.has(i)?'★':'☆'}</button></div>`).join('');
+    cur=-1; tick(true);
+  }else if(t==='voc'){
+    L.innerHTML='<div class="desc">本集挑出的進階單字（點一下跳到原句）</div>'+EP.voc.map(v=>`<div class="v" onclick="findWord('${esc(v.w)}')"><div class="w">${esc(v.sf||v.w)}<small>${esc(v.pos)}</small></div><div class="zz">${esc(v.zh)}</div>${v.tip?`<div class="x">${esc(v.tip).replace(/　\|　/g,'<br>')}</div>`:''}</div>`).join('');
+  }else{
+    L.innerHTML=`<div class="desc"><b>節目介紹（中譯）</b><br>${esc(EP.desc_zh||'—')}</div><div class="desc" style="color:var(--mut)">${esc(EP.desc||'')}</div>
+    <div class="desc">原節目頁面：${EP.link?`<a href="${esc(EP.link)}" target="_blank">打開</a>`:'—'}<br>字幕製作：${esc(EP.made)}・共 ${EP.segs.length} 句<br>字幕偏移：${off.toFixed(1)} 秒 <button onclick="off=0;LS.set('off_'+EP.eid,0);toast('已歸零');tab('info')" style="color:var(--acc)">歸零</button></div>`;
+  }
+}
+function findWord(w){const re=new RegExp('\\b'+w.slice(0,Math.max(4,w.length-2)),'i');const i=EP.segs.findIndex(s=>re.test(s.en));tab('tx');if(i>=0){seekTo(i);}}
+function star(i,btn,ev){ev.stopPropagation();let st=LS.get('star',[]);const k=st.findIndex(x=>x.eid===EP.eid&&x.i===i);
+  if(k>=0){st.splice(k,1);btn.textContent='☆';btn.classList.remove('on')}else{const s=EP.segs[i];st.push({eid:EP.eid,show:EP.show,i,en:s.en,zh:s.zh,title:EP.title});btn.textContent='★';btn.classList.add('on');toast('已收藏到句庫')}
+  LS.set('star',st)}
+function tapS(i,ev){
+  if(aligning){off=au.currentTime-EP.segs[i].s;LS.set('off_'+EP.eid,off);aligning=false;document.body.classList.remove('align');$('#warn').classList.remove('on');toast('字幕已對齊（偏移 '+off.toFixed(1)+' 秒）');cur=-1;tick(true);return}
+  if(document.body.classList.contains('m-none')){const e=$('#s'+i);if(!e.classList.contains('peek')){e.classList.add('peek');return}}
+  seekTo(i);
+}
+function startAlign(){aligning=true;document.body.classList.add('align');if(au.paused)au.play();$('#warn').innerHTML='🎯 對齊中：等你<b>聽到</b>某一句開始念的時候，立刻點那一句。';}
+function seekTo(i){i=Math.max(0,Math.min(EP.segs.length-1,i));clearTimeout(shaTimer);au.currentTime=EP.segs[i].s+off+0.01;cur=-1;tick(true);if(au.paused)au.play()}
+function go(d){const i=cur<0?0:cur+d;seekTo(i)}
+function jump(d){au.currentTime=Math.max(0,au.currentTime+d)}
+function toggle(){au.paused?au.play():au.pause()}
+function idxAt(t){const S=EP.segs;let lo=0,hi=S.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(S[m].s<=t){r=m;lo=m+1}else hi=m-1}return r}
+function tick(force){
+  if(!EP)return;
+  const t=au.currentTime-off, i=idxAt(t);
+  $('#tc').textContent=fmt(au.currentTime); if(!$('#sk')._drag)$('#sk').value=au.currentTime;
+  if(cur>=0&&mode&&!force){
+    const s=EP.segs[cur];
+    if(t>=s.e+0.15&&i!==cur){
+      if(mode==='rep'){au.currentTime=s.s+off;return}
+      if(mode==='sha'&&!au.paused){au.pause();clearTimeout(shaTimer);shaTimer=setTimeout(()=>{if(mode==='sha'){cur=i;au.play()}},Math.min(9000,(s.e-s.s)*1300+700));return}
+    }
+  }
+  if(i!==cur||force){
+    const old=$('#s'+cur); old&&old.classList.remove('cur');
+    cur=i; const el=$('#s'+i);
+    if(el){el.classList.add('cur'); const L=$('#list'); const r=el.getBoundingClientRect(), lr=L.getBoundingClientRect();
+      if(r.top<lr.top+20||r.bottom>lr.bottom-20)L.scrollTo({top:el.offsetTop-L.clientHeight*0.3,behavior:force?'auto':'smooth'})}
+    const s=EP.segs[i];
+    const words=s.en.split(/(\s+)/).map(w=>/\S/.test(w)?`<span onclick="lookup(this)">${esc(w)}</span>`:w).join('');
+    $('#now').innerHTML=`<div class="en">${words}</div><div class="zh">${esc(s.zh)}</div><div class="hint">第 ${i+1}/${EP.segs.length} 句・點任何一個字看中文意思</div>`;
+  }
+  if(performance.now()-lastSave>5000){savePos();lastSave=performance.now()}
+}
+au.addEventListener('timeupdate',()=>tick());
+setInterval(()=>{if(!au.paused&&mode)tick()},120);
+au.addEventListener('play',()=>{$('#pp').textContent='❚❚'});
+au.addEventListener('pause',()=>{$('#pp').textContent='▶';savePos()});
+au.addEventListener('error',()=>toast('音檔載入失敗，請檢查網路'));
+const sk=$('#sk'); sk.addEventListener('input',()=>{sk._drag=true;$('#tc').textContent=fmt(sk.value)}); sk.addEventListener('change',()=>{sk._drag=false;au.currentTime=+sk.value});
+function savePos(){if(EP&&au.currentTime>1)LS.set('pos_'+EP.eid,au.currentTime)}
+function updOpts(){
+  const sm=LS.get('sub','both'); document.body.className='m-'+sm+(aligning?' align':'');
+  $('#oSub').textContent='字幕：'+SUBS.find(x=>x[0]===sm)[1];
+  $('#oSpd').textContent='速度 '+au.playbackRate+'×';
+  $('#oRep').classList.toggle('on',mode==='rep'); $('#oSha').classList.toggle('on',mode==='sha');
+}
+function cycleSub(){const sm=LS.get('sub','both');const k=(SUBS.findIndex(x=>x[0]===sm)+1)%SUBS.length;LS.set('sub',SUBS[k][0]);updOpts();toast('字幕：'+SUBS[k][1])}
+function cycleSpd(){const k=(SPDS.indexOf(au.playbackRate)+1)%SPDS.length;au.playbackRate=SPDS[k];LS.set('spd',SPDS[k]);updOpts()}
+function setMode(m){mode=mode===m?null:m;clearTimeout(shaTimer);updOpts();toast(mode==='rep'?'單句重複：同一句一直播':mode==='sha'?'每句停：每句播完停一下讓你跟著念':'恢復連續播放');if(mode==='sha'&&au.paused)au.play()}
+async function lookup(el){
+  document.querySelectorAll('.now .sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+  const w=el.textContent.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,''); if(!w)return;
+  const vv=(EP.voc||[]).find(v=>v.w.toLowerCase()===w.toLowerCase()||(v.sf||'').toLowerCase()===w.toLowerCase());
+  $('#popC').innerHTML=`<b>${esc(w)}</b><div class="zz">查詢中…</div>`;pop.classList.add('on');
+  try{
+    const d=await (await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&dt=bd&dj=1&q='+encodeURIComponent(w))).json();
+    const main=(d.sentences||[]).map(x=>x.trans||'').join('');
+    const more=(d.dict||[]).slice(0,3).map(e=>`<small>${esc(e.pos)}：${esc(e.terms.slice(0,5).join('、'))}</small>`).join('<br>');
+    $('#popC').innerHTML=`<b>${esc(w)}</b> <button onclick="speak('${esc(w)}')" style="font-size:18px">🔈</button><div class="zz">${esc(main)}</div>${more}${vv&&vv.tip?'<br><small>'+esc(vv.tip).replace(/　\|　/g,'<br>')+'</small>':''}`;
+  }catch(e){$('#popC').innerHTML=`<b>${esc(w)}</b><div class="zz">${vv?esc(vv.zh):'查不到（網路問題）'}</div>`}
+}
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+function setMS(){
+  if(!('mediaSession' in navigator))return;
+  navigator.mediaSession.metadata=new MediaMetadata({title:EP.title,artist:((IDX.shows||[]).find(s=>s.id===EP.show)||{}).name||'',artwork:[{src:'icon512.png',sizes:'512x512',type:'image/png'}]});
+  const A=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+  A('play',()=>au.play());A('pause',()=>au.pause());A('previoustrack',()=>go(-1));A('nexttrack',()=>go(1));
+  A('seekbackward',()=>jump(-15));A('seekforward',()=>jump(15));
+}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+loadIndex().then(()=>{const m=location.hash.match(/^#(\w+)\/(\w+)/);if(m)openEp(m[1],m[2])});
+</script>
+</body>
 </html>

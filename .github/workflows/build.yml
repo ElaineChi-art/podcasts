@@ -1,0 +1,71 @@
+name: Podcast 逐句英中每日更新
+
+on:
+  schedule:
+    - cron: "10 20 * * *"     # 每天 20:10 UTC = 台灣 04:10
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast-build
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shows: ${{ steps.l.outputs.shows }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - id: l
+        run: echo "shows=$(python _gen/build.py list)" >> "$GITHUB_OUTPUT"
+
+  episode:
+    needs: plan
+    if: needs.plan.outputs.shows != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        show: ${{ fromJson(needs.plan.outputs.shows) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en
+      - run: pip install --quiet faster-whisper wordfreq
+      - run: python _gen/build.py one ${{ matrix.show }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep-${{ matrix.show }}
+          path: data/${{ matrix.show }}/
+          if-no-files-found: ignore
+
+  publish:
+    needs: [plan, episode]
+    if: always() && needs.plan.outputs.shows != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: _art }
+      - run: |
+          for d in _art/ep-*; do [ -d "$d" ] || continue; s=${d#_art/ep-}; mkdir -p data/$s; cp -n $d/*.json data/$s/ 2>/dev/null || true; done
+          rm -rf _art
+          python _gen/build.py index
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          git diff --staged --quiet || git commit -m "Podcast 逐句英中更新"
+          git push
