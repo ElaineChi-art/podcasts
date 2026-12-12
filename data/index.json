@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 17:09 UTC",
+ "updated": "2026-12-12 17:42 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -66,6 +66,28 @@
    "feed": "http://www.ipfridays.com/feed/podcast/",
    "sub": true,
    "df": true
+  },
+  {
+   "sid": "f3d3ac246",
+   "name": "FinTech Pulse",
+   "by": "Norton Rose Fulbright",
+   "zh": "",
+   "apple": "",
+   "art": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/b678fc2cd285a5e1552e8bafc59f27b3.jpg",
+   "feed": "https://www.spreaker.com/show/4852830/episodes/feed",
+   "sub": false,
+   "df": false
+  },
+  {
+   "sid": "fc9fdce2d",
+   "name": "Odd Lots",
+   "by": "Bloomberg",
+   "zh": "",
+   "apple": "",
+   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
+   "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+   "sub": false,
+   "df": false
   }
  ],
  "episodes": [
@@ -84,6 +106,22 @@
    "req": false,
    "made": "2026-12-12 16:42 UTC",
    "art": ""
+  },
+  {
+   "eid": "95fefde202",
+   "show": "fc9fdce2d",
+   "guid": "54c43503-a590-4601-af6f-b51c0156f731",
+   "title": "How Expropriation Is Creating a New Age of State Capitalism",
+   "title_zh": "徵用如何創造國家資本主義的新時代",
+   "date": "2026-12-11",
+   "total": 3558.4,
+   "cut": false,
+   "n": 710,
+   "nv": 0,
+   "size": 22327958,
+   "req": true,
+   "made": "2026-12-12 17:41 UTC",
+   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large"
   },
   {
    "eid": "b7acd42eff",
@@ -260,6 +298,22 @@
    "req": false,
    "made": "2026-12-12 17:00 UTC",
    "art": ""
+  },
+  {
+   "eid": "6496ca1a23",
+   "show": "f3d3ac246",
+   "guid": "https://api.spreaker.com/episode/75902405",
+   "title": "September global digital asset regulatory round-up",
+   "title_zh": "9月全球數位資產監管綜述",
+   "date": "2026-10-21",
+   "total": 816.3,
+   "cut": false,
+   "n": 125,
+   "nv": 0,
+   "size": 5095540,
+   "req": true,
+   "made": "2026-12-12 17:34 UTC",
+   "art": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/b678fc2cd285a5e1552e8bafc59f27b3.jpg"
   }
  ]
 }
