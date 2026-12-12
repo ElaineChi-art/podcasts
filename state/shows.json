@@ -70,5 +70,29 @@
   "df": true,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts4/v4/cd/b7/d7/cdb7d7a0-e3a3-ac25-7619-9d31f5630861/mza_7623930924450081061.jpg/600x600bb.jpg",
   "at": 1797093104
+ },
+ {
+  "sid": "f3d3ac246",
+  "name": "FinTech Pulse",
+  "by": "Norton Rose Fulbright",
+  "zh": "",
+  "feed": "https://www.spreaker.com/show/4852830/episodes/feed",
+  "apple": "",
+  "sub": false,
+  "df": false,
+  "art": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/b678fc2cd285a5e1552e8bafc59f27b3.jpg",
+  "at": 1797096630
+ },
+ {
+  "sid": "fc9fdce2d",
+  "name": "Odd Lots",
+  "by": "Bloomberg",
+  "zh": "",
+  "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+  "apple": "",
+  "sub": false,
+  "df": false,
+  "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
+  "at": 1797096630
  }
 ]
