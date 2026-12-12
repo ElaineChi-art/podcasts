@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-12 11:51 UTC",
+"updated": "2026-12-12 11:52 UTC",
 "shows": [
 {
 "id": "hardfork",
@@ -77,17 +77,6 @@
 "cut": false,
 "n": 540,
 "nv": 18
-},
-{
-"eid": "9409c58002",
-"show": "lawnext",
-"title": "Jason Boehmig on Building AGI for Law at OpenAI",
-"title_zh": "Jason Boehmig 在 OpenAI 上談論為法律構建 AGI",
-"date": "2026-12-08",
-"total": 140.0,
-"cut": false,
-"n": 21,
-"nv": 17
 },
 {
 "eid": "b63a95f8d0",
