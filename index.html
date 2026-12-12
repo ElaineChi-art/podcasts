@@ -783,6 +783,7 @@ function fillNP(){
   tint(art);setMS();updTools();
 }
 function tint(src){
+  if(!/^https:\/\/[^/]*mzstatic\.com\//.test(src)){fallbackTint(src);return}   // 只有 Apple 封面允許跨網域取色
   const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=12;const x=c.getContext('2d');x.drawImage(im,0,0,12,12);const d=x.getImageData(0,0,12,12).data;
     let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);const w=1+(mx-mn)/40;r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}
     r/=n;g/=n;b/=n;const k=Math.min(1,150/Math.max(r,g,b,1));$('#np').style.setProperty('--npc',`rgb(${r*k|0},${g*k|0},${b*k|0})`)}catch(e){fallbackTint(src)}};
