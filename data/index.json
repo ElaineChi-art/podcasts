@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 16:53 UTC",
+ "updated": "2026-12-12 17:09 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -198,6 +198,22 @@
    "art": ""
   },
   {
+   "eid": "146ec9591a",
+   "show": "ipf",
+   "guid": "https://www.ipfridays.com/?p=1534",
+   "title": "Interview With Dr. Jörg Thomaier, former Chief IP Counsel of Bayer – the View From the Buyer’s Chair – Portfolios in Motion – the UPC: Speed Changes Everything – When Chemistry Meets Electrons and Software – Doing More With Less – IP Fridays Podcast – Episode 181",
+   "title_zh": "採訪拜耳前首席知識產權顧問 Jörg Thomaier 博士 – 買方主席的觀點 – 動態組合 – UPC：速度改變一切 – 當化學遇到電子和軟體時 – 用更少的錢做更多的事 – IP Fridays Podcast – 第 181 集",
+   "date": "2026-11-27",
+   "total": 5013.4,
+   "cut": false,
+   "n": 800,
+   "nv": 0,
+   "size": 31157320,
+   "req": false,
+   "made": "2026-12-12 17:09 UTC",
+   "art": ""
+  },
+  {
    "eid": "540a0b69c8",
    "show": "fcm",
    "guid": "tag:soundcloud,2010:tracks/2441912172",
@@ -227,6 +243,22 @@
    "size": 22281934,
    "req": false,
    "made": "2026-12-12 16:45 UTC",
+   "art": ""
+  },
+  {
+   "eid": "1bb7eae553",
+   "show": "ipf",
+   "guid": "https://www.ipfridays.com/?p=1529",
+   "title": "Interview With Angela Dunning, who defends Midjourney and Meta, explains where AI copyright litigation in the US stands and where it is heading – IP Fridays – Episode 180",
+   "title_zh": "採訪 Midjourney 和 Meta 的辯護人 Angela Dunning，解釋美國人工智慧版權訴訟的現狀及其發展方向 – IP Fridays – 第 180 集",
+   "date": "2026-10-30",
+   "total": 1862.6,
+   "cut": false,
+   "n": 207,
+   "nv": 18,
+   "size": 11636157,
+   "req": false,
+   "made": "2026-12-12 17:00 UTC",
    "art": ""
   }
  ]
