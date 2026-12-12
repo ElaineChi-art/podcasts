@@ -1,0 +1,115 @@
+{
+"updated": "2026-12-12 11:51 UTC",
+"shows": [
+{
+"id": "hardfork",
+"name": "Hard Fork",
+"by": "The New York Times",
+"zh": "AI 與科技新聞",
+"apple": "1528594034"
+},
+{
+"id": "scaling",
+"name": "Scaling Laws",
+"by": "Lawfare × UT Austin",
+"zh": "AI 與法律",
+"apple": "1607949880"
+},
+{
+"id": "fcm",
+"name": "Financial Crime Matters",
+"by": "ACAMS",
+"zh": "洗錢防制／金融犯罪",
+"apple": "1456666158"
+},
+{
+"id": "lawnext",
+"name": "LawNext",
+"by": "Robert Ambrogi",
+"zh": "法律科技",
+"apple": "1408859036"
+},
+{
+"id": "ltw",
+"name": "Legaltech Week",
+"by": "LawNext Media",
+"zh": "法律科技週報",
+"apple": "1505615678"
+},
+{
+"id": "ipf",
+"name": "IP Fridays",
+"by": "Rolf Claessen & Ken Suzan",
+"zh": "智慧財產權",
+"apple": "872589233"
+}
+],
+"episodes": [
+{
+"eid": "5405de48c1",
+"show": "hardfork",
+"title": "The Chips at the Center of Everything",
+"title_zh": "晶片是一切的中心",
+"date": "2026-12-11",
+"total": 3484.7,
+"cut": false,
+"n": 551,
+"nv": 18
+},
+{
+"eid": "b7acd42eff",
+"show": "fcm",
+"title": "Countering Terror and Terror Finance, with the FBI’s Myron Byrd",
+"title_zh": "與聯邦調查局 (FBI) 邁倫伯德 (Myron Byrd) 一起打擊恐怖主義和恐怖金融",
+"date": "2026-12-10",
+"total": 1033.5,
+"cut": false,
+"n": 146,
+"nv": 18
+},
+{
+"eid": "ba76bf23ca",
+"show": "scaling",
+"title": "Live at ASU Law with Dr. Nathan Johnson on Energy Abundance",
+"title_zh": "在亞利桑那州立大學法學院與內森·約翰遜博士一起探討能源豐富度",
+"date": "2026-12-08",
+"total": 3683.7,
+"cut": false,
+"n": 540,
+"nv": 18
+},
+{
+"eid": "9409c58002",
+"show": "lawnext",
+"title": "Jason Boehmig on Building AGI for Law at OpenAI",
+"title_zh": "Jason Boehmig 在 OpenAI 上談論為法律構建 AGI",
+"date": "2026-12-08",
+"total": 140.0,
+"cut": false,
+"n": 21,
+"nv": 17
+},
+{
+"eid": "b63a95f8d0",
+"show": "ltw",
+"title": "11/20/2026: How AI Output is Being Tagged, Baker McKenzie considers ditching billable hour, and more",
+"title_zh": "2026 年 11 月 20 日：如何標記人工智慧輸出、貝克麥堅時 (Baker McKenzie) 考慮放棄按小時計費等",
+"date": "2026-12-08",
+"total": 3591.4,
+"cut": false,
+"n": 594,
+"nv": 18
+},
+{
+"eid": "146ec9591a",
+"show": "ipf",
+"title": "Interview With Dr. Jörg Thomaier, former Chief IP Counsel of Bayer – the View From the Buyer’s Chair – Portfolios in Motion – the UPC: Speed Changes Everything – When Chemistry Meets Electrons and Software – Doing More With Less – IP Fridays Podcast – Episode 181",
+"title_zh": "採訪拜耳前首席知識產權顧問 Jörg Thomaier 博士 – 買方主席的觀點 – 動態組合 – UPC：速度改變一切 – 當化學遇到電子和軟體時 – 用更少的錢做更多的事 – IP Fridays 播客 – 第 181 集",
+"date": "2026-11-27",
+"total": 5013.4,
+"cut": false,
+"n": 813,
+"nv": 18
+}
+]
+}
