@@ -32,8 +32,8 @@ a{color:var(--acc)}
 #player.on{display:flex}
 .ph{padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
 .ph .back{font-size:22px;padding:4px 8px}
-.ph .tt{flex:1;min-width:0}.ph .tt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .tt small{color:var(--mut);font-size:12px}
-.tabs{display:flex;gap:6px;padding:8px 12px 0}.tabs button{padding:6px 12px;border-radius:999px;background:var(--card);font-size:14px;color:var(--mut)}.tabs button.on{background:var(--acc);color:#fff}
+.ph .tt{flex:1;min-width:0}.ph .tt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .tt small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:6px;padding:8px 12px 4px;white-space:nowrap}.tabs button{flex:none;padding:5px 12px;border-radius:999px;background:var(--card);font-size:14px;color:var(--mut)}.tabs button.on{background:var(--acc);color:#fff}
 .warn{margin:8px 12px 0;padding:8px 10px;border-radius:10px;background:#422006;border:1px solid #92400e;font-size:13px;display:none}
 .warn.on{display:block}
 #list{flex:1;overflow-y:auto;padding:6px 12px 12px;-webkit-overflow-scrolling:touch}
@@ -41,7 +41,7 @@ a{color:var(--acc)}
 .s.cur{background:#1e293b;outline:1px solid #475569}
 .s .n{flex:none;width:30px;color:var(--mut);font-size:11px;padding-top:4px;text-align:center}
 .s .b{flex:1;min-width:0}
-.s .en{font-size:17px}.s.cur .en{color:var(--hi)}
+.s .en{font-size:17px}.s.cur .en{color:var(--hi)}.s.cur .en span{border-radius:4px}.s.cur .en span.sel{background:#475569}
 .s .zh{color:#cbd5e1;font-size:14px;margin-top:2px}
 .s .st{flex:none;font-size:18px;color:#475569;padding:0 4px}.s .st.on{color:#facc15}
 body.m-en .s .zh,body.m-zh .s .en{display:none}
@@ -52,18 +52,18 @@ body.align .s .n{color:var(--acc);font-weight:700}
 .v{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
 .v .w{font-size:18px;font-weight:700}.v .w small{color:var(--mut);font-weight:400;margin-left:6px}.v .zz{color:var(--hi)}.v .x{color:var(--mut);font-size:13px;margin-top:4px}
 /* 目前這句（大字＋點字查詞） */
-.now{border-top:1px solid var(--line);background:#111c33;padding:10px 14px 6px;max-height:34vh;overflow-y:auto}
-.now .en{font-size:19px;line-height:1.5}.now .en span{border-radius:4px;padding:0 1px}.now .en span:active,.now .en span.sel{background:#334155}
-.now .zh{color:#cbd5e1;font-size:15px;margin-top:4px}
+.now{border-top:1px solid var(--line);background:#111c33;padding:8px 14px 4px;max-height:22vh;overflow-y:auto}
+.now .en{font-size:17px;line-height:1.45}.now .en span{border-radius:4px;padding:0 1px}.now .en span:active,.now .en span.sel{background:#334155}
+.now .zh{color:#cbd5e1;font-size:14px;margin-top:2px}
 .now .hint{color:var(--mut);font-size:11px;margin-top:4px}
 .ctl{padding:6px 10px calc(env(safe-area-inset-bottom) + 8px);background:#0b1222;border-top:1px solid var(--line)}
 .seek{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}.seek input{flex:1;accent-color:var(--acc)}
 .btns{display:flex;justify-content:space-around;align-items:center;margin-top:4px}
-.btns button{font-size:24px;padding:6px 10px}.btns .play{font-size:34px;width:60px;height:60px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
+.btns button{font-size:22px;padding:4px 10px}.btns .play{font-size:28px;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center}
 .opts{display:flex;gap:6px;justify-content:space-between;margin-top:6px}
 .opts button{flex:1;font-size:12.5px;padding:7px 2px;border-radius:10px;background:var(--card);color:#cbd5e1}
 .opts button.on{background:#334155;color:var(--hi);outline:1px solid var(--hi)}
-.pop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 190px);background:#0b1222;border:1px solid #475569;border-radius:14px;padding:12px 14px;z-index:20;display:none;box-shadow:0 10px 30px #000a}
+.pop{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 150px);background:#0b1222;border:1px solid #475569;border-radius:14px;padding:12px 14px;z-index:20;display:none;box-shadow:0 10px 30px #000a}
 .pop.on{display:block}.pop b{font-size:20px}.pop .zz{color:var(--hi);font-size:17px;margin:4px 0}.pop small{color:var(--mut)}
 .pop .x{position:absolute;right:8px;top:6px;font-size:20px;color:var(--mut)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 200px);background:#334155;padding:8px 14px;border-radius:999px;font-size:14px;z-index:30;display:none}
@@ -78,7 +78,7 @@ body.align .s .n{color:var(--acc);font-weight:700}
       <b>聽不懂很正常，照這三遍聽：</b><br>
       ① 第一遍按「字幕：英中」<b>看著聽</b>，速度 0.85×，不懂的句子按 ☆ 收藏<br>
       ② 第二遍切「只英文」，再聽一次，聽不出來就點那句重播<br>
-      ③ 第三遍「盲聽」，只在卡住時點一下偷看
+      ③ 第三遍「盲聽」，只在卡住時點一下偷看<br>正在播的那句（黃字）<b>點任何一個字</b>就跳出中文意思
     </div>
     <div id="eps"></div>
     <div class="show"><h2>⭐ 我的句庫</h2><span id="starN"></span></div>
@@ -89,10 +89,9 @@ body.align .s .n{color:var(--acc);font-weight:700}
 
 <div id="player">
   <div class="ph"><button class="back" onclick="closeEp()">‹</button><div class="tt"><b id="pT"></b><small id="pS"></small></div></div>
-  <div class="tabs"><button class="on" data-t="tx">逐句</button><button data-t="voc">本集單字</button><button data-t="info">這集在講什麼</button></div>
+  <div class="tabs"><button class="on" data-t="tx">逐句</button><button data-t="voc">單字</button><button data-t="info">介紹</button><button onclick="startAlign()" style="margin-left:auto;background:none;color:var(--mut);padding:5px 4px">🎯 字幕不同步</button></div>
   <div class="warn" id="warn"></div>
   <div id="list"></div>
-  <div class="now" id="now"></div>
   <div class="ctl">
     <div class="seek"><span id="tc">0:00</span><input type="range" id="sk" min="0" max="100" step="0.1" value="0"><span id="td">0:00</span></div>
     <div class="btns">
@@ -153,7 +152,7 @@ async function openEp(show,eid,at){
   let r; try{r=await (await fetch(`data/${show}/${eid}.json`)).json()}catch(e){toast('這集已下架或載入失敗');return}
   EP=r; cur=-1; off=LS.get('off_'+eid,0); aligning=false; document.body.classList.remove('align');
   const sh=(IDX.shows||[]).find(s=>s.id===show)||{name:show};
-  $('#pT').textContent=r.title; $('#pS').textContent=sh.name+'・'+r.date+(r.title_zh?'・'+r.title_zh:'');
+  $('#pT').textContent=r.title; $('#pS').textContent=(r.title_zh||'')+'・'+sh.name+'・'+r.date;
   au.src=r.audio; au.playbackRate=LS.get('spd',1); updOpts();
   $('#player').classList.add('on'); $('#home').style.display='none';
   history.pushState({ep:1},'' ,'#'+show+'/'+eid);
@@ -172,9 +171,9 @@ async function openEp(show,eid,at){
 }
 function closeEp(){au.pause();savePos();$('#player').classList.remove('on');$('#home').style.display='';pop.classList.remove('on');renderHome();if(location.hash)history.replaceState(null,'',location.pathname)}
 window.addEventListener('popstate',()=>{if($('#player').classList.contains('on'))closeEp()});
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 function tab(t){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   const L=$('#list'), st=new Set(LS.get('star',[]).filter(x=>x.eid===EP.eid).map(x=>x.i));
   if(t==='tx'){
     L.innerHTML=EP.segs.map((s,i)=>`<div class="s" id="s${i}" onclick="tapS(${i},event)"><div class="n">${fmt(s.s)}</div><div class="b"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh)}</div></div><button class="st${st.has(i)?' on':''}" onclick="star(${i},this,event)">${st.has(i)?'★':'☆'}</button></div>`).join('');
@@ -195,7 +194,7 @@ function tapS(i,ev){
   if(document.body.classList.contains('m-none')){const e=$('#s'+i);if(!e.classList.contains('peek')){e.classList.add('peek');return}}
   seekTo(i);
 }
-function startAlign(){aligning=true;document.body.classList.add('align');if(au.paused)au.play();$('#warn').innerHTML='🎯 對齊中：等你<b>聽到</b>某一句開始念的時候，立刻點那一句。';}
+function startAlign(){if(!EP)return;tab('tx');aligning=true;document.body.classList.add('align');$('#warn').classList.add('on');if(au.paused)au.play();$('#warn').innerHTML='🎯 對齊中：等你<b>聽到</b>某一句開始念的時候，立刻點那一句。';}
 function seekTo(i){i=Math.max(0,Math.min(EP.segs.length-1,i));clearTimeout(shaTimer);au.currentTime=EP.segs[i].s+off+0.01;cur=-1;tick(true);if(au.paused)au.play()}
 function go(d){const i=cur<0?0:cur+d;seekTo(i)}
 function jump(d){au.currentTime=Math.max(0,au.currentTime+d)}
@@ -207,19 +206,18 @@ function tick(force){
   $('#tc').textContent=fmt(au.currentTime); if(!$('#sk')._drag)$('#sk').value=au.currentTime;
   if(cur>=0&&mode&&!force){
     const s=EP.segs[cur];
-    if(t>=s.e+0.15&&i!==cur){
+    if(t>=s.e+0.12&&t<s.e+3){
       if(mode==='rep'){au.currentTime=s.s+off;return}
-      if(mode==='sha'&&!au.paused){au.pause();clearTimeout(shaTimer);shaTimer=setTimeout(()=>{if(mode==='sha'){cur=i;au.play()}},Math.min(9000,(s.e-s.s)*1300+700));return}
+      if(mode==='sha'&&!au.paused){au.pause();clearTimeout(shaTimer);const nx=Math.min(cur+1,EP.segs.length-1);
+        shaTimer=setTimeout(()=>{if(mode==='sha'){au.currentTime=EP.segs[nx].s+off+0.01;au.play()}},Math.min(9000,(s.e-s.s)*1300+700));return}
     }
   }
   if(i!==cur||force){
-    const old=$('#s'+cur); old&&old.classList.remove('cur');
+    document.querySelectorAll('.s.cur').forEach(o=>{o.classList.remove('cur');o.querySelector('.en').textContent=EP.segs[+o.id.slice(1)].en});
     cur=i; const el=$('#s'+i);
     if(el){el.classList.add('cur'); const L=$('#list'); const r=el.getBoundingClientRect(), lr=L.getBoundingClientRect();
       if(r.top<lr.top+20||r.bottom>lr.bottom-20)L.scrollTo({top:el.offsetTop-L.clientHeight*0.3,behavior:force?'auto':'smooth'})}
-    const s=EP.segs[i];
-    const words=s.en.split(/(\s+)/).map(w=>/\S/.test(w)?`<span onclick="lookup(this)">${esc(w)}</span>`:w).join('');
-    $('#now').innerHTML=`<div class="en">${words}</div><div class="zh">${esc(s.zh)}</div><div class="hint">第 ${i+1}/${EP.segs.length} 句・點任何一個字看中文意思</div>`;
+    if(el)el.querySelector('.en').innerHTML=EP.segs[i].en.split(/(\s+)/).map(w=>/\S/.test(w)?`<span onclick="lookup(this,event)">${esc(w)}</span>`:w).join('');
   }
   if(performance.now()-lastSave>5000){savePos();lastSave=performance.now()}
 }
@@ -239,8 +237,9 @@ function updOpts(){
 function cycleSub(){const sm=LS.get('sub','both');const k=(SUBS.findIndex(x=>x[0]===sm)+1)%SUBS.length;LS.set('sub',SUBS[k][0]);updOpts();toast('字幕：'+SUBS[k][1])}
 function cycleSpd(){const k=(SPDS.indexOf(au.playbackRate)+1)%SPDS.length;au.playbackRate=SPDS[k];LS.set('spd',SPDS[k]);updOpts()}
 function setMode(m){mode=mode===m?null:m;clearTimeout(shaTimer);updOpts();toast(mode==='rep'?'單句重複：同一句一直播':mode==='sha'?'每句停：每句播完停一下讓你跟著念':'恢復連續播放');if(mode==='sha'&&au.paused)au.play()}
-async function lookup(el){
-  document.querySelectorAll('.now .sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
+async function lookup(el,ev){
+  if(ev)ev.stopPropagation();
+  document.querySelectorAll('.s .sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');
   const w=el.textContent.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,''); if(!w)return;
   const vv=(EP.voc||[]).find(v=>v.w.toLowerCase()===w.toLowerCase()||(v.sf||'').toLowerCase()===w.toLowerCase());
   $('#popC').innerHTML=`<b>${esc(w)}</b><div class="zz">查詢中…</div>`;pop.classList.add('on');

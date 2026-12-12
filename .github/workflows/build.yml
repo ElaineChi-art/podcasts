@@ -41,7 +41,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-en
-      - run: pip install --quiet faster-whisper wordfreq
+      - run: pip install --quiet faster-whisper wordfreq imageio-ffmpeg
       - run: python _gen/build.py one ${{ matrix.show }}
       - uses: actions/upload-artifact@v4
         with:

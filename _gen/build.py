@@ -121,14 +121,27 @@ def process(sid):
             b = r.read(1 << 20)
             if not b: break
             f.write(b)
+    # 廣告片段與正片編碼不同，直接解碼會在接縫處中斷 → 先用 ffmpeg 統一轉成 16k 單聲道 wav
+    import subprocess, imageio_ffmpeg
+    wav = tmp[:-4] + ".wav"
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-v", "error", "-err_detect", "ignore_err",
+                    "-i", tmp, "-ac", "1", "-ar", "16000", wav], check=True)
     t0 = time.time()
-    words, total = transcribe(tmp, MAX_MIN * 60)
+    words, total = transcribe(wav, MAX_MIN * 60)
+    want = min(ep["dur"], MAX_MIN * 60) if ep["dur"] else 0
+    last = words[-1][1] if words else 0
+    if want and last < want * 0.8:
+        raise SystemExit("轉出的長度 %.0f 秒，遠短於節目長度 %d 秒，不存檔" % (last, want))
     print("  轉文字完成 %.0f 秒，音檔 %.0f 分" % (time.time() - t0, total / 60))
     segs = sentences(words)
     zh = tr_many([s["en"] for s in segs])
     for s, z in zip(segs, zh): s["zh"] = z
     paras = [" ".join(s["en"] for s in segs[i:i + 8]) for i in range(0, len(segs), 8)]
-    voc = build_voc(pick_words(paras, 18), paras)
+    allt = " ".join(paras).lower()
+    cand = pick_words(paras, 60)                                   # 詞頻 2.5–4.3 的候選
+    cnt = lambda w: len(re.findall(r"\b" + re.escape(w[:max(4, len(w) - 2)]), allt))
+    cand.sort(key=lambda x: -cnt(x[0]))                            # 本集重複出現的（多半是主題詞）優先
+    voc = build_voc(cand[:18], paras)
     title_zh = translate(ep["title"])
     desc_zh = translate(ep["desc"][:500]) if ep["desc"] else ""
     rec = dict(ep, show=sid, title_zh=title_zh, desc_zh=desc_zh, total=round(total, 1),
@@ -137,8 +150,9 @@ def process(sid):
     os.makedirs(os.path.join(DATA, sid), exist_ok=True)
     json.dump(rec, open(os.path.join(DATA, sid, ep["eid"] + ".json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
-    try: os.remove(tmp)
-    except OSError: pass
+    for f in (tmp, wav):
+        try: os.remove(f)
+        except OSError: pass
     print("  %d 句、%d 個單字" % (len(segs), len(voc)))
     return True
 
