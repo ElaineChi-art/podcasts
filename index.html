@@ -68,7 +68,7 @@ svg{display:block}
 #mini .mb .ic{width:26px;height:26px}
 #mini .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--acc);width:0}
 /* ── 卡片、格狀、清單 ── */
-.rail{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .tile{flex:none;width:150px;scroll-snap-align:start;text-align:left}
 .tile img,.gtile img{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;background:var(--fill);box-shadow:0 0 0 .5px var(--sep)}
@@ -112,7 +112,7 @@ svg{display:block}
 .hero .zh{color:var(--lab2);font-size:14px;margin-top:2px}
 .hbtns{display:flex;gap:10px;margin:16px 0 4px;width:100%}
 .btn{flex:1;height:44px;border-radius:12px;background:var(--fill);color:var(--acc);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}
-.btn.pri{background:var(--acc);color:#fff}
+.btn.pri{background:#6a4ff0;color:#fff}
 .btn .ic{width:18px;height:18px}
 .desc{color:var(--lab2);font-size:15px;line-height:1.45;margin:14px 20px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .desc.open{-webkit-line-clamp:unset}
@@ -179,8 +179,8 @@ svg{display:block}
 .circ .ic{width:20px;height:20px}
 .circ.on{background:#fff;color:#222}
 .npmid{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
-.npcover{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 28px}
-.npcover img{width:100%;max-width:min(84vw,52vh);aspect-ratio:1;border-radius:14px;object-fit:cover;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .4s}
+.npcover{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:0 28px;overflow:hidden}
+.npcover img{width:min(84vw,calc(100svh - 440px));aspect-ratio:1;border-radius:14px;object-fit:cover;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .4s}
 #np.paused .npcover img{transform:scale(.86)}
 .npinfo{padding:22px 4px 0}
 .npinfo b{display:block;font-size:20px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -232,7 +232,7 @@ svg{display:block}
 .trans .ic{width:36px;height:36px}
 .trans .pp .ic{width:52px;height:52px}
 .tools{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.tools button{height:36px;min-width:44px;padding:0 10px;border-radius:18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;opacity:.85}
+.tools button{height:36px;min-width:40px;padding:0 8px;border-radius:18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px;opacity:.85}
 .tools button.on{background:rgba(255,255,255,.92);color:#222;opacity:1}
 .tools .ic{width:22px;height:22px}
 /* 查字卡片 */
@@ -309,6 +309,7 @@ svg{display:block}
       <button id="tSub" aria-label="字幕語言">英中</button>
       <button id="tRep" aria-label="單句重複"><svg class="ic" viewBox="0 0 24 24"><path d="M7 7h10V4.5L21 8l-4 3.5V9H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4Zm10 10H7v2.5L3 16l4-3.5V15h10a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4Z"/><text x="12" y="14.6" font-size="7" font-weight="800" text-anchor="middle" font-family="-apple-system,sans-serif">1</text></svg></button>
       <button id="tSha" aria-label="跟讀模式"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12Z"/></svg></button>
+      <button id="tAir" aria-label="播放到…（例如 Elaine 房間）" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2.2l-1.6-1.8H20V6H4v10.2h3.8L6.2 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 9.2 6 7.3H6Z"/></svg></button>
       <button id="tInfo" aria-label="單字與介紹"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5h16v2H4zm0 5.5h16v2H4zm0 5.5h10v2H4z"/></svg></button>
     </div>
   </div>
@@ -317,7 +318,7 @@ svg{display:block}
 <div id="scrim"></div>
 <div id="pop" role="dialog" aria-label="查字"></div>
 <div id="toast" role="status"></div>
-<audio id="au" playsinline preload="auto"></audio>
+<audio id="au" playsinline preload="auto" x-webkit-airplay="allow"></audio>
 
 <script>
 'use strict';
@@ -542,19 +543,20 @@ function keyNote(){return `<div class="note key"><b>這台裝置還沒有鑰匙<
 /* ── 探索 ── */
 const PICKS=['1896929292','1751625159','1560950411','1636532588','1547327662','361392982','1042827113','1800393391'];
 const CATS=[
-  {t:'洗錢防制',q:'anti-money laundering compliance',c:'#0f766e,#14b8a6',e:'AML／CFT'},
-  {t:'金融犯罪與詐騙',q:'financial crime fraud',c:'#9f1239,#f43f5e',e:'Financial Crime'},
-  {t:'法律科技',q:'legal tech',c:'#4338ca,#818cf8',e:'Legal Tech'},
-  {t:'AI 與法律',q:'artificial intelligence law',c:'#6d28d9,#c084fc',e:'AI & Law'},
-  {t:'金融科技監理',q:'fintech regulation',c:'#0369a1,#38bdf8',e:'FinTech'},
-  {t:'加密資產與區塊鏈',q:'crypto regulation blockchain law',c:'#b45309,#fbbf24',e:'Crypto'},
-  {t:'智慧財產權',q:'intellectual property law',c:'#15803d,#4ade80',e:'IP'},
-  {t:'隱私與資安法',q:'privacy law cybersecurity',c:'#334155,#94a3b8',e:'Privacy'},
+  {t:'洗錢防制',q:['anti-money laundering','AML compliance','sanctions compliance'],c:'#0f766e,#14b8a6',e:'AML／CFT'},
+  {t:'金融犯罪與詐騙',q:['financial crime','fraud investigation'],c:'#9f1239,#f43f5e',e:'Financial Crime'},
+  {t:'法律科技',q:['legal tech','legal innovation'],c:'#4338ca,#818cf8',e:'Legal Tech'},
+  {t:'AI 與法律',q:['AI law','AI policy regulation'],c:'#6d28d9,#c084fc',e:'AI & Law'},
+  {t:'金融科技監理',q:['fintech regulation','fintech'],c:'#0369a1,#38bdf8',e:'FinTech'},
+  {t:'加密資產與區塊鏈',q:['crypto regulation','blockchain law'],c:'#b45309,#fbbf24',e:'Crypto'},
+  {t:'智慧財產權',q:['intellectual property','patent law'],c:'#15803d,#4ade80',e:'IP'},
+  {t:'隱私與資安法',q:['privacy law','cybersecurity law'],c:'#334155,#94a3b8',e:'Privacy'},
 ];
 async function railItunes(box,path,{grid=false}={}){
   box.innerHTML=Array(4).fill(`<div class="${grid?'gtile':'tile'}"><div class="skel" style="aspect-ratio:1;border-radius:10px"></div></div>`).join('');
-  try{const d=await itunes(path);const out=[];
-    for(const r of d.results||[]){if(r.kind!=='podcast'&&r.wrapperType!=='track')continue;if(!r.feedUrl)continue;out.push(await showFromItunes(r))}
+  try{const ds=await Promise.all([].concat(path).map(x=>itunes(x).catch(()=>({results:[]}))));const out=[],seen=new Set();
+    for(const r of ds.flatMap(d=>d.results||[])){if(r.kind!=='podcast'&&r.wrapperType!=='track')continue;if(!r.feedUrl||seen.has(r.collectionId))continue;seen.add(r.collectionId);out.push(await showFromItunes(r))}
+    if(!out.length&&ds.every(d=>!(d.results||[]).length))throw 0;
     box.innerHTML=out.length?out.map(s=>tileShow(s,{grid})).join(''):'<div class="sub pad">找不到節目</div>';
   }catch(e){box.innerHTML='<div class="sub pad">連不上 Apple Podcasts 目錄，請稍後再試</div>'}
 }
@@ -563,11 +565,11 @@ function buildExplore(b){
   b.innerHTML=`<div class="lt">探索</div><div class="sec"><h2>編輯精選・你的領域</h2></div><div class="rail" id="exPick"></div>`+
     CATS.map((c,i)=>`<div class="sec"><h2>${esc(c.t)}</h2><button data-cat="${i}">更多</button></div><div class="rail" id="exC${i}"></div>`).join('')+foot();
   railItunes($('#exPick',b),`lookup?id=${PICKS.join(',')}&country=US`);
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);const i=+x.target.id.slice(3);railItunes(x.target,`search?media=podcast&entity=podcast&limit=15&country=US&term=${encodeURIComponent(CATS[i].q)}`)}}),{root:b.parentNode,rootMargin:'300px'});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);const i=+x.target.id.slice(3);railItunes(x.target,CATS[i].q.map(q=>`search?media=podcast&entity=podcast&limit=12&country=US&term=${encodeURIComponent(q)}`))}}),{root:b.parentNode,rootMargin:'300px'});
   CATS.forEach((c,i)=>io.observe($('#exC'+i,b)));
   $$('[data-cat]',b).forEach(x=>x.onclick=()=>openCat(+x.dataset.cat));
 }
-function openCat(i){const c=CATS[i];newPage(TAB,c.t,(b)=>{if(b.dataset.built)return;b.dataset.built=1;b.innerHTML=`<div class="lt">${esc(c.t)}</div><div class="grid" id="cg"></div>`;railItunes($('#cg',b),`search?media=podcast&entity=podcast&limit=30&country=US&term=${encodeURIComponent(c.q)}`,{grid:true})})}
+function openCat(i){const c=CATS[i];newPage(TAB,c.t,(b)=>{if(b.dataset.built)return;b.dataset.built=1;b.innerHTML=`<div class="lt">${esc(c.t)}</div><div class="grid" id="cg"></div>`;railItunes($('#cg',b),c.q.map(q=>`search?media=podcast&entity=podcast&limit=25&country=US&term=${encodeURIComponent(q)}`),{grid:true})})}
 async function openItunesShow(id){try{const d=await itunes(`lookup?id=${id}&country=US`);const r=(d.results||[])[0];if(!r)throw 0;openShow(await showFromItunes(r))}catch(e){toast('找不到這個節目')}}
 
 /* ── 節目頁 ── */
@@ -663,7 +665,8 @@ async function buildTerms(b,pg){
   <div class="list">${(list||[]).map((t,i)=>`<div class="term" data-i="${i}"><button class="th"><span class="tk">${esc(t.sf||t.k)}</span><span class="tz">${esc(t.zh||'')}</span><span class="tn">${t.df} 集・${t.tf} 次</span></button><div class="occ"></div></div>`).join('')||'<div class="empty">累積兩集以上有字幕的節目後就會出現</div>'}</div>`+foot();
   $$('.seg button',b).forEach(x=>x.onclick=()=>{pg._m=x.dataset.m;buildTerms(b,pg)});
   $$('.term',b).forEach(el=>$('.th',el).onclick=async()=>{el.classList.toggle('open');if(!el.classList.contains('open')||el._f)return;el._f=1;const t=list[+el.dataset.i];const box=$('.occ',el);box.innerHTML='<span class="spin"></span>';
-    const rx=new RegExp('('+(t.k.split(' ').map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]").slice(0,Math.max(4,w.length-2))).join('\\w*\\s+')+'\\w*)','i');
+    const stem=w=>w.slice(0,Math.max(4,w.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]");
+    const rx=new RegExp('('+t.k.split(' ').map(stem).join('\\w*\\s+')+'\\w*)','i');
     let h='';for(const [sid,eid,i] of t.occ){const tr=await transcript(sid,eid).catch(()=>null);const s=tr?.segs?.[i];if(!s)continue;
       h+=`<button class="oc" data-occ="${esc(sid+'/'+eid+'/'+i)}">${esc(s.en).replace(rx,'<mark>$1</mark>')}<small>${esc(s.zh||'')}</small><small>${esc(showName(sid))}・${fmt(s.s)}</small></button>`}
     box.innerHTML=h||'<span class="sub">原句已下架</span>'});
@@ -860,6 +863,12 @@ function updTools(){const m=LS.get('sub','both');const np=$('#np');np.classList.
   $('#tRep').classList.toggle('on',P.mode==='rep');$('#tSha').classList.toggle('on',P.mode==='sha');
   const has=!!P.tr;['#tSub','#tRep','#tSha'].forEach(s=>$(s).style.visibility=has?'':'hidden');$('#npStar').style.visibility=has?'':'hidden';updPP()}
 
+/* 播放到其他裝置（AirPlay／藍牙音箱，例如 Elaine 房間）：只是把 iPhone 的聲音送過去 */
+if(window.WebKitPlaybackTargetAvailabilityEvent){
+  au.addEventListener('webkitplaybacktargetavailabilitychanged',e=>{$('#tAir').hidden=e.availability!=='available'});
+  $('#tAir').onclick=()=>{try{au.webkitShowPlaybackTargetPicker()}catch(e){toast('這台裝置不能選擇輸出')}};
+  au.addEventListener('webkitcurrentplaybacktargetiswirelesschanged',()=>{const w=au.webkitCurrentPlaybackTargetIsWireless;$('#tAir').classList.toggle('on',!!w);toast(w?'已改由其他裝置播放':'改回 iPhone 播放',1500)});
+}
 /* 拖曳進度條 */
 const scrub=$('#scrub');
 function scrubAt(x){const r=scrub.getBoundingClientRect();return Math.max(0,Math.min(1,(x-r.left)/r.width))}

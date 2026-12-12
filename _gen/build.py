@@ -528,6 +528,25 @@ something someone said says gonna wanna doing make made want back first last goo
 today week maybe little pretty sure whether still every always never though through while might must
 able again around another both each many most need same such take talk tell used using whole""".split())
 
+CHAT = set("""folks bunch gotten stuff guys basically essentially literally totally definitely obviously actually
+curious personally versus helpful awesome amazing excited exciting interesting topic episode podcast conversation
+listeners listener everybody welcome thanks thank today tomorrow yesterday honestly anyway somebody anybody
+whatever wonderful fantastic incredible incredibly super cool mentioned mention happen happened happening
+figure maybe probably hopefully certainly absolutely exactly specifically generally particularly especially
+sounds seems looks feels talking saying asking telling thinking getting coming doing having making taking
+morning evening night weekend minute minutes second seconds hours couple whole entire com www http https""".split())
+DOMAIN = set("""compliance regulation regulator regulators regulatory liability sanction sanctions laundering fraud
+fraudster scam scams patent patents copyright trademark litigation lawsuit lawsuits contract contracts privacy
+enforcement statute statutory court courts judge judges jurisdiction legislation legislative attorney attorneys
+counsel lawyer lawyers firm firms client clients discovery evidence testimony prosecutor prosecution defendant
+plaintiff verdict appeal precedent constitutional amendment governance oversight accountability transparency
+disclosure audit auditor risk risks crypto cryptocurrency blockchain stablecoin token tokens wallet exchange
+payments payment bank banks banking fintech terrorism terrorist financing illicit cartel trafficking
+investigation investigator intelligence model models training dataset data algorithm algorithms automation
+agent agents infringement licensing license fair-use deepfake deepfakes cybersecurity breach consent
+antitrust monopoly competition policy policymakers framework standard standards certification tariff
+semiconductor chips compute energy""".split())
+
 def term_tokens(text):
     return [m.group(0) for m in re.finditer(r"[A-Za-z][A-Za-z\-']*[A-Za-z]|[A-Za-z]", text)]
 
@@ -550,13 +569,19 @@ def build_terms(eps):
             lows = [t.lower() for t in toks]
             keys = []
             for t, lw in zip(toks, lows):
-                if len(lw) < 5 or lw in STOP or lw in FUNC: continue
+                if len(lw) < 5 or "'" in lw or lw in STOP or lw in FUNC or lw in CHAT: continue
                 b = lemma(lw)
-                if len(b) < 5 or b in FUNC or b in STOP: continue
+                if len(b) < 5 or b in FUNC or b in STOP or b in CHAT: continue
                 keys.append((b, t, t[0].isupper()))
-            for a, b2, ta, tb in zip(lows, lows[1:], toks, toks[1:]):
-                if len(a) < 3 or len(b2) < 4 or a in FUNC or b2 in FUNC or a in STOP or b2 in STOP: continue
-                if min(zf(a), zf(b2)) > 5.2: continue
+            pairs = []
+            for chunk in re.split(r"[,.;:?!()\[\]\"/—–-]+", s["en"]):
+                ct = term_tokens(chunk)
+                pairs += list(zip([x.lower() for x in ct], [x.lower() for x in ct[1:]], ct, ct[1:]))
+            for a, b2, ta, tb in pairs:
+                if len(a) < 3 or len(b2) < 3 or "'" in a + b2: continue
+                if a in FUNC or b2 in FUNC or a in STOP or b2 in STOP or a in CHAT or b2 in CHAT: continue
+                za, zb = zf(a), zf(b2)
+                if max(za, zb) > 5.6 or min(za, zb) > 5.0: continue
                 keys.append((a + " " + lemma(b2) if len(b2) > 4 else a + " " + b2, ta + " " + tb, ta[0].isupper() and tb[0].isupper()))
             for k, sf, cap in keys:
                 L = local.setdefault(k, {"n": 0, "cap": 0, "sf": sf, "i": []})
@@ -571,24 +596,25 @@ def build_terms(eps):
     for k, S in stats.items():
         if S["df"] < 2: continue
         if S["cap"] * 2 >= S["tf"]: continue                   # 大多大寫 → 人名、公司名
+        dom = any(w in DOMAIN for w in k.split())
         if " " in k:
             if S["tf"] < 3: continue
             z = min(zf(x) for x in k.split())
             if z > 5.0: continue
         else:
             z = zf(k)
-            if not (1.8 <= z <= 4.6): continue
-        if S["df"] > 0.9 * nep and nep >= 6 and " " not in k and z > 4.0: continue
-        score = S["df"] * 3 + min(S["tf"], 30) / 3 + (2 if " " in k else 0) + (4.6 - z)
+            if not (1.5 <= z <= (4.9 if dom else 4.2)): continue
+        score = S["df"] * 3 + min(S["tf"], 30) / 3 + (3 if " " in k else 0) + (4.6 - z) + (6 if dom else 0)
         out.append((score, k, S))
     out.sort(key=lambda x: -x[0])
-    out = out[:140]
+    out = out[:120]
     need = [k for _, k, _ in out if k not in zh_cache]
     for k in need:
         if " " in k: zh_cache[k] = translate(k)
         else:
             m, pos, others = gdict(k)
-            zh_cache[k] = (m + ("；" + others if others else "")) if m else ""
+            alt = [o for o in others.split("、") if len(o) >= 2 and o != m][:2]
+            zh_cache[k] = (m + ("；" + "、".join(alt) if alt else "")) if m else ""
     jsave(os.path.join(STATE, "terms_zh.json"), zh_cache, True)
     terms = [{"k": k, "sf": S["sf"].lower() if not S["sf"].isupper() else S["sf"], "zh": tw(zh_cache.get(k, "")),
               "df": S["df"], "tf": S["tf"], "occ": S["occ"]} for _, k, S in out]
