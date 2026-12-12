@@ -1,5 +1,5 @@
 // 介面離線可開；資料一律走網路（每天更新）
-const C='pc-v1', SHELL=['./','index.html','shows.html','manifest.webmanifest','icon180.png','icon512.png'];
+const C='pc-v2', SHELL=['./','index.html','shows.html','manifest.webmanifest','icon180.png','icon512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
