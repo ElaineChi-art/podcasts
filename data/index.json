@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-12 11:52 UTC",
+"updated": "2026-12-12 12:07 UTC",
 "shows": [
 {
 "id": "hardfork",
@@ -79,6 +79,17 @@
 "nv": 18
 },
 {
+"eid": "9409c58002",
+"show": "lawnext",
+"title": "Jason Boehmig on Building AGI for Law at OpenAI",
+"title_zh": "Jason Boehmig 在 OpenAI 上談論為法律構建 AGI",
+"date": "2026-12-08",
+"total": 3310.3,
+"cut": false,
+"n": 485,
+"nv": 18
+},
+{
 "eid": "b63a95f8d0",
 "show": "ltw",
 "title": "11/20/2026: How AI Output is Being Tagged, Baker McKenzie considers ditching billable hour, and more",
@@ -90,6 +101,28 @@
 "nv": 18
 },
 {
+"eid": "923354e72c",
+"show": "hardfork",
+"title": "Can A.I. Help You Get a Second Date?",
+"title_zh": "人工智慧可以嗎？帮助你获得第二次约会？",
+"date": "2026-12-04",
+"total": 3831.5,
+"cut": false,
+"n": 724,
+"nv": 18
+},
+{
+"eid": "6bb3fa207e",
+"show": "scaling",
+"title": "Covering AI: How Journalists Contribute to Accountability with Rocket Drew and Jared Perlo",
+"title_zh": "報導人工智慧：記者如何與 Rocket Drew 和 Jared Perlo 一起為問責做出貢獻",
+"date": "2026-12-01",
+"total": 2926.5,
+"cut": false,
+"n": 504,
+"nv": 18
+},
+{
 "eid": "146ec9591a",
 "show": "ipf",
 "title": "Interview With Dr. Jörg Thomaier, former Chief IP Counsel of Bayer – the View From the Buyer’s Chair – Portfolios in Motion – the UPC: Speed Changes Everything – When Chemistry Meets Electrons and Software – Doing More With Less – IP Fridays Podcast – Episode 181",
@@ -98,6 +131,39 @@
 "total": 5013.4,
 "cut": false,
 "n": 813,
+"nv": 18
+},
+{
+"eid": "540a0b69c8",
+"show": "fcm",
+"title": "Fighting Fraudsters with Deep Fakes, with Sandeep Abraham",
+"title_zh": "與桑迪普·亞伯拉罕 (Sandeep Abraham) 一起打擊深度造假的詐欺者",
+"date": "2026-11-20",
+"total": 1535.6,
+"cut": false,
+"n": 250,
+"nv": 18
+},
+{
+"eid": "42d6282a40",
+"show": "ltw",
+"title": "11/13/2026: Legaltech Hub CEO steps down, Microsoft 364, and more",
+"title_zh": "2026 年 11 月 13 日：Legaltech Hub 執行長辭職、Microsoft 364 等",
+"date": "2026-11-16",
+"total": 3573.3,
+"cut": false,
+"n": 593,
+"nv": 18
+},
+{
+"eid": "1bb7eae553",
+"show": "ipf",
+"title": "Interview With Angela Dunning, who defends Midjourney and Meta, explains where AI copyright litigation in the US stands and where it is heading – IP Fridays – Episode 180",
+"title_zh": "採訪 Midjourney 和 Meta 的辯護人 Angela Dunning，解釋美國人工智慧版權訴訟的現狀及其發展方向 – IP Fridays – 第 180 集",
+"date": "2026-10-30",
+"total": 1862.6,
+"cut": false,
+"n": 209,
 "nv": 18
 }
 ]
