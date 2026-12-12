@@ -141,7 +141,12 @@ def process(sid):
     cand = pick_words(paras, 60)                                   # 詞頻 2.5–4.3 的候選
     cnt = lambda w: len(re.findall(r"\b" + re.escape(w[:max(4, len(w) - 2)]), allt))
     cand.sort(key=lambda x: -cnt(x[0]))                            # 本集重複出現的（多半是主題詞）優先
-    voc = build_voc(cand[:18], paras)
+    seen, uniq = set(), []
+    for w, sf in cand:                                             # 同字根（hallucinate/-tion/-tions）只留一個
+        k = w[:6] if len(w) >= 7 else w
+        if k in seen: continue
+        seen.add(k); uniq.append((w, sf))
+    voc = build_voc(uniq[:18], paras)
     title_zh = translate(ep["title"])
     desc_zh = translate(ep["desc"][:500]) if ep["desc"] else ""
     rec = dict(ep, show=sid, title_zh=title_zh, desc_zh=desc_zh, total=round(total, 1),
