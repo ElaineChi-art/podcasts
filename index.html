@@ -155,7 +155,7 @@ async function openEp(show,eid,at){
   $('#pT').textContent=r.title; $('#pS').textContent=(r.title_zh||'')+'・'+sh.name+'・'+r.date;
   au.src=r.audio; au.playbackRate=LS.get('spd',1); updOpts();
   $('#player').classList.add('on'); $('#home').style.display='none';
-  history.pushState({ep:1},'' ,'#'+show+'/'+eid);
+  if(location.hash!=='#'+show+'/'+eid)history.pushState({ep:1},'','#'+show+'/'+eid);
   tab('tx'); $('#warn').classList.remove('on');
   const start=at!=null?ADJ[at]:LS.get('pos_'+eid,0);
   au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);
@@ -261,7 +261,9 @@ function setMS(){
   A('seekbackward',()=>jump(-15));A('seekforward',()=>jump(15));
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
-loadIndex().then(()=>{const m=location.hash.match(/^#(\w+)\/(\w+)/);if(m)openEp(m[1],m[2])});
+function fromHash(){const m=location.hash.match(/^#(\w+)\/(\w+)/);if(m&&(!EP||EP.eid!==m[2]||!$('#player').classList.contains('on')))openEp(m[1],m[2])}
+window.addEventListener('hashchange',fromHash);
+loadIndex().then(fromHash);
 </script>
 </body>
 </html>
