@@ -816,8 +816,8 @@ function tick(force){
   $('#mProg').style.width=(d?T/d*100:0)+'%';
   if(P.tr){
     const S=P.tr.segs;
-    if(P.cur>=0&&P.mode&&!force){const s=S[P.cur];
-      if(T>=s.e+0.15&&T<s.e+3){
+    if(P.cur>=0&&P.mode&&!force){const s=S[P.cur],end=Math.min(s.e+0.15,(S[P.cur+1]||{s:1e9}).s-0.03);
+      if(T>=end&&T<s.e+3){
         if(P.mode==='rep'){au.currentTime=s.s+0.01;return}
         if(P.mode==='sha'&&!au.paused){au.pause();clearTimeout(P.shaT);const nx=Math.min(P.cur+1,S.length-1);
           stat('🗣 換你跟著說一次…');P.shaT=setTimeout(()=>{if(P.mode==='sha'){stat('');au.currentTime=S[nx].s+0.01;au.play()}},Math.min(10000,(s.e-s.s)*1300+800));return}}}
@@ -865,7 +865,8 @@ function updTools(){const m=LS.get('sub','both');const np=$('#np');np.classList.
 
 /* 播放到其他裝置（AirPlay／藍牙音箱，例如 Elaine 房間）：只是把 iPhone 的聲音送過去 */
 if(window.WebKitPlaybackTargetAvailabilityEvent){
-  au.addEventListener('webkitplaybacktargetavailabilitychanged',e=>{$('#tAir').hidden=e.availability!=='available'});
+  $('#tAir').hidden=false;     // iPhone 一定有這個 API；沒偵測到其他裝置時只是變淡，點了仍會開系統的輸出選單
+  au.addEventListener('webkitplaybacktargetavailabilitychanged',e=>{$('#tAir').style.opacity=e.availability==='available'?'':'.45'});
   $('#tAir').onclick=()=>{try{au.webkitShowPlaybackTargetPicker()}catch(e){toast('這台裝置不能選擇輸出')}};
   au.addEventListener('webkitcurrentplaybacktargetiswirelesschanged',()=>{const w=au.webkitCurrentPlaybackTargetIsWireless;$('#tAir').classList.toggle('on',!!w);toast(w?'已改由其他裝置播放':'改回 iPhone 播放',1500)});
 }
