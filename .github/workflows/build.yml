@@ -101,6 +101,7 @@ jobs:
         run: |
           mkdir -p _art
           python _gen/build.py publish _art
+          python _gen/fill.py || echo "fill 有缺漏，下次再補"
           rm -rf _art
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

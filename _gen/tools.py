@@ -96,7 +96,30 @@ def tr_many(texts):
         for c, g in zip(chunk, got or [""] * len(chunk)):
             _TRCACHE[c] = g or ""
         time.sleep(0.4)
+    # 被限速而空白的句子：退避後再補（最多 4 輪，等待 5/15/40/90 秒）
+    for wait in (5, 15, 40, 90):
+        left = [t for t in uniq if not _TRCACHE.get(t)]
+        if not left: break
+        print(f"[tr] {len(left)} 句空白，{wait} 秒後重試", flush=True); time.sleep(wait)
+        for c in left:
+            one = _batch([c])
+            if one and one[0]: _TRCACHE[c] = one[0]
+            time.sleep(0.6)
     return [_TRCACHE.get(t, "") if t else "" for t in texts]
+
+def tr_words(words, size=40):
+    """單字批次翻譯（clients5 一次多個 q），回傳 {word: 中文}；失敗的不放。"""
+    out, words = {}, [w for w in dict.fromkeys(words) if w]
+    for i in range(0, len(words), size):
+        ch = words[i:i + size]
+        for attempt in range(4):
+            got = _batch(ch)
+            if got: break
+            time.sleep(3 * (attempt + 1))
+        for w, g in zip(ch, got or []):
+            if g and g.lower() != w.lower(): out[w] = g
+        time.sleep(0.5)
+    return out
 
 def translate(text):
     text = (text or "").strip()

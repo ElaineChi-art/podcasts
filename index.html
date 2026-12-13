@@ -795,8 +795,20 @@ function renderLyrics(){
   if(!tr){L.innerHTML=P.e&&!P.e.ready?`<div style="opacity:.7;font-size:20px;font-weight:700;padding-top:6vh">這集還沒有字幕</div>`:'';$('#np').classList.remove('ly');return}
   const stars=new Set(LS.get('stars',[]).filter(x=>x.sid===P.e.sid&&x.eid===P.e.eid).map(x=>x.i));
   L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
-  P.cur=-1;tick(true);
+  P.cur=-1;tick(true);fillBlankZh(tr);
 }
+/* 有句子沒中文（雲端翻譯被限速時）→ 在手機上當場補翻，補不到的過幾秒再試 */
+async function gtT(texts){const qs=texts.map(t=>'q='+encodeURIComponent(t)).join('&');
+  const r=await fetch('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=zh-TW&'+qs);if(!r.ok)throw new Error(r.status);
+  let d=await r.json();if(texts.length===1&&!Array.isArray(d[0]))d=[Array.isArray(d)?d.join(''):String(d)];
+  return d.map(x=>Array.isArray(x)?x.join(''):String(x||''))}
+async function fillBlankZh(tr){if(!tr||tr._filling)return;tr._filling=true;
+  try{for(let round=0;round<4;round++){
+    const idx=tr.segs.map((s,i)=>(!s.zh&&s.en)?i:-1).filter(i=>i>=0);if(!idx.length)break;
+    for(let k=0;k<idx.length;k+=8){if(P.tr!==tr)return;const ch=idx.slice(k,k+8);
+      try{const out=await gtT(ch.map(i=>tr.segs[i].en));ch.forEach((i,j)=>{const z=out[j];if(z&&z!==tr.segs[i].en){tr.segs[i].zh=z;const el=$('#npLy').children[i];if(el)$('.zh',el).textContent=z}})}catch(e){}}
+    await new Promise(ok=>setTimeout(ok,4000*(round+1)))}
+  }finally{tr._filling=false}}
 function setTab(t){LS.set('npTab',t);const np=$('#np');
   np.classList.toggle('ly',(t==='ly'||t==='pv')&&!!P.e);np.classList.toggle('pv',t==='pv');
   $('#tLy').classList.toggle('on',t==='ly');$('#tInfo').classList.toggle('on',t==='pv');
@@ -908,20 +920,37 @@ $('#npStar').onclick=()=>{if(!P.tr||P.cur<0)return;const i=P.cur,s=P.tr.segs[i];
 /* 查字 */
 function closePop(){$('#pop').classList.remove('on');$('#scrim').classList.remove('on');$$('.ln .sel').forEach(x=>x.classList.remove('sel'))}
 $('#scrim').onclick=closePop;
+function lemmaCands(w){w=w.toLowerCase();const c=[w];
+  if(w.endsWith("'s"))c.push(w.slice(0,-2));
+  if(w.endsWith('ies'))c.push(w.slice(0,-3)+'y');if(w.endsWith('es'))c.push(w.slice(0,-2));if(w.endsWith('s'))c.push(w.slice(0,-1));
+  if(w.endsWith('ied'))c.push(w.slice(0,-3)+'y');if(w.endsWith('ed')){c.push(w.slice(0,-2));c.push(w.slice(0,-1))}
+  if(w.endsWith('ing')){c.push(w.slice(0,-3));c.push(w.slice(0,-3)+'e')}return c}
+async function wordNet(w){const ck='wz_'+w.toLowerCase();const hit=LS.get(ck,null);if(hit)return hit;
+  const urls=['https://clients5.google.com/translate_a/single?client=dict-chrome-ex&sl=en&tl=zh-TW&dt=t&dt=bd&dj=1&q=',
+              'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&dt=bd&dj=1&q='];
+  for(let round=0;round<2;round++){for(const u of urls){
+    try{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),6000);
+      const r=await fetch(u+encodeURIComponent(w),{signal:ac.signal});clearTimeout(t);if(!r.ok)continue;const d=await r.json();
+      const out={main:(d.sentences||[]).map(x=>x.trans||'').join(''),dict:(d.dict||[]).slice(0,3).map(e=>({pos:e.pos,terms:(e.terms||[]).slice(0,6)}))};
+      if(out.main){LS.set(ck,out);return out}}catch(e){}}
+    await new Promise(ok=>setTimeout(ok,700))}
+  return null}
 async function lookup(sp){
   $$('.ln .sel').forEach(x=>x.classList.remove('sel'));sp.classList.add('sel');
   const w=sp.textContent.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g,'').replace(/[’]/g,"'");if(!w)return;
-  const v=(P.tr?.voc||[]).find(v=>v.w.toLowerCase()===w.toLowerCase()||(v.sf||'').toLowerCase()===w.toLowerCase());
-  const pop=$('#pop');pop.innerHTML=`<div class="pw">${esc(w)}<button class="say" id="say">${ICON.speak}</button></div><div class="pz">查詢中…</div>`;
-  pop.classList.add('on');$('#scrim').classList.add('on');$('#say').onclick=()=>speak(w);
-  const sent=P.tr?.segs?.[P.cur];
-  try{const d=await getJSON('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&dt=bd&dj=1&q='+encodeURIComponent(w));
-    const main=(d.sentences||[]).map(x=>x.trans||'').join('');
-    const more=(d.dict||[]).slice(0,3).map(e=>`<b>${esc(POS[e.pos]||e.pos)}</b>　${esc(e.terms.slice(0,6).join('、'))}`).join('<br>');
-    pop.innerHTML=`<div class="pw">${esc(w)}<button class="say" id="say">${ICON.speak}</button></div><div class="pz">${esc(main)}</div><div class="pd">${more}${v&&v.tip?'<br><br>'+esc(v.tip).replace(/　\|　/g,'<br>'):''}${sent?`<br><br><b>這句</b>　${esc(sent.zh||'')}`:''}</div>`;
-    $('#say').onclick=()=>speak(w);
-  }catch(e){pop.querySelector('.pz').textContent=v?v.zh:'查不到（網路問題）'}
+  const lw=w.toLowerCase();
+  const v=(P.tr?.voc||[]).find(v=>v.w.toLowerCase()===lw||(v.sf||'').toLowerCase()===lw);
+  const lex=P.tr?.lex||{};let local=v?v.zh:'';if(!local)for(const c of lemmaCands(w)){if(lex[c]){local=lex[c];break}}
+  const li=sp.closest('.ln');const i=li?+li.dataset.i:P.cur;const sent=P.tr?.segs?.[i];
+  const pop=$('#pop');const tag=++lookup.n;
+  const paint=(main,more,note)=>{if(tag!==lookup.n)return;pop.innerHTML=`<div class="pw">${esc(w)}<button class="say" id="say">${ICON.speak}</button></div><div class="pz">${esc(main)}</div><div class="pd">${more||''}${v&&v.tip?'<br><br>'+esc(v.tip).replace(/　\|　/g,'<br>'):''}${sent&&sent.zh?`<br><br><b>這句</b>　${esc(sent.zh)}`:''}${note?`<br><br><span style="opacity:.6">${note}</span>`:''}</div>`;$('#say').onclick=()=>speak(w)};
+  paint(local||'查詢中…');pop.classList.add('on');$('#scrim').classList.add('on');
+  const d=await wordNet(w);
+  if(d){paint(d.main||local,d.dict.map(e=>`<b>${esc(POS[e.pos]||e.pos)}</b>　${esc(e.terms.join('、'))}`).join('<br>'))}
+  else if(local){paint(local,'','詳細字義暫時查不到，先顯示本集字典的中文')}
+  else{paint('暫時查不到','','翻譯服務忙碌中，請過幾秒再點一次（不是你的網路問題）')}
 }
+lookup.n=0;
 const POS={noun:'名詞',verb:'動詞',adjective:'形容詞',adverb:'副詞',preposition:'介系詞',conjunction:'連接詞',pronoun:'代名詞',interjection:'感嘆詞',abbreviation:'縮寫',phrase:'片語'};
 function speak(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 
