@@ -93,7 +93,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install --quiet wordfreq opencc-python-reimplemented
+      - run: pip install --quiet wordfreq opencc-python-reimplemented spacy && python -m spacy download en_core_web_sm -q
       - uses: actions/download-artifact@v4
         with: { path: _art, pattern: "ep-*" }
       - env:
@@ -102,6 +102,7 @@ jobs:
           mkdir -p _art
           python _gen/build.py publish _art
           python _gen/fill.py || echo "fill 有缺漏，下次再補"
+          python _gen/gramfill.py || echo "句構標記失敗，下次再補"
           rm -rf _art
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

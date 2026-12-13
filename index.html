@@ -208,6 +208,24 @@ svg{display:block}
 .ln.cur .en span.sel{background:rgba(255,255,255,.28)}
 .ln .star{position:absolute;right:-18px;top:14px;font-size:14px;color:#ffd54a}
 #np.m-en .ln .zh,#np.m-zh .ln .en{display:none}
+/* 句構（沿用多益網站的標記法）：只在正在播的那一句標，版面寬度不變 */
+.ln .gb{display:none}
+#np.gram .ln .en{font-size:23px}
+#np.gram .ln.cur .gb{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22);font-size:13px;line-height:1.45}
+#np.gram .ln.cur .en span.rS{box-shadow:inset 0 -2px #8ab4ff}
+#np.gram .ln.cur .en span.rV{box-shadow:inset 0 -4px #ff8a80}
+#np.gram .ln.cur .en span.rO{box-shadow:inset 0 -2px #7ee2a8}
+#np.gram .ln.cur .en span.rC{box-shadow:inset 0 -2px #d2a8ff}
+#np.gram .ln.cur .en span.rA{font-style:italic;opacity:.75}
+#np.gram .ln.cur .en span.rN{background:rgba(255,213,74,.22)}
+#np.gram .ln.cur .en span.rJ{background:rgba(64,224,208,.2)}
+#np.gram .ln.cur .en span.rK{outline:1.5px solid #ff8a80;outline-offset:1px;border-radius:6px}
+.gb .gc{font-weight:700}.gb .gc b{color:#ffd54a;margin-right:6px;font-weight:800}
+.gb .gr{display:flex;gap:7px;margin-top:4px;align-items:baseline}
+.gb .gt{flex:none;min-width:44px;text-align:center;font-size:11px;font-weight:800;border-radius:5px;padding:1px 5px;background:rgba(255,255,255,.14)}
+.gb .gt.S{color:#8ab4ff}.gb .gt.V{color:#ff8a80}.gb .gt.O{color:#7ee2a8}.gb .gt.C{color:#d2a8ff}.gb .gt.A{color:#cfcfcf}.gb .gt.N{color:#ffd54a}.gb .gt.J{color:#40e0d0}
+.gb .gx{opacity:.92;min-width:0;overflow-wrap:anywhere}.gb .gx i{opacity:.65;font-style:normal;margin-left:4px}
+.gb .gl{margin-top:6px;font-size:11px;opacity:.6}
 #np.m-zh .ln .zh{font-size:24px;font-weight:800}
 #np.m-none .ln .en,#np.m-none .ln .zh{filter:blur(9px)}
 #np.m-none .ln.peek .en,#np.m-none .ln.peek .zh{filter:none}
@@ -308,6 +326,7 @@ svg{display:block}
       <button id="tSpd" aria-label="播放速度">1×</button>
       <button id="tLy" aria-label="字幕"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4.5 3.6c-.5.4-1.2 0-1.2-.6V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2.5 5.5h9v-1.8h-9Zm0 3.6h6v-1.8h-6Z"/></svg></button>
       <button id="tSub" aria-label="字幕語言">英中</button>
+      <button id="tGram" aria-label="句構分析">句構</button>
       <button id="tRep" aria-label="單句重複"><svg class="ic" viewBox="0 0 24 24"><path d="M7 7h10V4.5L21 8l-4 3.5V9H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4Zm10 10H7v2.5L3 16l4-3.5V15h10a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4Z"/><text x="12" y="14.6" font-size="7" font-weight="800" text-anchor="middle" font-family="-apple-system,sans-serif">1</text></svg></button>
       <button id="tSha" aria-label="跟讀模式"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12Z"/></svg></button>
       <button id="tAir" aria-label="播放到…（例如 Elaine 房間）" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2.2l-1.6-1.8H20V6H4v10.2h3.8L6.2 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm8 9.2 6 7.3H6Z"/></svg></button>
@@ -794,7 +813,7 @@ function renderLyrics(){
   const L=$('#npLy');const tr=P.tr;
   if(!tr){L.innerHTML=P.e&&!P.e.ready?`<div style="opacity:.7;font-size:20px;font-weight:700;padding-top:6vh">這集還沒有字幕</div>`:'';$('#np').classList.remove('ly');return}
   const stars=new Set(LS.get('stars',[]).filter(x=>x.sid===P.e.sid&&x.eid===P.e.eid).map(x=>x.i));
-  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
+  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div><div class="gb"></div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
   P.cur=-1;tick(true);fillBlankZh(tr);
 }
 /* 有句子沒中文（雲端翻譯被限速時）→ 在手機上當場補翻，補不到的過幾秒再試 */
@@ -821,9 +840,15 @@ function renderPanel(){const e=P.e,tr=P.tr;const p=$('#npPanel');if(!e){p.innerH
 }
 function segAt(T){const S=P.tr.segs;let lo=0,hi=S.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(S[m].s<=T+0.05){r=m;lo=m+1}else hi=m-1}return r}
 function seekSeg(i){if(!P.tr)return;i=Math.max(0,Math.min(P.tr.segs.length-1,i));clearTimeout(P.shaT);au.currentTime=P.tr.segs[i].s+0.01;P.follow=true;$('#npFollow').classList.remove('on');tick(true);if(au.paused)au.play().catch(()=>{})}
-function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');L.scrollTo({top:el.offsetTop-L.clientHeight*0.3,behavior:instant?'auto':'smooth'})}
-function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;
-  return ws.map((x,j)=>`<span data-t="${w?(s.s+w[j]/100).toFixed(2):''}">${esc(x)}</span>`).join(' ')}
+function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');const g=$('#np').classList.contains('gram');L.scrollTo({top:el.offsetTop-L.clientHeight*(g?0.1:0.3),behavior:instant?'auto':'smooth'})}
+function roleAt(g,pos){if(!g||!g.t)return '';let k=0;for(const [len,r] of g.t){if(pos<k+len)return r||'';k+=len}return ''}
+function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;let off=0;
+  return ws.map((x,j)=>{const r=roleAt(s.g,off);off+=x.length+1;return `<span class="${r?'r'+r:''}" data-t="${w?(s.s+w[j]/100).toFixed(2):''}">${esc(x)}</span>`}).join(' ')}
+const GNAME={S:'主詞',V:'動詞',O:'受詞',C:'補語',A:'可遮',N:'名詞子句',J:'形容詞子句',K:'連接'};
+function gramBox(i){const s=P.tr.segs[i],g=s.g;if(!g)return '';
+  const vOnly=(st,ln)=>{let out=[],off=0,gap=false;for(const w of s.en.split(' ')){if(off>=st&&off<st+ln){if(roleAt(g,off)==='V'){if(gap&&out.length)out.push('…');out.push(w);gap=false}else gap=true}off+=w.length+1}return out.join(' ')};
+  const rows=(g.r||[]).map(([r,st,ln,note])=>`<div class="gr"><span class="gt ${r}">${GNAME[r]||r}</span><span class="gx">${esc(r==='V'?vOnly(st,ln):s.en.substr(st,ln))}<i>${esc(note.replace(/^主要動詞/,'').replace(/^（|）$/g,''))}</i></span></div>`).join('');
+  return `<div class="gc"><b>主幹</b>${esc(g.c||'')}</div>${rows}<div class="gl">底線：藍＝主詞　紅＝動詞　綠＝受詞　紫＝補語　斜體＝可以先遮掉的修飾語</div>`}
 function tick(force){
   const T=au.currentTime||0, d=au.duration||P.e?.dur||0;
   if(!scrub._drag){$('#scrubFill').style.width=(d?T/d*100:0)+'%';$('#tCur').textContent=fmt(T);$('#tLeft').textContent='-'+fmt(Math.max(0,d-T))}
@@ -840,7 +865,7 @@ function tick(force){
       const L=$('#npLy');const old=$('.ln.cur',L);if(old){old.classList.remove('cur');$('.en',old).textContent=S[+old.dataset.i].en}
       $$('.ln.near',L).forEach(x=>x.classList.remove('near'));
       P.cur=i;const el=L.children[i];
-      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
+      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);const gb=$('.gb',el);if(gb&&!gb.dataset.f){gb.innerHTML=gramBox(i);gb.dataset.f=1}[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
         if(P.follow&&$('#np').classList.contains('on'))scrollCur(force)}
       $('#npStar').classList.toggle('on',isStar(i));
     }
@@ -872,10 +897,11 @@ $('#tSub').onclick=()=>{const m=LS.get('sub','both');const k=(SUBM.findIndex(x=>
 $('#tRep').onclick=()=>setMode('rep');$('#tSha').onclick=()=>setMode('sha');
 function setMode(m,force){P.mode=force?m:(P.mode===m?null:m);clearTimeout(P.shaT);stat('');updTools();
   toast(P.mode==='rep'?'單句重複：這一句一直播':P.mode==='sha'?'跟讀：每句播完停下來讓你跟著說':'恢復連續播放',1600);if(P.mode&&au.paused&&P.e)au.play().catch(()=>{})}
-function updTools(){const m=LS.get('sub','both');const np=$('#np');np.classList.remove('m-both','m-en','m-zh','m-none');np.classList.add('m-'+m);
+$('#tGram').onclick=()=>{const on=!LS.get('gram',true);LS.set('gram',on);updTools();scrollCur(true);toast(on?'句構分析：開（正在播的那一句會標出主詞、動詞與主幹）':'句構分析：關',1800)};
+function updTools(){const m=LS.get('sub','both');const np=$('#np');np.classList.toggle('gram',LS.get('gram',true));$('#tGram').classList.toggle('on',LS.get('gram',true));np.classList.remove('m-both','m-en','m-zh','m-none');np.classList.add('m-'+m);
   $('#tSub').textContent=SUBM.find(x=>x[0]===m)[1];$('#tSpd').textContent=au.playbackRate+'×';
   $('#tRep').classList.toggle('on',P.mode==='rep');$('#tSha').classList.toggle('on',P.mode==='sha');
-  const has=!!P.tr;['#tSub','#tRep','#tSha'].forEach(s=>$(s).style.visibility=has?'':'hidden');$('#npStar').style.visibility=has?'':'hidden';updPP()}
+  const has=!!P.tr;['#tSub','#tGram','#tRep','#tSha'].forEach(s=>$(s).style.visibility=has?'':'hidden');$('#npStar').style.visibility=has?'':'hidden';updPP()}
 
 /* 播放到其他裝置（AirPlay／藍牙音箱，例如 Elaine 房間）：只是把 iPhone 的聲音送過去 */
 if(window.WebKitPlaybackTargetAvailabilityEvent){
