@@ -255,6 +255,32 @@ svg{display:block}
 .tools button.on{background:rgba(255,255,255,.92);color:#222;opacity:1}
 .tools .ic{width:22px;height:22px}
 /* 查字卡片 */
+/* 第一次使用：興趣與程度測驗 */
+#onb{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 16px)}
+#onb.on{display:flex}
+#onb .ob-top{display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--lab2)}
+#onb .ob-dots{display:flex;gap:6px}#onb .ob-dots i{width:22px;height:4px;border-radius:2px;background:var(--fill2)}#onb .ob-dots i.on{background:var(--acc)}
+#onb h1{font-size:28px;font-weight:800;line-height:1.2;margin:22px 0 6px}
+#onb .ob-sub{color:var(--lab2);font-size:15px;line-height:1.45;margin-bottom:16px}
+#onb .ob-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px}
+#onb .chips{display:flex;flex-wrap:wrap;gap:9px}
+#onb .chip{padding:10px 14px;border-radius:999px;background:var(--fill);font-size:15.5px;font-weight:600;color:var(--lab)}
+#onb .chip.on{background:var(--acc);color:#fff}
+#onb .opt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:var(--fill);margin-bottom:10px;color:var(--lab)}
+#onb .opt b{display:block;font-size:16.5px}#onb .opt small{display:block;color:var(--lab2);font-size:13.5px;margin-top:3px;line-height:1.4}
+#onb .opt.on{outline:2.5px solid var(--acc);background:var(--bg2)}
+#onb .opt.on small{color:var(--lab2)}
+#onb .ob-q{font-size:17px;font-weight:600;line-height:1.5;padding:14px 16px;border-radius:14px;background:var(--bg2);margin-bottom:12px}
+#onb .ob-rec{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:.5px solid var(--sep)}
+#onb .ob-rec img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--fill)}
+#onb .ob-rec .st{flex:1;min-width:0}#onb .ob-rec b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onb .ob-rec small{display:block;color:var(--lab2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#onb .ob-rec button{flex:none;padding:7px 13px;border-radius:999px;background:var(--fill);color:var(--acc);font-weight:700;font-size:14px}
+#onb .ob-rec button.on{background:var(--acc);color:#fff}
+#onb .ob-foot{display:flex;gap:10px;padding-top:12px}
+#onb .ob-foot button{flex:1;height:50px;border-radius:14px;font-size:17px;font-weight:700}
+#onb .ob-next{background:var(--acc);color:#fff}#onb .ob-next:disabled{opacity:.35}
+#onb .ob-skip{background:var(--fill);color:var(--lab)}
 #scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.25);display:none}
 #scrim.on{display:block}
 #pop{position:fixed;left:10px;right:10px;bottom:calc(var(--sab) + 10px);z-index:61;background:var(--bg3);color:var(--lab);border-radius:20px;padding:18px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.85,.25,1);max-height:60vh;overflow-y:auto}
@@ -335,6 +361,7 @@ svg{display:block}
   </div>
 </section>
 
+<div id="onb" role="dialog" aria-label="開始使用"></div>
 <div id="scrim"></div>
 <div id="pop" role="dialog" aria-label="查字"></div>
 <div id="toast" role="status"></div>
@@ -535,7 +562,7 @@ document.addEventListener('click',async ev=>{
   if(t.dataset.occ){const [sid,eid,i]=t.dataset.occ.split('/');const e=EPS.get(sid+'/'+eid);if(e)play(e,{seg:+i});return}
   if(t.dataset.go){GO[t.dataset.go]?.();}
 });
-const GO={terms:()=>newPage(TAB,'常出現的詞與句型',buildTerms),review:()=>newPage(TAB,'複習收藏的句子',buildReview),shows:()=>newPage(TAB,'節目',buildShows),device:()=>newPage(TAB,'這台裝置',buildDevice)};
+const GO={terms:()=>newPage(TAB,'常出現的詞與句型',buildTerms),review:()=>newPage(TAB,'複習收藏的句子',buildReview),shows:()=>newPage(TAB,'節目',buildShows),device:()=>newPage(TAB,'這台裝置',buildDevice),onb:()=>Onb.open()};
 
 /* ── 首頁 ── */
 function buildHome(b){
@@ -618,6 +645,7 @@ function buildLibrary(b){
   <button class="row" data-go="shows">${ICON.shows}<span class="rt">節目</span><span class="rv">${ss.length}</span>${ICON.chev}</button>
   <button class="row" data-go="review">${ICON.cards}<span class="rt">收藏的句子・複習</span><span class="rv">${due?due+' 句到期':st.length+' 句'}</span>${ICON.chev}</button>
   <button class="row" data-go="terms">${ICON.words}<span class="rt">常出現的詞與句型</span>${ICON.chev}</button>
+  <button class="row" data-go="onb">${ICON.shows}<span class="rt">重新挑選興趣與程度</span>${ICON.chev}</button>
   <button class="row" data-go="device">${ICON.key}<span class="rt">這台裝置</span><span class="rv">${KEY?'鑰匙已安裝':'需要安裝連結'}</span>${ICON.chev}</button></div>
   <div class="sec"><h2>我追蹤的節目</h2></div>${ss.length?`<div class="grid">${ss.map(s=>{SHOWS.set(s.sid,Object.assign(SHOWS.get(s.sid)||{},s));return tileShow(SHOWS.get(s.sid),{grid:true})}).join('')}</div>`:'<div class="empty">到「搜尋」或「探索」找節目，按追蹤</div>'}`+foot();
 }
@@ -991,6 +1019,59 @@ function posState(){try{if('mediaSession' in navigator&&au.duration&&isFinite(au
 document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos()});
 
 /* ── 開始 ── */
+/* ── 第一次使用：測興趣與程度 → 推薦節目（也可以自己加入） ── */
+const ONB_TOPICS=[
+  ...CATS.map(c=>({t:c.t,q:c.q})),
+  {t:'科技新聞',q:['tech news podcast','technology news']},{t:'商業與財經',q:['business news','markets economy']},
+  {t:'國際新聞',q:['world news daily','global news']},{t:'科學',q:['science podcast']},
+  {t:'心理與自我成長',q:['psychology podcast','self improvement']},{t:'歷史',q:['history podcast']},
+  {t:'學英文專用（慢速）',q:['learn english podcast','english learning slow']}];
+const ONB_GOALS=[['work','工作上用得到','聽懂專業領域的會議、新聞與報告'],['exam','準備考試','多益、雅思、托福的聽力'],['news','跟上國際新聞','每天聽一點世界在發生什麼'],['fun','興趣','聽自己喜歡的主題，順便練英文']];
+const ONB_LEVEL_Q=[
+  {en:'The regulator imposed a fine after the firm failed to report suspicious transactions.',o:['公司沒有申報可疑交易，監管機關因此開罰','監管機關向公司申報了可疑的罰款','公司罰了監管機關，因為它沒有報告交易'],a:0},
+  {en:'Had the board acted sooner, the losses could have been contained.',o:['董事會很快就採取了行動，損失已控制住','如果董事會早點行動，損失本來可以控制住','董事會的損失控制得比預期還早'],a:1},
+  {en:'What worries me is not the technology itself but how quickly it is being deployed without oversight.',o:['我擔心的是技術本身太快了','讓我擔心的不是技術本身，而是它在沒有監督下被部署得多快','我不擔心技術，因為有監督'],a:1}];
+const Onb={st:{goal:'',topics:[],level:null,ans:[],picks:{}},step:0,
+  open(){this.st=Object.assign({goal:'',topics:[],level:null,ans:[],picks:{}},LS.get('onbst',{}),{ans:[]});this.step=0;this.render();$('#onb').classList.add('on')},
+  close(done){$('#onb').classList.remove('on');if(done)LS.set('onb',Date.now())},
+  render(){const o=$('#onb'),S=this.st,N=5;let h='',sub='',ttl='',ok=true,next='下一步';
+    if(this.step===0){ttl='你想用英文 Podcast 做什麼？';sub='選一個最主要的目的，我們會依此推薦節目和預設字幕。';
+      h=ONB_GOALS.map(([k,t,d])=>`<button class="opt ${S.goal===k?'on':''}" data-goal="${k}"><b>${t}</b><small>${d}</small></button>`).join('');ok=!!S.goal}
+    else if(this.step===1){ttl='對哪些主題有興趣？';sub='可以多選，至少選一個。';
+      h=`<div class="chips">${ONB_TOPICS.map((x,i)=>`<button class="chip ${S.topics.includes(i)?'on':''}" data-tp="${i}">${esc(x.t)}</button>`).join('')}</div>`;ok=S.topics.length>0}
+    else if(this.step===2){const k=S.ans.length;if(k<ONB_LEVEL_Q.length){const q=ONB_LEVEL_Q[k];ttl='快速測一下程度';sub=`第 ${k+1}／${ONB_LEVEL_Q.length} 題：這句英文是什麼意思？（不會也沒關係，選「不確定」）`;
+        h=`<div class="ob-q">${esc(q.en)}</div>${q.o.map((x,j)=>`<button class="opt" data-ans="${j}"><b style="font-weight:600">${esc(x)}</b></button>`).join('')}<button class="opt" data-ans="-1"><b style="font-weight:600;color:var(--lab2)">不確定</b></button>`;ok=false;next=''}
+      else{const sc=S.ans.filter((x,i)=>x===ONB_LEVEL_Q[i].a).length;S.level=sc;const L=[['先從中英字幕＋0.9 倍速開始','長句結構是最大的關卡，建議打開「句構」，每句會標出主詞、動詞和主幹。'],['中英字幕＋正常速度','遇到長句打開「句構」，看主幹就能抓到意思。'],['中英字幕＋正常速度','你的程度不錯，可以試試「只英文」，看不懂再點句子。'],['只看英文＋正常速度','可以挑戰「盲聽」模式，聽完再看字幕對答案。']][sc];
+        ttl=`答對 ${sc}／${ONB_LEVEL_Q.length} 題`;sub='依你的程度，建議這樣開始：';
+        h=`<div class="opt on"><b>${L[0]}</b><small>${L[1]}</small></div><div class="ob-sub" style="margin-top:6px">之後都可以在播放畫面下方隨時改。</div>`}}
+    else if(this.step===3){ttl='推薦給你的節目';sub='按「追蹤」加入。也可以之後自己到「搜尋」貼連結或找任何節目。';h='<div id="obRec"><span class="spin"></span></div>';next='完成'}
+    o.innerHTML=`<div class="ob-top"><div class="ob-dots">${[0,1,2,3].map(i=>`<i class="${i<=this.step?'on':''}"></i>`).join('')}</div><button class="ob-x" style="color:var(--lab2);font-size:15px">稍後再說</button></div>
+      <h1>${ttl}</h1><div class="ob-sub">${sub}</div><div class="ob-body">${h}</div>
+      <div class="ob-foot">${this.step>0?'<button class="ob-skip ob-back">上一步</button>':''}${next?`<button class="ob-next" ${ok?'':'disabled'}>${next}</button>`:''}</div>`;
+    $('.ob-x',o).onclick=()=>this.close(true);
+    const bk=$('.ob-back',o);if(bk)bk.onclick=()=>{if(this.step===2&&S.ans.length){S.ans.pop();this.render();return}this.step--;this.render()};
+    const nx=$('.ob-next',o);if(nx)nx.onclick=()=>this.next();
+    $$('[data-goal]',o).forEach(b=>b.onclick=()=>{S.goal=b.dataset.goal;this.render()});
+    $$('[data-tp]',o).forEach(b=>b.onclick=()=>{const i=+b.dataset.tp;S.topics=S.topics.includes(i)?S.topics.filter(x=>x!==i):[...S.topics,i];this.render()});
+    $$('[data-ans]',o).forEach(b=>b.onclick=()=>{S.ans.push(+b.dataset.ans);this.render()});
+    if(this.step===3)this.recs();
+  },
+  next(){const S=this.st;
+    if(this.step===2){const lv=S.level||0;LS.set('sub',lv>=3?'en':'both');LS.set('gram',lv<=2);LS.set('spd',lv===0?0.9:1);try{au.playbackRate=lv===0?0.9:1}catch(e){}updTools()}
+    if(this.step===3){LS.set('onbst',{goal:S.goal,topics:S.topics,level:S.level});this.close(true);rerender();toast('設定好了，開始聽吧',1800);return}
+    this.step++;this.render()},
+  async recs(){const box=$('#obRec');const S=this.st;const mine=new Set(subs().map(x=>x.sid));
+    const seen=new Set(),out=[];
+    // 先放已經有完整中英字幕的內建節目（符合興趣的排前面）
+    for(const sh of (IDX.shows||[])){const hit=S.topics.some(i=>ONB_TOPICS[i]&&(sh.zh||'').includes(ONB_TOPICS[i].t.slice(0,2)));if(hit&&!seen.has(sh.sid)){seen.add(sh.sid);out.push({show:sh,tag:'已有中英字幕'})}}
+    try{const qs=S.topics.flatMap(i=>ONB_TOPICS[i].q.slice(0,1));
+      const res=await Promise.all(qs.map(q=>itunes(`search?media=podcast&entity=podcast&limit=6&country=US&term=${encodeURIComponent(q)}`).catch(()=>({results:[]}))));
+      for(const d of res)for(const r of (d.results||[])){const sh=await showFromItunes(r);if(seen.has(sh.sid))continue;seen.add(sh.sid);out.push({show:sh,tag:sh.genre||''})}
+    }catch(e){}
+    if(!out.length){box.innerHTML='<div class="empty">暫時連不上 Apple Podcasts 目錄，先按「完成」，之後到「搜尋」加入節目。</div>';return}
+    box.innerHTML=out.slice(0,24).map(({show,tag})=>`<div class="ob-rec"><img src="${esc(show.art||'icon512.png')}" alt=""><div class="st"><b>${esc(show.name)}</b><small>${esc(show.by||'')}${tag?'・'+esc(tag):''}</small></div><button data-fsid="${esc(show.sid)}" class="${mine.has(show.sid)?'on':''}">${mine.has(show.sid)?'已追蹤':'追蹤'}</button></div>`).join('');
+    $$('[data-fsid]',box).forEach(b=>b.onclick=async()=>{const sh=SHOWS.get(b.dataset.fsid)||(IDX.shows||[]).find(x=>x.sid===b.dataset.fsid);const on=!b.classList.contains('on');await subscribe(sh,on);b.classList.toggle('on',on);b.textContent=on?'已追蹤':'追蹤'})}
+};
 (async function boot(){
   await setupKey();
   await loadIndex();
@@ -998,6 +1079,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)savePos()})
   loadQueue().then(()=>{rerender();if(QUEUE.some(q=>q.status==='queued'||q.status==='making'))startPoll()});
   if(Object.entries(LS.get('req',{})).some(([k,t])=>Date.now()-t<6*3600e3))startPoll();
   updTools();
+  if(!LS.get('onb',0))setTimeout(()=>Onb.open(),400);
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script>
