@@ -795,7 +795,12 @@ async function play(e,{seg=null,rep=false}={}){
   if(e.ready){
     if(!KEY){stat(`這集有字幕，但這台裝置還沒安裝鑰匙，所以打不開對齊音檔。<br><button onclick="switchTab('library');GO.device();closeNP()">去安裝鑰匙</button>　或　<button id="npOrig">先播原始音檔（字幕可能對不上）</button>`);
       const o=$('#npOrig');if(o)o.onclick=()=>playStream(e,start,id);transcript(e.sid,e.eid).then(tr=>{if(id!==P.loadId)return;P.tr=tr;renderLyrics()}).catch(()=>{});return}
-    stat(`<span class="spin" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span>　正在載入對齊音檔…<div class="lbar"><i id="npLb"></i></div>`);
+    stat(`<span class="spin" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span>　正在載入對齊音檔…<div class="lbar"><i id="npLb"></i></div><div style="margin-top:6px;font-size:12.5px;opacity:.8">字幕先看得到；網路慢等不及可以 <button id="npOrig0" style="text-decoration:underline">先播原始音檔</button>（時間可能差幾秒）</div>`);
+    {const o=$('#npOrig0');if(o)o.onclick=async()=>{const my=++P.loadId;stat('');
+      try{const tr=await transcript(e.sid,e.eid);if(my!==P.loadId)return;P.tr=tr;e.audio=e.audio||tr.audio;renderLyrics();setTab(LS.get('npTab','ly'))}catch(x){}
+      playStream(e,start,my);toast('改播原始音檔：字幕時間可能差幾秒，點句子可以跳過去',2600)}}
+    // 字幕一到就先顯示（可以先讀、看句構筆記），音檔下載完再開始播
+    transcript(e.sid,e.eid).then(tr=>{if(id!==P.loadId||P.tr)return;P.tr=tr;renderLyrics();setTab(LS.get('npTab','ly'));tick(true)}).catch(()=>{});
     try{
       const [tr,all]=await Promise.all([transcript(e.sid,e.eid),fetchSealed(e.sid,e.eid,(f,n)=>{const b=$('#npLb');if(b)b.style.width=(f*100).toFixed(0)+'%';const s=$('#npStat');if(s&&s.firstChild&&s.childNodes[1])s.childNodes[1].nodeValue=`　正在載入對齊音檔… ${(n/1e6).toFixed(1)} MB`})]);
       if(id!==P.loadId)return;
@@ -877,7 +882,7 @@ function renderPanel(){const e=P.e,tr=P.tr;const p=$('#npPanel');if(!e){p.innerH
 }
 function segAt(T){const S=P.tr.segs;let lo=0,hi=S.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(S[m].s<=T+0.05){r=m;lo=m+1}else hi=m-1}return r}
 function seekSeg(i){if(!P.tr)return;i=Math.max(0,Math.min(P.tr.segs.length-1,i));clearTimeout(P.shaT);au.currentTime=P.tr.segs[i].s+0.01;P.follow=true;$('#npFollow').classList.remove('on');tick(true);if(au.paused)au.play().catch(()=>{})}
-function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');const g=$('#np').classList.contains('gram');L.scrollTo({top:el.offsetTop-L.clientHeight*(g?0.1:0.3),behavior:instant?'auto':'smooth'})}
+function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');const g=$('#np').classList.contains('gram');L.scrollTo({top:el.offsetTop-L.clientHeight*($('#npStat').classList.contains('on')?0.34:g?0.1:0.3),behavior:instant?'auto':'smooth'})}
 function fitNotes(el){const R=el.getBoundingClientRect().right;const placed=[];
   for(const x of el.querySelectorAll('.bk i')){let r=x.getBoundingClientRect();if(r.right>R){x.style.left=Math.round(R-r.right)+'px';r=x.getBoundingClientRect()}
     let up=0;while(up<3&&placed.some(p=>Math.abs(p.top-(r.top-up*13))<10&&p.left<r.right+3&&r.left<p.right+3))up++;
