@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 08:59 UTC",
+ "updated": "2026-12-14 18:01 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -87,6 +87,17 @@
    "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
    "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
    "sub": false,
+   "df": false
+  },
+  {
+   "sid": "fb31582f9",
+   "name": "LegalTech Podcast Series",
+   "by": "LawPodcast",
+   "zh": "",
+   "apple": "",
+   "art": "https://megaphone.imgix.net/podcasts/c6f4b0f8-ac38-11eb-a692-7fc08d8b6132/image/Legaltech_lawpodcast__2_-min.jpeg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+   "feed": "https://feeds.megaphone.fm/PFC4377488303",
+   "sub": true,
    "df": false
   }
  ],

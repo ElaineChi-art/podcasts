@@ -8,10 +8,10 @@
   "date": "2021-05-31",
   "dur": 2755,
   "req": true,
-  "status": "making",
+  "status": "failed",
   "at": 1797270980,
-  "tries": 0,
-  "err": "",
+  "tries": 1,
+  "err": "[Errno 2] No such file or directory: 'out/fb31582f9__30fe77ea93.bin'",
   "start": 1797270981
  },
  {
@@ -23,10 +23,10 @@
   "date": "2021-05-10",
   "dur": 3010,
   "req": true,
-  "status": "making",
+  "status": "failed",
   "at": 1797270981,
-  "tries": 0,
-  "err": "",
+  "tries": 1,
+  "err": "[Errno 2] No such file or directory: 'out/fb31582f9__79e998862a.bin'",
   "start": 1797270981
  },
  {
@@ -38,10 +38,10 @@
   "date": "2021-05-17",
   "dur": 2519,
   "req": true,
-  "status": "making",
+  "status": "failed",
   "at": 1797270981,
-  "tries": 0,
-  "err": "",
+  "tries": 1,
+  "err": "[Errno 2] No such file or directory: 'out/fb31582f9__85f08e5c32.bin'",
   "start": 1797270981
  },
  {
@@ -53,10 +53,10 @@
   "date": "2026-12-12",
   "dur": 1584,
   "req": true,
-  "status": "making",
+  "status": "failed",
   "at": 1797270981,
-  "tries": 0,
-  "err": "",
+  "tries": 1,
+  "err": "[Errno 2] No such file or directory: 'out/f7ce5b183__febe72ed8e.bin'",
   "start": 1797270981
  }
 ]
