@@ -18,9 +18,7 @@ on:
         default: false
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read   # 預設只讀；需要寫的工作各自開
 
 concurrency:
   group: podcast-build
@@ -28,6 +26,8 @@ concurrency:
 
 jobs:
   plan:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -52,6 +52,8 @@ jobs:
             git commit -q -m "收到請求／更新待做清單"; git pull -q --rebase && git push; echo "changed=1" >> "$GITHUB_OUTPUT"; fi
 
   episode:
+    permissions:
+      contents: read
     needs: plan
     if: needs.plan.outputs.jobs != '[]' && needs.plan.outputs.jobs != ''
     runs-on: ubuntu-latest
@@ -85,6 +87,8 @@ jobs:
           retention-days: 2
 
   publish:
+    permissions:
+      contents: write
     needs: [plan, episode]
     if: always() && needs.plan.result == 'success' && (needs.plan.outputs.jobs != '[]' || needs.plan.outputs.changed == '1' || inputs.deploy)
     runs-on: ubuntu-latest
@@ -123,6 +127,9 @@ jobs:
         with: { path: _site }
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     needs: publish
     if: always() && needs.publish.result == 'success'
     runs-on: ubuntu-latest
