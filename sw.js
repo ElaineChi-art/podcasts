@@ -1,17 +1,20 @@
 // 介面離線可開；資料走網路優先；加密音檔由頁面自己存在 pc-audio-v1（不經過這裡的快取）
 // 新：/sealed/… 是「解密代理」——播放器照常發 Range 請求，這裡只抓需要的幾塊 PCA2 加密區塊、逐塊解密串流回去（邊下載邊播）
-const C='pc2-v9', SHELL=['./','index.html','toeic.js','icon180.png','icon512.png'];
+const C='pc2-v10', SHELL=['./','index.html','toeic.js','icon180.png','icon512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='pc-audio-v1').map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
   if(u.origin!==location.origin||e.request.method!=='GET')return;
   if(u.pathname.includes('/sealed/')){e.respondWith(sealed(e.request,u).catch(err=>new Response(String(err),{status:500})));return}
   if(u.pathname.includes('/audio/'))return;
-  const net=fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(u.origin+u.pathname,cp))}return r});
+  const net=fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(u.origin+u.pathname,cp).then(()=>u.pathname.includes('/data/')&&trim(c)))}return r});
   if(u.pathname.includes('/data/')){e.respondWith(net.catch(()=>caches.match(e.request,{ignoreSearch:true})));return}
   const slow=new Promise(ok=>setTimeout(ok,3000)).then(()=>caches.match(e.request,{ignoreSearch:true})).then(r=>r||net);
   e.respondWith(Promise.race([net.catch(()=>caches.match(e.request,{ignoreSearch:true})),slow]))});
 
+/* 快取修剪：逐字稿等 data 檔最多留 60 個，最舊的先刪（像 Memcache 記憶體不夠就清掉久沒用的） */
+let trimming=false;async function trim(c){if(trimming)return;trimming=true;try{const ks=(await c.keys()).filter(r=>new URL(r.url).pathname.includes('/data/')&&!/\/(index|feeds|terms)[^/]*\.json$/.test(new URL(r.url).pathname));
+  for(const r of ks.slice(0,Math.max(0,ks.length-60)))await c.delete(r)}finally{trimming=false}}
 const HDR=32, heads=new Map();
 function idbKey(){return new Promise((ok,bad)=>{const r=indexedDB.open('pc-sw',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>bad(r.error);
   r.onsuccess=()=>{const g=r.result.transaction('k').objectStore('k').get('audio');g.onsuccess=()=>ok(g.result);g.onerror=()=>bad(g.error)}})}
