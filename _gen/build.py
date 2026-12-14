@@ -385,6 +385,16 @@ def media_dur(ff, path):
     m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", p.stderr)
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0
 
+def seal_v2(raw_key, name, data, chunk=64 * 1024):
+    """PCA2：每 64KB 一塊各自 AES-GCM（nonce＝8 bytes 隨機前綴＋塊號，AAD＝"sid/eid#i/N"）→ 手機可以只抓需要的幾塊邊下載邊播。"""
+    import struct
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    n = max(1, -(-len(data) // chunk)); prefix = os.urandom(8); a = AESGCM(raw_key)
+    out = [b"PCA2" + struct.pack(">IQ", chunk, len(data)) + prefix + bytes(8)]
+    for i in range(n):
+        out.append(a.encrypt(prefix + struct.pack(">I", i), data[i * chunk:(i + 1) * chunk], ("%s#%d/%d" % (name, i, n)).encode()))
+    return b"".join(out)
+
 def seal(raw_key, name, data):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     iv = os.urandom(12)
@@ -446,7 +456,7 @@ def one(job, outdir):
     os.makedirs(os.path.join(outdir, sid), exist_ok=True)
     blob = open(m4a, "rb").read()
     with open(os.path.join(outdir, "%s__%s.bin" % (sid, eid)), "wb") as f:
-        f.write(seal(raw_key, "%s/%s" % (sid, eid), blob))
+        f.write(seal_v2(raw_key, "%s/%s" % (sid, eid), blob))
     jsave(os.path.join(outdir, sid, eid + ".json"), rec)
     shutil.rmtree(tmpd, ignore_errors=True)
     print("  %d 句、%d 個單字、音檔 %.1f MB、總共 %.0f 秒" % (len(segs), len(voc), len(blob) / 1e6, time.time() - t0))
@@ -482,7 +492,7 @@ def one_part(job, outdir):
         dm = media_dur(ff, m4a)
         blob = open(m4a, "rb").read()
         with open(os.path.join(outdir, "%s__%s.bin" % (sid, eid)), "wb") as f:
-            f.write(seal(raw_key, "%s/%s" % (sid, eid), blob))
+            f.write(seal_v2(raw_key, "%s/%s" % (sid, eid), blob))
         rec["meta"] = dict({k: ep[k] for k in ("eid", "guid", "title", "date", "audio", "link", "dur", "desc", "art")},
                            show=sid, title_zh=translate(ep["title"]),
                            desc_zh=translate(ep["desc"][:500]) if ep["desc"] else "",

@@ -425,8 +425,10 @@ function keyFromLink(s){const h=String(s||'').split('#')[1]||'';const k=new URLS
 async function setupKey(){
   const k=keyFromLink(location.href);
   if(k&&k!==KEYB64){KEYB64=k;LS.set('key',k)}
+  if(location.hash&&/[#&]k=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);   // 鑰匙不留在網址列與瀏覽紀錄
   if(!KEYB64)return false;
   try{KEY=await crypto.subtle.importKey('raw',b64u(KEYB64),'AES-GCM',false,['decrypt']);
+    idbKey(KEY).catch(()=>{});
     TOPIC='pc-'+(await sha('SHA-256','podcasts-ntfy:'+KEYB64)).slice(0,24);return true}
   catch(e){KEY=null;return false}
 }
@@ -783,7 +785,21 @@ async function fetchSealed(sid,eid,onp){
   try{if(c){await c.put(url,new Response(all,{headers:{'content-length':String(all.length)}}));const ks=await c.keys();for(const k of ks.slice(0,Math.max(0,ks.length-6)))await c.delete(k)}}catch(e){}
   return all;
 }
+// 給 Service Worker 用的鑰匙（不可匯出的 CryptoKey，存在 IndexedDB）
+function idbKey(key){return new Promise((ok,bad)=>{const r=indexedDB.open('pc-sw',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>bad(r.error);
+  r.onsuccess=()=>{const q=r.result.transaction('k','readwrite').objectStore('k').put(key,'audio');q.onsuccess=()=>ok();q.onerror=()=>bad(q.error)}})}
+// 新格式 PCA2：每 64KB 一塊分別加密 → Service Worker 可以只抓需要的幾塊、邊下載邊播
+async function isPCA2(sid,eid){try{const r=await fetch(`audio/${sid}__${eid}.bin`,{headers:{Range:'bytes=0-3'}});if(r.status!==206)return false;
+  const b=new Uint8Array(await r.arrayBuffer());return String.fromCharCode(...b.slice(0,4))==='PCA2'}catch(e){return false}}
+async function openV2(sid,eid,all){
+  const dv=new DataView(all.buffer,all.byteOffset),chunk=dv.getUint32(4),plen=Number(dv.getBigUint64(8)),pre=all.slice(16,24),n=Math.max(1,Math.ceil(plen/chunk));
+  const out=new Uint8Array(plen);
+  for(let i=0;i<n;i++){const st=32+i*(chunk+16),cl=Math.min(chunk,plen-i*chunk)+16,iv=new Uint8Array(12);iv.set(pre);new DataView(iv.buffer).setUint32(8,i);
+    out.set(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:enc.encode(`${sid}/${eid}#${i}/${n}`)},KEY,all.slice(st,st+cl))),i*chunk)}
+  return new Blob([out],{type:'audio/mp4'});
+}
 async function openSealed(sid,eid,all){
+  if(String.fromCharCode(...all.slice(0,4))==='PCA2')return openV2(sid,eid,all);
   if(String.fromCharCode(...all.slice(0,4))!=='PCA1')throw new Error('音檔格式不對');
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(4,16),additionalData:enc.encode(sid+'/'+eid)},KEY,all.slice(16));
   return new Blob([plain],{type:'audio/mp4'});
@@ -811,6 +827,24 @@ async function play(e,{seg=null,rep=false}={}){
       playStream(e,start,my);toast('改播原始音檔：字幕時間可能差幾秒，點句子可以跳過去',2600)}}
     // 字幕一到就先顯示（可以先讀、看句構筆記），音檔下載完再開始播
     transcript(e.sid,e.eid).then(tr=>{if(id!==P.loadId||P.tr)return;P.tr=tr;renderLyrics();setTab(LS.get('npTab','ly'));tick(true)}).catch(()=>{});
+    // 先試「邊下載邊播」（PCA2＋Service Worker 解密串流）；不行再走整檔下載
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller&&!LS.get('noStream',false)&&await isPCA2(e.sid,e.eid)){
+      if(id!==P.loadId)return;
+      try{
+        await idbKey(KEY);
+        const tr=await transcript(e.sid,e.eid);if(id!==P.loadId)return;
+        P.tr=tr;Object.assign(e,{title_zh:tr.title_zh,desc:tr.desc,desc_zh:tr.desc_zh,art:e.art||tr.art,dur:tr.total});
+        P.pinned=true;fillNP();renderLyrics();
+        au.src=`sealed/${e.sid}__${e.eid}.m4a?src=${encodeURIComponent('audio/'+e.sid+'__'+e.eid+'.bin')}&cap=262144`;au.playbackRate=LS.get('spd',1);
+        const ok=await new Promise(r=>{const t=setTimeout(()=>d(false),20000),a=()=>d(true),b=()=>d(false);function d(v){clearTimeout(t);au.removeEventListener('loadedmetadata',a);au.removeEventListener('error',b);r(v)}au.addEventListener('loadedmetadata',a);au.addEventListener('error',b)});
+        if(id!==P.loadId)return;
+        if(!ok)throw new Error('串流失敗');
+        stat('');
+        if(seg!=null)au.currentTime=tr.segs[seg]?.s||0;else if(start>3&&start<au.duration-5)au.currentTime=Math.max(0,start-2);
+        au.play().catch(()=>{});if(rep)setMode('rep',true);setTab(LS.get('npTab','ly'));
+        return;
+      }catch(x){if(id!==P.loadId)return;au.src=SILENT;}            // 串流不行就往下走整檔下載
+    }
     try{
       const [tr,all]=await Promise.all([transcript(e.sid,e.eid),fetchSealed(e.sid,e.eid,(f,n)=>{const b=$('#npLb');if(b)b.style.width=(f*100).toFixed(0)+'%';const s=$('#npStat');if(s&&s.firstChild&&s.childNodes[1])s.childNodes[1].nodeValue=`　正在載入對齊音檔… ${(n/1e6).toFixed(1)} MB`})]);
       if(id!==P.loadId)return;
