@@ -49,7 +49,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A state data
           if git diff --staged --quiet; then echo "changed=0" >> "$GITHUB_OUTPUT"; else
-            git commit -q -m "收到請求／更新待做清單"; git push; echo "changed=1" >> "$GITHUB_OUTPUT"; fi
+            git commit -q -m "收到請求／更新待做清單"; git pull -q --rebase && git push; echo "changed=1" >> "$GITHUB_OUTPUT"; fi
 
   episode:
     needs: plan
@@ -115,7 +115,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A state data
           git diff --staged --quiet || git commit -q -m "Podcast 逐句英中更新"
-          git push
+          git pull -q --rebase && git push
       - env:
           GH_TOKEN: ${{ github.token }}
         run: python _gen/build.py site _site
