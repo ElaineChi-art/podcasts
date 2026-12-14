@@ -508,7 +508,7 @@ async function request(e){
   try{
     const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify({v:1,t:'ep',feed:show.feed,guid:e.guid,title:(e.title||'').slice(0,150)})});
     if(!r.ok)throw new Error(r.status);
-    fetch('https://script.google.com/macros/s/AKfycbyoZUkhtEQmUHoWo_JBGXQ50EhSnU-74Evt8_JUWv9thsTk6MD0c4HhfeAelUmvsbQx/exec?a=kick&r=podcasts',{mode:'no-cors'}).catch(()=>{});   // 叫雲端馬上接單
+    fetch('https://script.google.com/macros/s/AKfycbyoZUkhtEQmUHoWo_JBGXQ50EhSnU-74Evt8_JUWv9thsTk6MD0c4HhfeAelUmvsbQx/exec',{method:'POST',mode:'no-cors',body:JSON.stringify({a:'kick',r:'podcasts',topic:TOPIC})}).catch(()=>{});   // 叫雲端馬上接單（附主題驗證，只有裝了鑰匙的手機能叫）
     const m=LS.get('req',{});m[e.sid+'/'+e.eid]=Date.now();LS.set('req',m);toast('已送出！雲端馬上開工，做好會自動出現');rerender();startPoll();
   }catch(err){toast('送出失敗，請檢查網路')}
 }
