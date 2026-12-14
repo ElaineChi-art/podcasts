@@ -400,7 +400,7 @@ def one(job, outdir):
     # 同一次解碼產生兩份：wav 給 whisper、AAC 給手機 → 時間軸完全相同
     subprocess.run([ff, "-y", "-v", "error", "-err_detect", "ignore_err", "-i", src, "-vn",
                     "-map", "0:a:0", "-ac", "1", "-ar", "16000", *cut, wav,
-                    "-map", "0:a:0", "-ac", "1", "-ar", "44100", "-c:a", "aac", "-b:a", "48k",
+                    "-map", "0:a:0", "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "32k",   # 人聲 32k 夠清楚，手機下載快三分之一
                     "-movflags", "+faststart", *cut, m4a], check=True)
     dw, dm = media_dur(ff, wav), media_dur(ff, m4a)
     print("  wav %.1f 秒 / m4a %.1f 秒" % (dw, dm), flush=True)
