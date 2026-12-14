@@ -214,9 +214,10 @@ svg{display:block}
    記號：［名詞子句/片語］ （形容詞修飾，修飾前面的名詞） 〈副詞修飾，可先跳過〉；字底下寫 主 動 受 補，子句裡的用小字；連接詞畫圈 */
 #np.gram .ln.cur .en{font-size:22px;line-height:2.2;letter-spacing:0;padding-top:4px}
 #np.gram .ln.cur .zh{margin-top:2px}
-.ln .en .lb{position:relative;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ln .en .lb::after{content:attr(data-l);position:absolute;left:50%;top:100%;transform:translate(-50%,2px);white-space:nowrap;font:400 12.5px/1 "LXGW WenKai TC","Kaiti TC","STKaiti",serif;letter-spacing:.5px;color:#ffe38a;pointer-events:none}
-.ln .en .lb.l1::after{font-size:11px;color:rgba(255,255,255,.62);font-weight:400}
+.ln .en .lb{padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ln .en .hw{position:relative;display:inline-block;line-height:1.15}
+.ln .en .hw::after{content:attr(data-l);position:absolute;left:50%;top:100%;transform:translate(-50%,2px);white-space:nowrap;font:400 12.5px/1 "LXGW WenKai TC","Kaiti TC","STKaiti",serif;letter-spacing:.5px;color:#ffe38a;pointer-events:none}
+.ln .en .hw.l1::after{font-size:11px;color:rgba(255,255,255,.62);font-weight:400}
 .ln .en .lb.uS{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.4 C20 2.2 40 4.4 60 3 S88 3.8 99 2.8' stroke='%238ab4ff' stroke-width='1.9' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% - 1px)/100% 6px no-repeat}
 .ln .en .lb.uV{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M1 2.6 C25 1.6 55 3.6 99 2.2 M2 6.6 C30 5.6 60 7.4 98 6' stroke='%23ff8a80' stroke-width='2' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% + 2px)/100% 9px no-repeat}
 .ln .en .lb.uO{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 Q8 0.5 15 3 T29 3 T43 3 T57 3 T71 3 T85 3 T99 3' stroke='%237ee2a8' stroke-width='1.8' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% - 1px)/100% 6px no-repeat}
@@ -877,7 +878,10 @@ function renderPanel(){const e=P.e,tr=P.tr;const p=$('#npPanel');if(!e){p.innerH
 function segAt(T){const S=P.tr.segs;let lo=0,hi=S.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(S[m].s<=T+0.05){r=m;lo=m+1}else hi=m-1}return r}
 function seekSeg(i){if(!P.tr)return;i=Math.max(0,Math.min(P.tr.segs.length-1,i));clearTimeout(P.shaT);au.currentTime=P.tr.segs[i].s+0.01;P.follow=true;$('#npFollow').classList.remove('on');tick(true);if(au.paused)au.play().catch(()=>{})}
 function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');const g=$('#np').classList.contains('gram');L.scrollTo({top:el.offsetTop-L.clientHeight*(g?0.1:0.3),behavior:instant?'auto':'smooth'})}
-function fitNotes(el){const R=el.getBoundingClientRect().right;for(const x of el.querySelectorAll('.bk i')){const r=x.getBoundingClientRect();if(r.right>R)x.style.left=Math.round(R-r.right)+'px'}}
+function fitNotes(el){const R=el.getBoundingClientRect().right;const placed=[];
+  for(const x of el.querySelectorAll('.bk i')){let r=x.getBoundingClientRect();if(r.right>R){x.style.left=Math.round(R-r.right)+'px';r=x.getBoundingClientRect()}
+    let up=0;while(up<3&&placed.some(p=>Math.abs(p.top-(r.top-up*13))<10&&p.left<r.right+3&&r.left<p.right+3))up++;
+    if(up){x.style.bottom=`calc(100% - 1px + ${up*13}px)`;r=x.getBoundingClientRect()}placed.push(r)}}
 function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;
   const n=$('#np').classList.contains('gram')?s.n:null;
   let pos=0;const W=ws.map((x,j)=>{const st=pos;pos+=x.length+1;return {x,st,en:st+x.length,j}});
@@ -888,7 +892,7 @@ function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&
     for(let j=a;j<=b;j++)if(k==='A'||(k==='J'&&md[j]!=='mdA'))md[j]='md'+k}
   const lab=new Array(W.length).fill(null);
   const und={};for(const [st,ln,k] of n.u)und[st+':'+ln]=k;
-  for(const [st,ln,l,lv,tip] of n.l){const a=wi(st),b=wi(st+Math.max(ln,1)-1);const t=l+(tip&&!lv?' '+tip:'');
+  for(const [st,ln,l,lv,tip] of [...n.l].sort((x,y)=>x[0]-y[0])){const a=wi(st),b=wi(st+Math.max(ln,1)-1);const t=l+(tip&&!lv?' '+tip:'');
     const k=und[st+':'+ln];if(lab[a]&&lab[a].b===b){lab[a].t+=' '+t;continue}if(lab[a])continue;lab[a]={b,t,lv,k}}
   const circ=new Set(n.k.map(([st])=>wi(st)));
   const O={N:'[',J:'(',A:'<'},C={N:']',J:')',A:'>'};
@@ -899,8 +903,8 @@ function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&
       const m=o.x.match(/^(.*?)([,.;:?!]*)$/);const core=esc(m[1]),pun=esc(m[2]);
       const inner=circ.has(o.j)?`<span class="ci">${core}</span>`:core;
       return pre+`<span class="w ${md[o.j]}" data-t="${w?(s.s+w[o.j]/100).toFixed(2):''}">${inner}</span>`+post+pun};
-    if(L){const grp=[];for(let q=j;q<=L.b;q++)grp.push(word(W[q]));
-      h+=`<span class="lb l${L.lv?1:0}${L.k?' u'+L.k:''}" data-l="${esc(L.t)}">${grp.join(' ')}</span>`;j=L.b+1}
+    if(L){const grp=[];for(let q=j;q<=L.b;q++){let h1=word(W[q]);if(q===L.b)h1=`<span class="hw l${L.lv?1:0}" data-l="${esc(L.t)}">${h1}</span>`;grp.push(h1)}
+      h+=`<span class="lb${L.k?' u'+L.k:''}">${grp.join(' ')}</span>`;j=L.b+1}
     else{h+=word(W[j]);j++}
     if(j<W.length)h+=' '}
   return h}

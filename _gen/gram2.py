@@ -159,11 +159,11 @@ def analyse(text):
         for c in t.children:
             if c.dep_ in ("relcl", "acl"):
                 a, b = min(sub_ids(c)), max(sub_ids(c))
-                add_bracket("J", a, b, "修飾 " + t.text)
+                add_bracket("J", a, b, "修飾 " + t.text)  # 關係子句／分詞片語修飾前面的名詞
                 clause(c, 1)
             elif c.dep_ == "appos":
                 a, b = min(sub_ids(c)), max(sub_ids(c))
-                add_bracket("J", a, b, "＝" + t.text)
+                add_bracket("J", a, b, "＝" + " ".join(doc[i].text for i in head_phrase(t)[-2:]))
                 mark_modifiers(c, lvl)
             elif c.dep_ == "prep" and c.i > t.i and t.pos_ in ("NOUN", "PROPN", "PRON", "NUM", "ADJ"):
                 a, b = min(sub_ids(c)), max(sub_ids(c))
@@ -339,6 +339,14 @@ def analyse(text):
     unders = dedupe(unders, key=lambda x: (x[0], x[1]))
     circles = dedupe(circles, key=lambda x: (x[0],))
     brackets.sort(key=lambda x: (x[1], -x[2]))
+    # 邊聽邊看：括號最多兩層；第二層只留有說明的（子句、修飾誰），小介系詞片語不再加括號
+    keep = []
+    for x in brackets:
+        depth = sum(1 for y in brackets if y is not x and y[1] <= x[1] and x[2] <= y[2] and (y[1], y[2]) != (x[1], x[2]))
+        if depth == 0 or (depth == 1 and x[3]):
+            keep.append(x)
+    brackets = keep
+    labels = [x for x in labels if x[3] <= 1]
     return {"l": labels, "u": unders, "b": brackets, "k": circles}
 
 

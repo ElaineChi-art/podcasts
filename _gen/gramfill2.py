@@ -2,7 +2,7 @@
 import glob, json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 import gram2  # noqa: E402
-VER = 4
+VER = 5
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 only = sys.argv[1:]
 tot = 0
