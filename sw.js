@@ -1,6 +1,6 @@
 // 介面離線可開；資料走網路優先；加密音檔由頁面自己存在 pc-audio-v1（不經過這裡的快取）
 // 新：/sealed/… 是「解密代理」——播放器照常發 Range 請求，這裡只抓需要的幾塊 PCA2 加密區塊、逐塊解密串流回去（邊下載邊播）
-const C='pc2-v8', SHELL=['./','index.html','toeic.js','icon180.png','icon512.png'];
+const C='pc2-v9', SHELL=['./','index.html','toeic.js','icon180.png','icon512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='pc-audio-v1').map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
@@ -30,6 +30,7 @@ const nonce=(p,i)=>{const n=new Uint8Array(12);n.set(p);new DataView(n.buffer).s
 async function sealed(req,u){
   const [sid,eid]=u.pathname.split('/sealed/')[1].replace(/\.m4a$/,'').split('__');
   const src=new URL(u.searchParams.get('src'),u.href.replace(/sealed\/.*$/,'')).href, cap=+(u.searchParams.get('cap')||0);
+  if(u.searchParams.has('head')){try{const h=await head(src);return new Response(JSON.stringify({v:2,n:h.n}),{headers:{'content-type':'application/json'}})}catch(e){return new Response('{}',{status:404})}}
   const key=await idbKey();if(!key)return new Response('尚未安裝鑰匙',{status:401});
   const H=await head(src);
   const m=/bytes=(\d*)-(\d*)/.exec(req.headers.get('range')||'');

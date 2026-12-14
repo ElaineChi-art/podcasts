@@ -789,8 +789,9 @@ async function fetchSealed(sid,eid,onp){
 function idbKey(key){return new Promise((ok,bad)=>{const r=indexedDB.open('pc-sw',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>bad(r.error);
   r.onsuccess=()=>{const q=r.result.transaction('k','readwrite').objectStore('k').put(key,'audio');q.onsuccess=()=>ok();q.onerror=()=>bad(q.error)}})}
 // 新格式 PCA2：每 64KB 一塊分別加密 → Service Worker 可以只抓需要的幾塊、邊下載邊播
-async function isPCA2(sid,eid){try{const r=await fetch(`audio/${sid}__${eid}.bin`,{headers:{Range:'bytes=0-3'}});if(r.status!==206)return false;
-  const b=new Uint8Array(await r.arrayBuffer());return String.fromCharCode(...b.slice(0,4))==='PCA2'}catch(e){return false}}
+// 由 Service Worker 去讀檔頭（iPhone Safari 在 SW 接管時，頁面自己發 Range 請求會卡住）
+async function isPCA2(sid,eid){try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);
+  const r=await fetch(`sealed/${sid}__${eid}.m4a?head=1&src=${encodeURIComponent('audio/'+sid+'__'+eid+'.bin')}`,{signal:ac.signal});clearTimeout(t);return r.ok}catch(e){return false}}
 async function openV2(sid,eid,all){
   const dv=new DataView(all.buffer,all.byteOffset),chunk=dv.getUint32(4),plen=Number(dv.getBigUint64(8)),pre=all.slice(16,24),n=Math.max(1,Math.ceil(plen/chunk));
   const out=new Uint8Array(plen);
