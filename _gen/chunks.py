@@ -51,6 +51,24 @@ def split(en, doc=None):
         if best is None: break
         cuts.append(best); st = best
     return cuts
+def chunk_segs(segs):
+    """把一批句子切意群並翻譯，寫入 s['c']；回傳未翻譯段數（給分段平行處理直接呼叫）。"""
+    need, where = [], []
+    docs = list(nlp().pipe([x['en'] for x in segs], batch_size=64))
+    for i, s in enumerate(segs):
+        cuts = split(s['en'], docs[i]); s.pop('c', None)
+        if len(cuts) < 2: continue
+        ws = s['en'].split(' ')
+        for k, a in enumerate(cuts):
+            b = cuts[k + 1] if k + 1 < len(cuts) else len(ws)
+            need.append(' '.join(ws[a:b])); where.append((i, a))
+    zh = tr_many(need)
+    tmp = {}
+    for (i, a), z in zip(where, zh): tmp.setdefault(i, []).append([a, z])
+    for i, c in tmp.items():
+        if all(z for _, z in c): segs[i]['c'] = c
+    return sum(1 for z in zh if not z)
+
 def main():
     pat = sys.argv[1] if len(sys.argv) > 1 else ''
     files = [f for f in sorted(glob.glob('data/*/*.json')) if pat in f and '/index' not in f]

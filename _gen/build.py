@@ -495,6 +495,11 @@ def one_part(job, outdir):
     print("  第 %d/%d 段 %.0f–%.0f 秒：轉文字 %.0f 秒，%d 句" % (p + 1, n, a, b, time.time() - t1, len(segs)), flush=True)
     zh = tr_many([x["en"] for x in segs])
     for x, z in zip(segs, zh): x["zh"] = z
+    try:                                   # 電影字幕式意群也在這裡平行做（上架時就不用再等）
+        import chunks
+        rec["cv"] = chunks.VER if chunks.chunk_segs(segs) == 0 else 0
+    except Exception as e:
+        print("  意群切段略過：", e, flush=True)
     rec["segs"] = segs
     os.makedirs(os.path.join(outdir, sid), exist_ok=True)
     jsave(os.path.join(outdir, sid, "%s.part%d.json" % (eid, p)), rec)
@@ -533,6 +538,7 @@ def merge_parts(art):
             if kk in seen: continue
             seen.add(kk); uniq.append((w, sf))
         rec = dict(head["meta"], segs=segs, voc=build_voc(uniq[:18], paras), made=utc(), v=2, parts=n)
+        if all(r.get("cv") for r in recs): rec["cv"] = recs[0]["cv"]      # 各段都已切好意群，上架時跳過
         jsave(os.path.join(base, sid, eid + ".json"), rec)
         print("合併 %s/%s：%d 段 → %d 句" % (sid, eid, n, len(segs)))
 
