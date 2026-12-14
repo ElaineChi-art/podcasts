@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 18:24 UTC",
+ "updated": "2026-12-14 19:21 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -457,6 +457,69 @@
    "local": true,
    "arch": [
     "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    1
+   ]
+  },
+  {
+   "eid": "30fe77ea93",
+   "show": "fb31582f9",
+   "guid": "0d161c86-c23a-11eb-a10d-ab34cd9d3fa2",
+   "title": "AI in Arbitration",
+   "title_zh": "仲裁中的人工智慧",
+   "date": "2021-05-31",
+   "total": 2755.5,
+   "cut": false,
+   "n": 374,
+   "nv": 18,
+   "size": 11419976,
+   "req": true,
+   "made": "2026-12-14 19:21 UTC",
+   "art": "https://megaphone.imgix.net/podcasts/0d161c86-c23a-11eb-a10d-ab34cd9d3fa2/image/gizem_post.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+   "local": true,
+   "arch": [
+    "9f408add47107e6c45a717d388139d14db07bce3",
+    1
+   ]
+  },
+  {
+   "eid": "85f08e5c32",
+   "show": "fb31582f9",
+   "guid": "e2df9cec-b728-11eb-bcae-db1d3132a7eb",
+   "title": "Artificial Intelligence and Legal: Can We Trust It?",
+   "title_zh": "人工智慧與法律：我們可以信任它嗎？",
+   "date": "2021-05-17",
+   "total": 2519.4,
+   "cut": false,
+   "n": 573,
+   "nv": 18,
+   "size": 10444660,
+   "req": true,
+   "made": "2026-12-14 19:20 UTC",
+   "art": "https://megaphone.imgix.net/podcasts/e2df9cec-b728-11eb-bcae-db1d3132a7eb/image/abbas_v2__2_.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+   "local": true,
+   "arch": [
+    "9f408add47107e6c45a717d388139d14db07bce3",
+    1
+   ]
+  },
+  {
+   "eid": "79e998862a",
+   "show": "fb31582f9",
+   "guid": "8596615e-b1bc-11eb-bfbd-67104d4aebee",
+   "title": "Smart Contracts",
+   "title_zh": "智慧合約",
+   "date": "2021-05-10",
+   "total": 3010.5,
+   "cut": false,
+   "n": 437,
+   "nv": 18,
+   "size": 12452973,
+   "req": true,
+   "made": "2026-12-14 19:20 UTC",
+   "art": "https://megaphone.imgix.net/podcasts/8596615e-b1bc-11eb-bfbd-67104d4aebee/image/florian_glatz_V2.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+   "local": true,
+   "arch": [
+    "9f408add47107e6c45a717d388139d14db07bce3",
     1
    ]
   }
