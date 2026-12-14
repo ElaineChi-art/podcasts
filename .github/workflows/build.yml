@@ -58,10 +58,10 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 20
       matrix:
         job: ${{ fromJson(needs.plan.outputs.jobs) }}
-    name: episode ${{ matrix.job.sid }}-${{ matrix.job.eid }}
+    name: episode ${{ matrix.job.sid }}-${{ matrix.job.eid }}-${{ matrix.job.part || 0 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -78,7 +78,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ep-${{ matrix.job.sid }}-${{ matrix.job.eid }}
+          name: ep-${{ matrix.job.sid }}-${{ matrix.job.eid }}-${{ matrix.job.part || 0 }}
           path: out/
           if-no-files-found: ignore
           retention-days: 2

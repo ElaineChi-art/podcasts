@@ -496,10 +496,10 @@ function status(e){
     const r0=LS.get('req',{})[e.sid+'/'+e.eid];
     if(q.status==='failed'&&!(r0&&r0>q.at*1000+1000))return {k:'failed',t:q.tries>=9?'找不到這集':'雲端做失敗・點一下重試'}}
   const r=LS.get('req',{})[e.sid+'/'+e.eid];
-  if(r&&Date.now()-r<6*3600e3)return {k:'making',t:'已送出・等雲端接單（最多約 15 分鐘）'};
+  if(r&&Date.now()-r<6*3600e3)return {k:'making',t:'已送出・雲端接單中（約 1–2 分鐘）'};
   return {k:'none',t:'點一下做字幕'};
 }
-const etaMs=d=>(4+(d||3600)/60*0.25+3)*60e3;   // 實測：一小時的節目轉文字＋翻譯約 13 分鐘，再加上架 3 分鐘
+const etaMs=d=>(Math.min(d||3600,720)/60*0.25+7)*60e3;   // 一集切成每段 12 分鐘、多台雲端機器同時做，再加合併與上架約 7 分鐘
 
 async function request(e){
   if(!TOPIC){toast('這台裝置還沒安裝鑰匙，到「資料庫 › 這台裝置」貼上安裝連結');return}
@@ -508,7 +508,8 @@ async function request(e){
   try{
     const r=await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:JSON.stringify({v:1,t:'ep',feed:show.feed,guid:e.guid,title:(e.title||'').slice(0,150)})});
     if(!r.ok)throw new Error(r.status);
-    const m=LS.get('req',{});m[e.sid+'/'+e.eid]=Date.now();LS.set('req',m);toast('已送出！雲端每 10 分鐘接一次單，做好會自動出現');rerender();startPoll();
+    fetch('https://script.google.com/macros/s/AKfycbyoZUkhtEQmUHoWo_JBGXQ50EhSnU-74Evt8_JUWv9thsTk6MD0c4HhfeAelUmvsbQx/exec?a=kick&r=podcasts',{mode:'no-cors'}).catch(()=>{});   // 叫雲端馬上接單
+    const m=LS.get('req',{});m[e.sid+'/'+e.eid]=Date.now();LS.set('req',m);toast('已送出！雲端馬上開工，做好會自動出現');rerender();startPoll();
   }catch(err){toast('送出失敗，請檢查網路')}
 }
 async function subscribe(show,on){
@@ -664,7 +665,7 @@ function buildLibrary(b){
 function buildShows(b){const ss=subs();b.innerHTML=`<div class="lt">節目</div>`+(ss.length?ss.map(s=>`<button class="sres" style="margin-left:20px;width:calc(100% - 20px)" data-show="${esc(s.sid)}"><img src="${esc(s.art||'icon512.png')}" alt=""><div class="st"><b>${esc(s.name)}</b><small>${esc(s.zh||s.by)}</small><small>${[...EPS.values()].filter(e=>e.sid===s.sid&&e.ready).length} 集有字幕</small></div>${ICON.chev}</button>`).join(''):'<div class="empty">還沒有追蹤任何節目</div>')}
 function buildDevice(b){
   b.innerHTML=`<div class="lt">這台裝置</div>${KEY?`<div class="note"><b>鑰匙已安裝 ✓</b><br>可以播放加密的對齊音檔，也可以送出「做字幕」與「追蹤」請求。<br>如果把這個 App 從主畫面刪掉重加，請用完整的安裝連結（含 #k=）打開後再加入主畫面。</div>`:keyNote()}
-  <div class="note"><b>做字幕要多久？</b><br>雲端每 10 分鐘看一次你的請求（GitHub 排程有時會晚 5–15 分鐘）；接單後一小時的節目約 13–20 分鐘做好，再加 2–3 分鐘上架。所以通常 <b>20–45 分鐘</b>。追蹤中的節目每天清晨 4 點自動做最新一集。</div>
+  <div class="note"><b>做字幕要多久？</b><br>按下後雲端馬上接單，把節目切成每段 12 分鐘，交給多台雲端機器同時轉文字和翻譯，再合併上架。所以通常 <b>約 10 分鐘</b>（第一次處理新節目可能再多幾分鐘）。追蹤中的節目每天清晨 4 點自動做最新一集。</div>
   <div class="note"><b>為什麼字幕一定對得上？</b><br>有字幕的單集播的是雲端「做字幕時用的同一份音檔」（加密後放在網站上，只有這台裝置的鑰匙打得開），不是重新向節目方下載，所以不會因為每次插的廣告不同而跑掉。還沒字幕的單集直接播節目原始音檔。</div>
   <div class="note"><b>已下載的對齊音檔</b><br><span id="dvC">計算中…</span><br><button class="btn" id="dvClr" style="margin-top:8px">清除下載（之後播放會重新下載）</button></div>`+foot();
   cacheInfo().then(t=>{const e=$('#dvC',b);if(e)e.textContent=t});
@@ -828,7 +829,7 @@ async function play(e,{seg=null,rep=false}={}){
   }else{
     const st=status(e);
     playStream(e,start,id);
-    stat(st.k==='none'?`這集還沒有字幕，正在播節目原始音檔。<br><button id="npReq">做英中字幕</button>（約 20–45 分鐘，做好會出現在首頁）`
+    stat(st.k==='none'?`這集還沒有字幕，正在播節目原始音檔。<br><button id="npReq">做英中字幕</button>（約 10 分鐘，做好會出現在首頁）`
       :st.k==='failed'?`雲端做字幕失敗。<button id="npReq">再試一次</button>`:`${esc(st.t)}。先聽原音，做好後重新點這集就有字幕。`);
     const r=$('#npReq');if(r)r.onclick=()=>{request(e);stat('已送出，做好後首頁「最新有字幕」會出現這集。')};
   }

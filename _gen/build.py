@@ -315,8 +315,19 @@ def inbox():
     for q in todo: q.update(status="making", start=now())
     jsave(P_SHOWS, shows, True); jsave(P_QUEUE, queue, True); jsave(P_SEEN, seen, True); jsave(P_LIM, lim, True)
     for l in log: print(l, file=sys.stderr)
-    jobs = [{k2: q[k2] for k2 in ("sid", "eid", "feed", "guid")} for q in todo]
+    jobs = []
+    for q in todo:
+        n = n_parts(q.get("dur") or 0)
+        for p in range(n):
+            j = {k2: q[k2] for k2 in ("sid", "eid", "feed", "guid")}
+            if n > 1: j.update(part=p, parts=n)
+            jobs.append(j)
     return jobs
+
+PART_SEC = 12 * 60          # 每段 12 分鐘交給一台雲端機器，同時轉文字＋翻譯，最後合併
+def n_parts(dur):
+    d = min(dur or 3600, MAX_MIN * 60)          # 不知道長度就當一小時
+    return max(1, min(8, -(-int(d) // PART_SEC)))
 
 def seed():
     shows, queue = load_shows(), jload(P_QUEUE, [])
@@ -380,6 +391,7 @@ def seal(raw_key, name, data):
     return b"PCA1" + iv + AESGCM(raw_key).encrypt(iv, data, name.encode())
 
 def one(job, outdir):
+    if job.get("parts", 1) > 1: return one_part(job, outdir)
     import imageio_ffmpeg
     _, raw_key = key_b64()
     sid, eid = job["sid"], job["eid"]
@@ -439,11 +451,96 @@ def one(job, outdir):
     shutil.rmtree(tmpd, ignore_errors=True)
     print("  %d 句、%d 個單字、音檔 %.1f MB、總共 %.0f 秒" % (len(segs), len(voc), len(blob) / 1e6, time.time() - t0))
 
+def one_part(job, outdir):
+    """一集的其中一段：每段只轉自己那 12 分鐘（多轉 25 秒讓跨段的句子完整），第 0 段另外負責手機用音檔與標題翻譯。"""
+    import imageio_ffmpeg
+    _, raw_key = key_b64()
+    sid, eid, p, n = job["sid"], job["eid"], int(job["part"]), int(job["parts"])
+    if not re.fullmatch(r"[a-z0-9]{2,20}", sid) or not re.fullmatch(r"[0-9a-f]{10}", eid): raise SystemExit("bad job")
+    if not (0 <= p < n <= 8) or not safe_url(job["feed"]): raise SystemExit("bad job")
+    ch, items = parse_feed(job["feed"], 400)
+    ep = next((i for i in items if i["eid"] == eid), None)
+    if not ep: raise RuntimeError("RSS 裡找不到這一集")
+    if not safe_url(ep["audio"]): raise RuntimeError("音檔網址不安全")
+    tmpd = tempfile.mkdtemp()
+    src, wav, m4a = (os.path.join(tmpd, x) for x in ("src", "a.wav", "a.m4a"))
+    t0 = time.time()
+    fetch_capped(ep["audio"], 450 << 20, timeout=300, dest=src)
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    full = min(media_dur(ff, src) or (ep["dur"] or 0), MAX_MIN * 60 + 20)
+    if not full: raise RuntimeError("讀不到音檔長度")
+    seg = -(-full // n); a = p * seg; b = min(full, a + seg)
+    if a >= full: raise RuntimeError("這一段超出節目長度")
+    subprocess.run([ff, "-y", "-v", "error", "-err_detect", "ignore_err", "-ss", "%.3f" % a, "-i", src, "-vn",
+                    "-map", "0:a:0", "-ac", "1", "-ar", "16000", "-t", "%.3f" % (b - a + 25), wav], check=True)
+    rec = {"part": p, "parts": n, "a": round(a, 2), "b": round(b, 2)}
+    if p == 0:
+        subprocess.run([ff, "-y", "-v", "error", "-err_detect", "ignore_err", "-i", src, "-vn",
+                        "-map", "0:a:0", "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "32k",
+                        "-movflags", "+faststart", "-t", str(MAX_MIN * 60 + 20), m4a], check=True)
+        dm = media_dur(ff, m4a)
+        blob = open(m4a, "rb").read()
+        with open(os.path.join(outdir, "%s__%s.bin" % (sid, eid)), "wb") as f:
+            f.write(seal(raw_key, "%s/%s" % (sid, eid), blob))
+        rec["meta"] = dict({k: ep[k] for k in ("eid", "guid", "title", "date", "audio", "link", "dur", "desc", "art")},
+                           show=sid, title_zh=translate(ep["title"]),
+                           desc_zh=translate(ep["desc"][:500]) if ep["desc"] else "",
+                           total=round(dm, 1), cut=bool((media_dur(ff, src) or 0) > MAX_MIN * 60 + 20))
+    t1 = time.time()
+    words, _ = transcribe(wav, 0)
+    words = [(s0 + a, e0 + a, w) for s0, e0, w in words]
+    segs = [x for x in sentences(words) if x["s"] < b or p == n - 1]
+    if not segs and b - a > 120: raise RuntimeError("第 %d 段沒有轉出文字" % (p + 1))
+    print("  第 %d/%d 段 %.0f–%.0f 秒：轉文字 %.0f 秒，%d 句" % (p + 1, n, a, b, time.time() - t1, len(segs)), flush=True)
+    zh = tr_many([x["en"] for x in segs])
+    for x, z in zip(segs, zh): x["zh"] = z
+    rec["segs"] = segs
+    os.makedirs(os.path.join(outdir, sid), exist_ok=True)
+    jsave(os.path.join(outdir, sid, "%s.part%d.json" % (eid, p)), rec)
+    shutil.rmtree(tmpd, ignore_errors=True)
+    print("  第 %d 段完成，總共 %.0f 秒" % (p + 1, time.time() - t0))
+
+def merge_parts(art):
+    """把同一集的各段合併成一份 eid.json（放在第 0 段的資料夾，跟加密音檔一起）。缺段就記失敗。"""
+    groups = {}
+    for root, _, files in os.walk(art):
+        for fn in files:
+            m = re.fullmatch(r"([0-9a-f]{10})\.part(\d)\.json", fn)
+            if m: groups.setdefault((os.path.basename(root), m.group(1)), []).append(os.path.join(root, fn))
+    for (sid, eid), paths in groups.items():
+        recs = sorted((jload(x, {}) for x in paths), key=lambda r: r.get("part", 0))
+        n = recs[0].get("parts", 0)
+        head = next((r for r in recs if r.get("part") == 0 and r.get("meta")), None)
+        base = os.path.dirname(os.path.dirname(next(x for x in paths if x.endswith(".part0.json")))) if head else None
+        if not head or len(recs) != n:
+            with open(os.path.join(art, "%s__%s.err" % (sid, eid)), "w", encoding="utf-8") as f:
+                f.write("分段處理有 %d/%d 段失敗" % (n - len(recs), n))
+            continue
+        segs = []
+        for r in recs:
+            for x in r["segs"]:
+                if segs and x["s"] < segs[-1]["e"] - 0.3: continue      # 跨段重複的半句
+                segs.append(x)
+        paras = [" ".join(x["en"] for x in segs[i:i + 8]) for i in range(0, len(segs), 8)]
+        allt = " ".join(paras).lower()
+        cand = pick_words(paras, 60)
+        cnt = lambda w: len(re.findall(r"\b" + re.escape(w[:max(4, len(w) - 2)]), allt))
+        cand.sort(key=lambda x: -cnt(x[0]))
+        seen, uniq = set(), []
+        for w, sf in cand:
+            kk = w[:6] if len(w) >= 7 else w
+            if kk in seen: continue
+            seen.add(kk); uniq.append((w, sf))
+        rec = dict(head["meta"], segs=segs, voc=build_voc(uniq[:18], paras), made=utc(), v=2, parts=n)
+        jsave(os.path.join(base, sid, eid + ".json"), rec)
+        print("合併 %s/%s：%d 段 → %d 句" % (sid, eid, n, len(segs)))
+
 # ── publish：合併、上傳加密音檔、清理、重建索引 ─────────────────────────
 def gh(*args, check=True):
     return subprocess.run(["gh", *args, "-R", REPO], check=check, capture_output=True, text=True)
 
 def publish(art):
+    merge_parts(art)
     queue, audio, shows = jload(P_QUEUE, []), jload(P_AUDIO, {}), load_shows()
     got, errs, newbins = set(), {}, {}
     for root, _, files in os.walk(art):
