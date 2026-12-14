@@ -240,7 +240,8 @@ def analyse(text):
                 arg_phrase(c, "主", lvl, "S")
             elif d in CSUBJ:
                 a, b = min(sub_ids(c)), max(sub_ids(c))
-                add_bracket("N", a, b, "子句當主詞" if any(x.dep_ in SUBJ for x in c.children) else "當主詞")
+                add_bracket("N", a, b, "子句當主詞" if any(x.dep_ in SUBJ for x in c.children)
+                            else "動名詞當主詞" if c.tag_ == "VBG" else "不定詞當主詞" if doc[a].tag_ == "TO" else "當主詞")
                 clause(c, lvl + 1)
             elif d in OBJ:
                 if c.tag_ in WH and lvl > 0:
@@ -257,6 +258,11 @@ def analyse(text):
             elif d in ("ccomp", "xcomp"):
                 a, b = min(sub_ids(c)), max(sub_ids(c))
                 if c.pos_ == "ADJ" or (c.pos_ in ("NOUN", "PROPN") and d == "xcomp"):
+                    sm = next((x for x in c.children if x.dep_ in SUBJ), None)
+                    if sm is not None:                      # make/keep/hold + 受詞 + 補語（小子句）
+                        arg_phrase(sm, "受", lvl, "O")
+                        label([c.i], "補", lvl, "", "C")
+                        continue
                     label(head_phrase(c), "補", lvl, "", "C")
                     mark_modifiers(c, lvl)
                     continue
@@ -285,6 +291,8 @@ def analyse(text):
                 kind = SUBORD.get(mk.text.lower(), "") if mk is not None else SUBORD.get(doc[a].text.lower(), "")
                 if not kind and c.tag_ == "VBG":
                     kind = "分詞構句"
+                elif not kind and doc[a:b + 1].text.lower().startswith(("to be honest", "to be fair", "to be clear", "to be sure", "to be frank", "to put it")):
+                    kind = "插入語"
                 elif not kind and doc[a].tag_ == "TO":
                     kind = "目的"
                 add_bracket("A", a, b, kind)
