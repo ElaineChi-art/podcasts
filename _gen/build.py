@@ -714,7 +714,7 @@ def index():
 def site(outdir):
     if os.path.exists(outdir): shutil.rmtree(outdir)
     os.makedirs(outdir)
-    for fn in ("index.html", "sw.js", "icon180.png", "icon512.png", "art.png"):
+    for fn in ("index.html", "sw.js", "toeic.js", "icon180.png", "icon512.png", "art.png"):
         if os.path.exists(os.path.join(ROOT, fn)): shutil.copy(os.path.join(ROOT, fn), outdir)
     shutil.copytree(DATA, os.path.join(outdir, "data"))
     shutil.copy(P_QUEUE, os.path.join(outdir, "data", "queue.json")) if os.path.exists(P_QUEUE) else None
