@@ -462,6 +462,7 @@ def one_part(job, outdir):
     ep = next((i for i in items if i["eid"] == eid), None)
     if not ep: raise RuntimeError("RSS 裡找不到這一集")
     if not safe_url(ep["audio"]): raise RuntimeError("音檔網址不安全")
+    os.makedirs(outdir, exist_ok=True)
     tmpd = tempfile.mkdtemp()
     src, wav, m4a = (os.path.join(tmpd, x) for x in ("src", "a.wav", "a.m4a"))
     t0 = time.time()
