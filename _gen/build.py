@@ -320,7 +320,7 @@ def inbox():
         n = n_parts(q.get("dur") or 0)
         for p in range(n):
             j = {k2: q[k2] for k2 in ("sid", "eid", "feed", "guid")}
-            if n > 1: j.update(part=p, parts=n)
+            j.update(part=p, parts=n)
             jobs.append(j)
     return jobs
 
@@ -391,7 +391,7 @@ def seal(raw_key, name, data):
     return b"PCA1" + iv + AESGCM(raw_key).encrypt(iv, data, name.encode())
 
 def one(job, outdir):
-    if job.get("parts", 1) > 1: return one_part(job, outdir)
+    if "parts" in job: return one_part(job, outdir)
     import imageio_ffmpeg
     _, raw_key = key_b64()
     sid, eid = job["sid"], job["eid"]
@@ -511,7 +511,7 @@ def merge_parts(art):
     groups = {}
     for root, _, files in os.walk(art):
         for fn in files:
-            m = re.fullmatch(r"([0-9a-f]{10})\.part(\d)\.json", fn)
+            m = re.fullmatch(r"([0-9a-f]{10})\.part(\d)\.json", fn)  # 單段（短節目）也走這裡
             if m: groups.setdefault((os.path.basename(root), m.group(1)), []).append(os.path.join(root, fn))
     for (sid, eid), paths in groups.items():
         recs = sorted((jload(x, {}) for x in paths), key=lambda r: r.get("part", 0))
