@@ -72,7 +72,9 @@ def tense_of(v, doc):
         tags.append("過去")
     elif aux or v.tag_ in ("VBZ", "VBP"):
         tags.append("現在")
-    if any(w in ("have", "has", "had", "'ve") for w in lw) and v.tag_ == "VBN":
+    perfect_aux = any(a.lemma_ == "have" or a.text.lower() in ("have", "has", "had", "'ve", "'d") for a in aux)
+    been = any(a.text.lower() == "been" for a in aux) or v.text.lower() == "been"
+    if (perfect_aux and (v.tag_ == "VBN" or been)) or (been and any(a.text.lower() == "'s" for a in aux)):
         tags.append("完成")
     if any(a.lemma_ == "be" and a.dep_ == "aux" for a in aux) and v.tag_ == "VBG":
         tags.append("進行")
