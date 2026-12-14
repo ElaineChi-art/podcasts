@@ -792,8 +792,9 @@ function idbKey(key){return new Promise((ok,bad)=>{const r=indexedDB.open('pc-sw
 // 由 Service Worker 去讀檔頭（iPhone Safari 在 SW 接管時，頁面自己發 Range 請求會卡住）
 async function isPCA2(sid,eid){
   const probe=fetch(`sealed/${sid}__${eid}.m4a?head=1&src=${encodeURIComponent('audio/'+sid+'__'+eid+'.bin')}`).then(r=>r.ok).catch(()=>false);
-  const ok=await Promise.race([probe,new Promise(r=>setTimeout(()=>r(false),3000))]);   // 3 秒沒回應就走整檔下載，不讓畫面卡住
-  if(!ok)LS.set('streamFail',(LS.get('streamFail',0)||0)+1);else LS.set('streamFail',0);
+  const ok=await Promise.race([probe,new Promise(r=>setTimeout(()=>r('timeout'),3000))]);   // 3 秒沒回應就走整檔下載，不讓畫面卡住
+  if(ok==='timeout'){LS.set('streamFail',(LS.get('streamFail',0)||0)+1);return false}   // 只有「卡住」才記一次；舊格式的集數不算
+  if(ok)LS.set('streamFail',0);
   return ok}
 async function openV2(sid,eid,all){
   const dv=new DataView(all.buffer,all.byteOffset),chunk=dv.getUint32(4),plen=Number(dv.getBigUint64(8)),pre=all.slice(16,24),n=Math.max(1,Math.ceil(plen/chunk));
