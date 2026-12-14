@@ -210,6 +210,14 @@ svg{display:block}
 .ln.cur .en span.w.sel{background:rgba(255,255,255,.28)}
 .ln .star{position:absolute;right:-18px;top:14px;font-size:14px;color:#ffd54a}
 #np.m-en .ln .zh,#np.m-zh .ln .en{display:none}
+/* 電影字幕式：長句切成意群，每段英文正下方就是那段的中文 */
+.ln .en .cz{display:block;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:0;margin:2px 0 8px;opacity:.78;color:#fff}
+.ln .en .cz:last-child{margin-bottom:0}
+.ln.hc .zh{display:none}
+#np.m-zh .ln.hc .zh{display:block}
+#np.m-en .ln .en .cz{display:none}
+#np.gram .ln.cur .en .cz{font-size:15px;line-height:1.35;margin:-2px 0 10px}
+.ln.cur .en .cz{opacity:.95}
 /* 句構筆記：直接畫在正在播的英文句子上（手寫筆記感）。
    記號：［名詞子句/片語］ （形容詞修飾，修飾前面的名詞） 〈副詞修飾，可先跳過〉；字底下寫 主 動 受 補，子句裡的用小字；連接詞畫圈 */
 #np.gram .ln.cur .en{font-size:22px;line-height:2.2;letter-spacing:0;padding-top:4px}
@@ -565,7 +573,7 @@ document.addEventListener('click',async ev=>{
   if(t.dataset.occ){const [sid,eid,i]=t.dataset.occ.split('/');const e=EPS.get(sid+'/'+eid);if(e)play(e,{seg:+i});return}
   if(t.dataset.go){GO[t.dataset.go]?.();}
 });
-const GO={terms:()=>newPage(TAB,'常出現的詞與句型',buildTerms),review:()=>newPage(TAB,'複習收藏的句子',buildReview),shows:()=>newPage(TAB,'節目',buildShows),device:()=>newPage(TAB,'這台裝置',buildDevice),onb:()=>Onb.open()};
+const GO={toeic:()=>newPage(TAB,'多益文法',b=>TQ.build(b)),terms:()=>newPage(TAB,'常出現的詞與句型',buildTerms),review:()=>newPage(TAB,'複習收藏的句子',buildReview),shows:()=>newPage(TAB,'節目',buildShows),device:()=>newPage(TAB,'這台裝置',buildDevice),onb:()=>Onb.open()};
 
 /* ── 首頁 ── */
 function buildHome(b){
@@ -646,6 +654,7 @@ function buildLibrary(b){
   const ss=subs(), st=LS.get('stars',[]), due=st.filter(x=>(x.due||0)<=Date.now()).length;
   b.innerHTML=`<div class="lt">資料庫</div><div class="list">
   <button class="row" data-go="shows">${ICON.shows}<span class="rt">節目</span><span class="rv">${ss.length}</span>${ICON.chev}</button>
+  <button class="row" data-go="toeic">${ICON.cards}<span class="rt">多益文法考點・練習</span>${ICON.chev}</button>
   <button class="row" data-go="review">${ICON.cards}<span class="rt">收藏的句子・複習</span><span class="rv">${due?due+' 句到期':st.length+' 句'}</span>${ICON.chev}</button>
   <button class="row" data-go="terms">${ICON.words}<span class="rt">常出現的詞與句型</span>${ICON.chev}</button>
   <button class="row" data-go="onb">${ICON.shows}<span class="rt">重新挑選興趣與程度</span>${ICON.chev}</button>
@@ -855,7 +864,7 @@ function renderLyrics(){
   const L=$('#npLy');const tr=P.tr;
   if(!tr){L.innerHTML=P.e&&!P.e.ready?`<div style="opacity:.7;font-size:20px;font-weight:700;padding-top:6vh">這集還沒有字幕</div>`:'';$('#np').classList.remove('ly');return}
   const stars=new Set(LS.get('stars',[]).filter(x=>x.sid===P.e.sid&&x.eid===P.e.eid).map(x=>x.i));
-  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
+  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln${czMap(s)?' hc':''}" data-i="${i}"><div class="en">${plainLine(i)}</div><div class="zh">${esc(s.zh||'')}</div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
   P.cur=-1;tick(true);fillBlankZh(tr);
 }
 /* 有句子沒中文（雲端翻譯被限速時）→ 在手機上當場補翻，補不到的過幾秒再試 */
@@ -887,10 +896,16 @@ function fitNotes(el){const R=el.getBoundingClientRect().right;const placed=[];
   for(const x of el.querySelectorAll('.bk i')){let r=x.getBoundingClientRect();if(r.right>R){x.style.left=Math.round(R-r.right)+'px';r=x.getBoundingClientRect()}
     let up=0;while(up<3&&placed.some(p=>Math.abs(p.top-(r.top-up*13))<10&&p.left<r.right+3&&r.left<p.right+3))up++;
     if(up){x.style.bottom=`calc(100% - 1px + ${up*13}px)`;r=x.getBoundingClientRect()}placed.push(r)}}
+function czMap(s){const m={};const c=s.c;if(!c||c.length<2)return null;const n=s.en.split(' ').length;
+  c.forEach(([a,z],k)=>{const b=(k+1<c.length?c[k+1][0]:n)-1;m[b]=z});return m}
+const czH=z=>`<span class="cz">${esc(z)}</span>`;
+function plainLine(i){const s=P.tr.segs[i];const m=czMap(s);if(!m)return esc(s.en);
+  return s.en.split(' ').map((x,j)=>esc(x)+(m[j]!=null?czH(m[j]):'')).join(' ')}
 function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;
   const n=$('#np').classList.contains('gram')?s.n:null;
   let pos=0;const W=ws.map((x,j)=>{const st=pos;pos+=x.length+1;return {x,st,en:st+x.length,j}});
-  if(!n)return W.map(o=>`<span class="w" data-t="${w?(s.s+w[o.j]/100).toFixed(2):''}">${esc(o.x)}</span>`).join(' ');
+  const cz=czMap(s)||{};
+  if(!n)return W.map(o=>`<span class="w" data-t="${w?(s.s+w[o.j]/100).toFixed(2):''}">${esc(o.x)}</span>`+(cz[o.j]!=null?czH(cz[o.j]):'')).join(' ');
   const wi=c=>{for(const o of W)if(c<o.en)return o.j;return W.length-1};
   const open={},close={},md=new Array(W.length).fill('');
   for(const [k,st,en,note] of n.b){const a=wi(st),b=wi(Math.max(st,en-1));(open[a]=open[a]||[]).push([k,note]);(close[b]=close[b]||[]).unshift(k);
@@ -908,9 +923,9 @@ function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&
       const m=o.x.match(/^(.*?)([,.;:?!]*)$/);const core=esc(m[1]),pun=esc(m[2]);
       const inner=circ.has(o.j)?`<span class="ci">${core}</span>`:core;
       return pre+`<span class="w ${md[o.j]}" data-t="${w?(s.s+w[o.j]/100).toFixed(2):''}">${inner}</span>`+post+pun};
-    if(L){const grp=[];for(let q=j;q<=L.b;q++){let h1=word(W[q]);if(q===L.b)h1=`<span class="hw l${L.lv?1:0}" data-l="${esc(L.t)}">${h1}</span>`;grp.push(h1)}
-      h+=`<span class="lb${L.k?' u'+L.k:''}">${grp.join(' ')}</span>`;j=L.b+1}
-    else{h+=word(W[j]);j++}
+    if(L){const grp=[];for(let q=j;q<=L.b;q++){let h1=word(W[q]);if(q===L.b)h1=`<span class="hw l${L.lv?1:0}" data-l="${esc(L.t)}">${h1}</span>`;else if(cz[q]!=null)h1+=czH(cz[q]);grp.push(h1)}
+      h+=`<span class="lb${L.k?' u'+L.k:''}">${grp.join(' ')}</span>`;if(cz[L.b]!=null)h+=czH(cz[L.b]);j=L.b+1}
+    else{h+=word(W[j]);if(cz[j]!=null)h+=czH(cz[j]);j++}
     if(j<W.length)h+=' '}
   return h}
 function tick(force){
@@ -926,10 +941,10 @@ function tick(force){
           stat('🗣 換你跟著說一次…');P.shaT=setTimeout(()=>{if(P.mode==='sha'){stat('');au.currentTime=S[nx].s+0.01;au.play()}},Math.min(10000,(s.e-s.s)*1300+800));return}}}
     const i=segAt(T);
     if(i!==P.cur||force){
-      const L=$('#npLy');const old=$('.ln.cur',L);if(old){old.classList.remove('cur');$('.en',old).textContent=S[+old.dataset.i].en}
+      const L=$('#npLy');const old=$('.ln.cur',L);if(old){old.classList.remove('cur');$('.en',old).innerHTML=plainLine(+old.dataset.i);const q0=old.querySelector('.tqrow');if(q0)q0.remove()}
       $$('.ln.near',L).forEach(x=>x.classList.remove('near'));
       P.cur=i;const el=L.children[i];
-      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);fitNotes(el);[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
+      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);if(window.TQ)TQ.deco(el,i);fitNotes(el);[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
         if(P.follow&&$('#np').classList.contains('on'))scrollCur(force)}
       $('#npStar').classList.toggle('on',isStar(i));
     }
@@ -1126,5 +1141,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   au.addEventListener('pause',()=>{if(fresh&&idle()&&au.src!==SILENT){savePos();location.reload()}});
 }
 </script>
+<script src="toeic.js"></script>
 </body>
 </html>
