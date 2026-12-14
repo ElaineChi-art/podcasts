@@ -118,5 +118,17 @@
   "df": false,
   "art": "https://media.npr.org/assets/img/2022/10/24/pm_new_tile_2022_sq-e543deddd0a46a98be481b46e6a72efa6b52236f.jpg?s=1400&c=66&f=jpg",
   "at": 1797270981
+ },
+ {
+  "sid": "f05ca35f1",
+  "name": "The Indicator from Planet Money",
+  "by": "NPR",
+  "zh": "",
+  "feed": "https://feeds.npr.org/510325/podcast.xml",
+  "apple": "",
+  "sub": false,
+  "df": false,
+  "art": "https://media.npr.org/assets/img/2024/03/25/the-indicator_2024_sq-121249a297878ab2327b321c997ab870300ec659.jpg?s=1400&c=66&f=jpg",
+  "at": 1797272333
  }
 ]
