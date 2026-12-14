@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 18:01 UTC",
+ "updated": "2026-12-14 18:09 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -99,9 +99,41 @@
    "feed": "https://feeds.megaphone.fm/PFC4377488303",
    "sub": true,
    "df": false
+  },
+  {
+   "sid": "f7ce5b183",
+   "name": "Planet Money",
+   "by": "NPR",
+   "zh": "",
+   "apple": "",
+   "art": "https://media.npr.org/assets/img/2022/10/24/pm_new_tile_2022_sq-e543deddd0a46a98be481b46e6a72efa6b52236f.jpg?s=1400&c=66&f=jpg",
+   "feed": "https://feeds.npr.org/510289/podcast.xml",
+   "sub": false,
+   "df": false
   }
  ],
  "episodes": [
+  {
+   "eid": "febe72ed8e",
+   "show": "f7ce5b183",
+   "guid": "665ce454-5c59-4765-bec6-5ead5765610c",
+   "title": "Beach houses are falling into the ocean. And you’re paying for it",
+   "title_zh": "海濱別墅正在落入大海。而你正在為此付出代價",
+   "date": "2026-12-12",
+   "total": 1824.3,
+   "cut": false,
+   "n": 364,
+   "nv": 0,
+   "size": 7576654,
+   "req": true,
+   "made": "2026-12-14 18:09 UTC",
+   "art": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x3000+0+0/resize/3000/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F77%2F37%2F8a1ded1e491b9eb869851f404d1b%2Ff5765807-b976-4a87-a900-51bf717b94ed.jpg",
+   "local": true,
+   "arch": [
+    "0c4e7da2e17f2898b7249f2c01687a416c1b6043",
+    1
+   ]
+  },
   {
    "eid": "5405de48c1",
    "show": "hardfork",

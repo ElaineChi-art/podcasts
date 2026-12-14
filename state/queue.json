@@ -43,20 +43,5 @@
   "tries": 1,
   "err": "[Errno 2] No such file or directory: 'out/fb31582f9__85f08e5c32.bin'",
   "start": 1797270981
- },
- {
-  "sid": "f7ce5b183",
-  "eid": "febe72ed8e",
-  "guid": "665ce454-5c59-4765-bec6-5ead5765610c",
-  "feed": "https://feeds.npr.org/510289/podcast.xml",
-  "title": "Beach houses are falling into the ocean. And you’re paying for it",
-  "date": "2026-12-12",
-  "dur": 1584,
-  "req": true,
-  "status": "making",
-  "at": 1797271408,
-  "tries": 1,
-  "err": "",
-  "start": 1797271408
  }
 ]
