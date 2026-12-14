@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 15:21 UTC",
+ "updated": "2026-12-14 04:54 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -105,7 +105,12 @@
    "size": 21792138,
    "req": false,
    "made": "2026-12-12 16:42 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "95fefde202",
@@ -121,7 +126,12 @@
    "size": 22327958,
    "req": true,
    "made": "2026-12-12 17:41 UTC",
-   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large"
+   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "b7acd42eff",
@@ -137,7 +147,12 @@
    "size": 6470894,
    "req": false,
    "made": "2026-12-12 16:37 UTC",
-   "art": "https://i1.sndcdn.com/artworks-FPw6dRBgFCr6Ky5w-zckhFA-t3000x3000.png"
+   "art": "https://i1.sndcdn.com/artworks-FPw6dRBgFCr6Ky5w-zckhFA-t3000x3000.png",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    1
+   ]
   },
   {
    "eid": "9409c58002",
@@ -153,7 +168,12 @@
    "size": 20754094,
    "req": false,
    "made": "2026-12-12 16:43 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "b63a95f8d0",
@@ -169,7 +189,12 @@
    "size": 22351418,
    "req": false,
    "made": "2026-12-12 16:47 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "ba76bf23ca",
@@ -185,7 +210,12 @@
    "size": 22962548,
    "req": false,
    "made": "2026-12-12 16:42 UTC",
-   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg"
+   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "923354e72c",
@@ -201,7 +231,12 @@
    "size": 23881535,
    "req": false,
    "made": "2026-12-12 16:48 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "6bb3fa207e",
@@ -217,7 +252,12 @@
    "size": 18294177,
    "req": false,
    "made": "2026-12-12 16:42 UTC",
-   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg"
+   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "82e1adb533",
@@ -233,7 +273,12 @@
    "size": 8889269,
    "req": false,
    "made": "2026-12-12 16:37 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    1
+   ]
   },
   {
    "eid": "146ec9591a",
@@ -249,7 +294,12 @@
    "size": 31157320,
    "req": false,
    "made": "2026-12-12 17:09 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "540a0b69c8",
@@ -265,7 +315,12 @@
    "size": 9626419,
    "req": false,
    "made": "2026-12-12 16:37 UTC",
-   "art": "https://i1.sndcdn.com/artworks-v4GAykQTwU3Fr9X3-X8GvEg-t3000x3000.png"
+   "art": "https://i1.sndcdn.com/artworks-v4GAykQTwU3Fr9X3-X8GvEg-t3000x3000.png",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    1
+   ]
   },
   {
    "eid": "42d6282a40",
@@ -281,7 +336,12 @@
    "size": 22281934,
    "req": false,
    "made": "2026-12-12 16:45 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
+   ]
   },
   {
    "eid": "1bb7eae553",
@@ -297,7 +357,12 @@
    "size": 11636157,
    "req": false,
    "made": "2026-12-12 17:00 UTC",
-   "art": ""
+   "art": "",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    1
+   ]
   },
   {
    "eid": "6496ca1a23",
@@ -313,7 +378,12 @@
    "size": 5095540,
    "req": true,
    "made": "2026-12-12 17:34 UTC",
-   "art": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/b678fc2cd285a5e1552e8bafc59f27b3.jpg"
+   "art": "https://d3wo5wojvuv7l.cloudfront.net/t_rss_itunes_square_1400/images.spreaker.com/original/b678fc2cd285a5e1552e8bafc59f27b3.jpg",
+   "local": true,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    1
+   ]
   }
  ]
 }

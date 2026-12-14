@@ -13,6 +13,8 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="apple-touch-icon" href="icon180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&amp;display=swap&amp;text=%20%27-/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%C2%B7%E3%80%81%E3%80%82%E3%80%88%E3%80%89%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%AD%E4%B8%BB%E4%BA%82%E4%BB%8B%E4%BB%B6%E4%BD%8D%E4%BD%9C%E4%BD%BF%E4%BE%86%E4%BE%8B%E4%BF%82%E4%BF%AE%E5%80%8B%E5%85%83%E5%85%8D%E5%85%A8%E5%85%A9%E5%88%86%E5%88%87%E5%89%8D%E5%89%AF%E5%8A%A0%E5%8A%A9%E5%8B%95%E5%8C%85%E5%8E%9F%E5%8E%BB%E5%8F%96%E5%8F%97%E5%8F%A5%E5%8F%AA%E5%90%8C%E5%90%8D%E5%90%A6%E5%90%AB%E5%91%BC%E5%96%AE%E5%9B%A0%E5%9C%88%E5%9C%8D%E5%9C%A8%E5%A4%AA%E5%A6%82%E5%AD%90%E5%AD%97%E5%AE%8C%E5%AE%9A%E5%AE%B9%E5%AF%AB%E5%B0%8D%E5%B0%8F%E5%B0%BE%E5%B1%AC%E5%B7%B2%E5%B8%B8%E5%B9%B9%E5%BA%95%E5%BD%A2%E5%BE%8C%E5%BE%9E%E5%BF%83%E6%85%8B%E6%88%90%E6%89%80%E6%89%8B%E6%89%BE%E6%8A%8A%E6%8B%9B%E6%8B%AC%E6%8E%89%E6%8E%A1%E6%8E%A5%E6%8F%A1%E6%94%B9%E6%95%B4%E6%96%87%E6%96%99%E6%98%AF%E6%99%82%E6%9C%89%E6%9C%AA%E6%9C%AC%E6%9E%9C%E6%9F%90%E6%A2%9D%E6%A7%8B%E6%A8%99%E6%A9%9F%E6%AC%84%E6%AD%A5%E6%AE%B5%E6%AF%94%E6%B3%95%E6%B8%AC%E7%85%A7%E7%89%87%E7%8F%BE%E7%90%86%E7%94%9F%E7%94%A2%E7%94%A8%E7%95%99%E7%95%AB%E7%95%B6%E7%9A%84%E7%9B%AE%E7%9B%B4%E7%9B%B8%E7%A1%AC%E7%A5%88%E7%AB%AF%E7%AD%86%E7%AD%89%E7%AF%84%E7%B3%BB%E7%B5%82%E7%B5%90%E7%B6%93%E7%B7%9A%E7%BA%8C%E7%BD%AE%E7%BE%A4%E8%80%85%E8%8B%B1%E8%99%95%E8%99%9B%E8%99%9F%E8%A1%8C%E8%A2%AB%E8%A3%9C%E8%A3%A1%E8%A4%87%E8%A6%BD%E8%A7%A3%E8%A8%98%E8%A9%9E%E8%A9%A6%E8%AA%9E%E8%AE%93%E8%B3%87%E8%BF%B4%E9%80%A3%E9%80%B2%E9%81%8E%E9%81%9E%E9%81%BF%E9%83%BD%E9%87%8B%E9%87%8D%E9%96%93%E9%97%9C%E9%9B%99%E9%9D%A2%E9%A0%90%E9%A3%BE%E9%AB%94%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8B%EF%BC%8C%EF%BC%8F%EF%BC%9A%EF%BC%9B%EF%BC%9D%EF%BC%BB%EF%BC%BD">
 <!-- 刻意不放 manifest：iPhone 加到主畫面時才會記住含鑰匙（#k=）的完整網址 -->
 <title>英中 Podcast</title>
 <style>
@@ -202,30 +204,30 @@ svg{display:block}
 .ln.cur{opacity:1;filter:none}
 .ln.near{opacity:.45}
 #np.blurfar .ln:not(.cur):not(.near){filter:blur(1.2px)}
-.ln .en span{border-radius:5px;transition:color .15s}
-.ln.cur .en span{color:rgba(255,255,255,.5)}
-.ln.cur .en span.on{color:#fff}
-.ln.cur .en span.sel{background:rgba(255,255,255,.28)}
+.ln .en span.w{border-radius:5px;transition:color .15s}
+.ln.cur .en span.w{color:rgba(255,255,255,.5)}
+.ln.cur .en span.w.on{color:#fff}
+.ln.cur .en span.w.sel{background:rgba(255,255,255,.28)}
 .ln .star{position:absolute;right:-18px;top:14px;font-size:14px;color:#ffd54a}
 #np.m-en .ln .zh,#np.m-zh .ln .en{display:none}
-/* 句構（沿用多益網站的標記法）：只在正在播的那一句標，版面寬度不變 */
-.ln .gb{display:none}
-#np.gram .ln .en{font-size:23px}
-#np.gram .ln.cur .gb{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.22);font-size:13px;line-height:1.45}
-#np.gram .ln.cur .en span.rS{box-shadow:inset 0 -2px #8ab4ff}
-#np.gram .ln.cur .en span.rV{box-shadow:inset 0 -4px #ff8a80}
-#np.gram .ln.cur .en span.rO{box-shadow:inset 0 -2px #7ee2a8}
-#np.gram .ln.cur .en span.rC{box-shadow:inset 0 -2px #d2a8ff}
-#np.gram .ln.cur .en span.rA{font-style:italic;opacity:.75}
-#np.gram .ln.cur .en span.rN{background:rgba(255,213,74,.22)}
-#np.gram .ln.cur .en span.rJ{background:rgba(64,224,208,.2)}
-#np.gram .ln.cur .en span.rK{outline:1.5px solid #ff8a80;outline-offset:1px;border-radius:6px}
-.gb .gc{font-weight:700}.gb .gc b{color:#ffd54a;margin-right:6px;font-weight:800}
-.gb .gr{display:flex;gap:7px;margin-top:4px;align-items:baseline}
-.gb .gt{flex:none;min-width:44px;text-align:center;font-size:11px;font-weight:800;border-radius:5px;padding:1px 5px;background:rgba(255,255,255,.14)}
-.gb .gt.S{color:#8ab4ff}.gb .gt.V{color:#ff8a80}.gb .gt.O{color:#7ee2a8}.gb .gt.C{color:#d2a8ff}.gb .gt.A{color:#cfcfcf}.gb .gt.N{color:#ffd54a}.gb .gt.J{color:#40e0d0}
-.gb .gx{opacity:.92;min-width:0;overflow-wrap:anywhere}.gb .gx i{opacity:.65;font-style:normal;margin-left:4px}
-.gb .gl{margin-top:6px;font-size:11px;opacity:.6}
+/* 句構筆記：直接畫在正在播的英文句子上（手寫筆記感）。
+   記號：［名詞子句/片語］ （形容詞修飾，修飾前面的名詞） 〈副詞修飾，可先跳過〉；字底下寫 主 動 受 補，子句裡的用小字；連接詞畫圈 */
+#np.gram .ln.cur .en{font-size:22px;line-height:2.2;letter-spacing:0;padding-top:4px}
+#np.gram .ln.cur .zh{margin-top:2px}
+.ln .en .lb{position:relative;padding-bottom:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ln .en .lb::after{content:attr(data-l);position:absolute;left:50%;top:100%;transform:translate(-50%,2px);white-space:nowrap;font:400 12.5px/1 "LXGW WenKai TC","Kaiti TC","STKaiti",serif;letter-spacing:.5px;color:#ffe38a;pointer-events:none}
+.ln .en .lb.l1::after{font-size:11px;color:rgba(255,255,255,.62);font-weight:400}
+.ln .en .lb.uS{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.4 C20 2.2 40 4.4 60 3 S88 3.8 99 2.8' stroke='%238ab4ff' stroke-width='1.9' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% - 1px)/100% 6px no-repeat}
+.ln .en .lb.uV{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M1 2.6 C25 1.6 55 3.6 99 2.2 M2 6.6 C30 5.6 60 7.4 98 6' stroke='%23ff8a80' stroke-width='2' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% + 2px)/100% 9px no-repeat}
+.ln .en .lb.uO{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3 Q8 0.5 15 3 T29 3 T43 3 T57 3 T71 3 T85 3 T99 3' stroke='%237ee2a8' stroke-width='1.8' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% - 1px)/100% 6px no-repeat}
+.ln .en .lb.uC{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.2 C30 2.4 60 4 99 3' stroke='%23d2a8ff' stroke-width='1.9' stroke-dasharray='5 4' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left calc(100% - 1px)/100% 6px no-repeat}
+.ln .en .bk{font:400 1.05em/1 "LXGW WenKai TC","Kaiti TC",serif;margin:0 -1px;position:relative;display:inline-block}
+.ln .en .bk.N{color:#ffd54a}.ln .en .bk.J{color:#5fe3d3}.ln .en .bk.A{color:#b9b9b9}
+.ln .en .bk i{position:absolute;left:0;bottom:calc(100% - 1px);white-space:nowrap;font:400 11px/1 "LXGW WenKai TC","Kaiti TC",serif;font-style:normal;letter-spacing:.3px;opacity:.95}
+.ln .en .ci{border:1.6px solid rgba(255,138,128,.9);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;padding:0 3px;margin:0 -1px}
+#np.gram .ln.cur .en span.w.mdA{opacity:.5}
+#np.gram .ln.cur .en span.w.mdJ{opacity:.72}
+#np.gram .ln.cur .en span.w.on.mdA{opacity:.62}
 #np.m-zh .ln .zh{font-size:24px;font-weight:800}
 #np.m-none .ln .en,#np.m-none .ln .zh{filter:blur(9px)}
 #np.m-none .ln.peek .en,#np.m-none .ln.peek .zh{filter:none}
@@ -756,10 +758,16 @@ async function cacheInfo(){try{const c=await caches.open(ACACHE);const ks=await 
 async function fetchSealed(sid,eid,onp){
   const url=`audio/${sid}__${eid}.bin`;
   let c=null;try{c=await caches.open(ACACHE);const hit=await c.match(url);if(hit)return new Uint8Array(await hit.arrayBuffer())}catch(e){}
-  const r=await fetch(url);if(!r.ok)throw new Error('音檔下載失敗 '+r.status);
-  const total=+r.headers.get('content-length')||0;let got=0;const parts=[];
-  if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(total?got/total:0,got)}}
-  else{parts.push(new Uint8Array(await r.arrayBuffer()))}
+  // 近期集數在 Pages；較舊的在封存分支（jsDelivr，切成 15MB 一段）
+  const ep=((IDX&&IDX.episodes)||[]).find(x=>x.show===sid&&x.eid===eid)||{};
+  const urls=(ep.local===false&&ep.arch)?Array.from({length:ep.arch[1]},(_,i)=>`https://cdn.jsdelivr.net/gh/ElaineChi-art/podcasts@${ep.arch[0]}/a/${sid}__${eid}.${i}`):[url];
+  const total=ep.size||0;let got=0;const parts=[];
+  for(let u=0;u<urls.length;u++){let r=await fetch(urls[u]).catch(()=>null);
+    if((!r||!r.ok)&&urls.length===1&&ep.arch){urls.splice(0,1,...Array.from({length:ep.arch[1]},(_,i)=>`https://cdn.jsdelivr.net/gh/ElaineChi-art/podcasts@${ep.arch[0]}/a/${sid}__${eid}.${i}`));r=await fetch(urls[u]).catch(()=>null)}
+    if(!r||!r.ok)throw new Error('音檔下載失敗 '+(r?r.status:'網路'));
+    const tt=total||+r.headers.get('content-length')||0;
+    if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onp&&onp(tt?Math.min(1,got/tt):0,got)}}
+    else{const v=new Uint8Array(await r.arrayBuffer());parts.push(v);got+=v.length}}
   const all=new Uint8Array(parts.reduce((a,p)=>a+p.length,0));let o=0;for(const p of parts){all.set(p,o);o+=p.length}
   try{if(c){await c.put(url,new Response(all,{headers:{'content-length':String(all.length)}}));const ks=await c.keys();for(const k of ks.slice(0,Math.max(0,ks.length-6)))await c.delete(k)}}catch(e){}
   return all;
@@ -841,7 +849,7 @@ function renderLyrics(){
   const L=$('#npLy');const tr=P.tr;
   if(!tr){L.innerHTML=P.e&&!P.e.ready?`<div style="opacity:.7;font-size:20px;font-weight:700;padding-top:6vh">這集還沒有字幕</div>`:'';$('#np').classList.remove('ly');return}
   const stars=new Set(LS.get('stars',[]).filter(x=>x.sid===P.e.sid&&x.eid===P.e.eid).map(x=>x.i));
-  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div><div class="gb"></div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
+  L.innerHTML=tr.segs.map((s,i)=>`<div class="ln" data-i="${i}"><div class="en">${esc(s.en)}</div><div class="zh">${esc(s.zh||'')}</div>${stars.has(i)?'<span class="star">★</span>':''}</div>`).join('');
   P.cur=-1;tick(true);fillBlankZh(tr);
 }
 /* 有句子沒中文（雲端翻譯被限速時）→ 在手機上當場補翻，補不到的過幾秒再試 */
@@ -869,14 +877,33 @@ function renderPanel(){const e=P.e,tr=P.tr;const p=$('#npPanel');if(!e){p.innerH
 function segAt(T){const S=P.tr.segs;let lo=0,hi=S.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(S[m].s<=T+0.05){r=m;lo=m+1}else hi=m-1}return r}
 function seekSeg(i){if(!P.tr)return;i=Math.max(0,Math.min(P.tr.segs.length-1,i));clearTimeout(P.shaT);au.currentTime=P.tr.segs[i].s+0.01;P.follow=true;$('#npFollow').classList.remove('on');tick(true);if(au.paused)au.play().catch(()=>{})}
 function scrollCur(instant){const el=$('#npLy .ln.cur');if(!el)return;const L=$('#npLy');const g=$('#np').classList.contains('gram');L.scrollTo({top:el.offsetTop-L.clientHeight*(g?0.1:0.3),behavior:instant?'auto':'smooth'})}
-function roleAt(g,pos){if(!g||!g.t)return '';let k=0;for(const [len,r] of g.t){if(pos<k+len)return r||'';k+=len}return ''}
-function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;let off=0;
-  return ws.map((x,j)=>{const r=roleAt(s.g,off);off+=x.length+1;return `<span class="${r?'r'+r:''}" data-t="${w?(s.s+w[j]/100).toFixed(2):''}">${esc(x)}</span>`}).join(' ')}
-const GNAME={S:'主詞',V:'動詞',O:'受詞',C:'補語',A:'可遮',N:'名詞子句',J:'形容詞子句',K:'連接'};
-function gramBox(i){const s=P.tr.segs[i],g=s.g;if(!g)return '';
-  const vOnly=(st,ln)=>{let out=[],off=0,gap=false;for(const w of s.en.split(' ')){if(off>=st&&off<st+ln){if(roleAt(g,off)==='V'){if(gap&&out.length)out.push('…');out.push(w);gap=false}else gap=true}off+=w.length+1}return out.join(' ')};
-  const rows=(g.r||[]).map(([r,st,ln,note])=>`<div class="gr"><span class="gt ${r}">${GNAME[r]||r}</span><span class="gx">${esc(r==='V'?vOnly(st,ln):s.en.substr(st,ln))}<i>${esc(note.replace(/^主要動詞/,'').replace(/^（|）$/g,''))}</i></span></div>`).join('');
-  return `<div class="gc"><b>主幹</b>${esc(g.c||'')}</div>${rows}<div class="gl">底線：藍＝主詞　紅＝動詞　綠＝受詞　紫＝補語　斜體＝可以先遮掉的修飾語</div>`}
+function fitNotes(el){const R=el.getBoundingClientRect().right;for(const x of el.querySelectorAll('.bk i')){const r=x.getBoundingClientRect();if(r.right>R)x.style.left=Math.round(R-r.right)+'px'}}
+function lineWords(i){const s=P.tr.segs[i];const ws=s.en.split(' ');const w=s.w&&s.w.length===ws.length?s.w:null;
+  const n=$('#np').classList.contains('gram')?s.n:null;
+  let pos=0;const W=ws.map((x,j)=>{const st=pos;pos+=x.length+1;return {x,st,en:st+x.length,j}});
+  if(!n)return W.map(o=>`<span class="w" data-t="${w?(s.s+w[o.j]/100).toFixed(2):''}">${esc(o.x)}</span>`).join(' ');
+  const wi=c=>{for(const o of W)if(c<o.en)return o.j;return W.length-1};
+  const open={},close={},md=new Array(W.length).fill('');
+  for(const [k,st,en,note] of n.b){const a=wi(st),b=wi(Math.max(st,en-1));(open[a]=open[a]||[]).push([k,note]);(close[b]=close[b]||[]).unshift(k);
+    for(let j=a;j<=b;j++)if(k==='A'||(k==='J'&&md[j]!=='mdA'))md[j]='md'+k}
+  const lab=new Array(W.length).fill(null);
+  const und={};for(const [st,ln,k] of n.u)und[st+':'+ln]=k;
+  for(const [st,ln,l,lv,tip] of n.l){const a=wi(st),b=wi(st+Math.max(ln,1)-1);const t=l+(tip&&!lv?' '+tip:'');
+    const k=und[st+':'+ln];if(lab[a]&&lab[a].b===b){lab[a].t+=' '+t;continue}if(lab[a])continue;lab[a]={b,t,lv,k}}
+  const circ=new Set(n.k.map(([st])=>wi(st)));
+  const O={N:'[',J:'(',A:'<'},C={N:']',J:')',A:'>'};
+  let h='',j=0;
+  while(j<W.length){const L=lab[j];
+    const word=o=>{const pre=(open[o.j]||[]).map(([k,nt])=>`<span class="bk ${k}">${O[k]}${nt?`<i>${esc(nt)}</i>`:''}</span>`).join('');
+      const post=(close[o.j]||[]).map(k=>`<span class="bk ${k}">${C[k]}</span>`).join('');
+      const m=o.x.match(/^(.*?)([,.;:?!]*)$/);const core=esc(m[1]),pun=esc(m[2]);
+      const inner=circ.has(o.j)?`<span class="ci">${core}</span>`:core;
+      return pre+`<span class="w ${md[o.j]}" data-t="${w?(s.s+w[o.j]/100).toFixed(2):''}">${inner}</span>`+post+pun};
+    if(L){const grp=[];for(let q=j;q<=L.b;q++)grp.push(word(W[q]));
+      h+=`<span class="lb l${L.lv?1:0}${L.k?' u'+L.k:''}" data-l="${esc(L.t)}">${grp.join(' ')}</span>`;j=L.b+1}
+    else{h+=word(W[j]);j++}
+    if(j<W.length)h+=' '}
+  return h}
 function tick(force){
   const T=au.currentTime||0, d=au.duration||P.e?.dur||0;
   if(!scrub._drag){$('#scrubFill').style.width=(d?T/d*100:0)+'%';$('#tCur').textContent=fmt(T);$('#tLeft').textContent='-'+fmt(Math.max(0,d-T))}
@@ -893,11 +920,11 @@ function tick(force){
       const L=$('#npLy');const old=$('.ln.cur',L);if(old){old.classList.remove('cur');$('.en',old).textContent=S[+old.dataset.i].en}
       $$('.ln.near',L).forEach(x=>x.classList.remove('near'));
       P.cur=i;const el=L.children[i];
-      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);const gb=$('.gb',el);if(gb&&!gb.dataset.f){gb.innerHTML=gramBox(i);gb.dataset.f=1}[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
+      if(el){el.classList.add('cur');$('.en',el).innerHTML=lineWords(i);fitNotes(el);[el.previousElementSibling,el.nextElementSibling].forEach(x=>x&&x.classList.add('near'));
         if(P.follow&&$('#np').classList.contains('on'))scrollCur(force)}
       $('#npStar').classList.toggle('on',isStar(i));
     }
-    const el=$('#npLy .ln.cur');if(el)for(const sp of el.querySelectorAll('.en span')){const t=+sp.dataset.t;sp.classList.toggle('on',!sp.dataset.t||t<=T+0.08)}
+    const el=$('#npLy .ln.cur');if(el)for(const sp of el.querySelectorAll('.en span.w')){const t=+sp.dataset.t;sp.classList.toggle('on',!sp.dataset.t||t<=T+0.08)}
   }
   if(performance.now()-(tick._s||0)>4000){tick._s=performance.now();savePos();posState()}
 }
@@ -925,7 +952,7 @@ $('#tSub').onclick=()=>{const m=LS.get('sub','both');const k=(SUBM.findIndex(x=>
 $('#tRep').onclick=()=>setMode('rep');$('#tSha').onclick=()=>setMode('sha');
 function setMode(m,force){P.mode=force?m:(P.mode===m?null:m);clearTimeout(P.shaT);stat('');updTools();
   toast(P.mode==='rep'?'單句重複：這一句一直播':P.mode==='sha'?'跟讀：每句播完停下來讓你跟著說':'恢復連續播放',1600);if(P.mode&&au.paused&&P.e)au.play().catch(()=>{})}
-$('#tGram').onclick=()=>{const on=!LS.get('gram',true);LS.set('gram',on);updTools();scrollCur(true);toast(on?'句構分析：開（正在播的那一句會標出主詞、動詞與主幹）':'句構分析：關',1800)};
+$('#tGram').onclick=()=>{const on=!LS.get('gram',true);LS.set('gram',on);updTools();if(P.tr)tick(true);scrollCur(true);toast(on?'句構筆記：開（正在念的那句直接畫上［名詞］（修飾）〈副詞〉，字下寫主/動/受/補）':'句構筆記：關',2200)};
 function updTools(){const m=LS.get('sub','both');const np=$('#np');np.classList.toggle('gram',LS.get('gram',true));$('#tGram').classList.toggle('on',LS.get('gram',true));np.classList.remove('m-both','m-en','m-zh','m-none');np.classList.add('m-'+m);
   $('#tSub').textContent=SUBM.find(x=>x[0]===m)[1];$('#tSpd').textContent=au.playbackRate+'×';
   $('#tRep').classList.toggle('on',P.mode==='rep');$('#tSha').classList.toggle('on',P.mode==='sha');

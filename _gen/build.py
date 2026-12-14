@@ -33,7 +33,9 @@ STATE = os.path.join(ROOT, "state")
 REPO = os.environ.get("GITHUB_REPOSITORY", "ElaineChi-art/podcasts")
 RELEASE = "audio-store"
 
-KEEP = 3                      # 每個追蹤節目自動保留最近幾集（她自己點的「做字幕」另外保留）
+KEEP = 4                      # 每個追蹤節目在 Pages 上保留最近幾集（更舊的移到封存分支，字幕永遠保留）
+ARCH_BRANCH = "arch"          # 封存：加密音檔切成 15MB 一段放在 arch 分支，手機經 jsDelivr 下載（有 CORS、無容量上限）
+PART = 15 * 1024 * 1024
 MAX_MIN = 95                  # 超過這個長度的單集只做前 MAX_MIN 分鐘
 BUDGET = 600 * 1024 * 1024    # 加密音檔總量上限（Pages 網站上限 1 GB）
 PER_RUN = 10                  # 每一輪最多做幾集
@@ -252,7 +254,7 @@ def inbox():
     shows, queue = load_shows(), jload(P_QUEUE, [])
     seen, lim = jload(P_SEEN, {}), jload(P_LIM, {})
     today = datetime.date.today().isoformat()
-    if lim.get("day") != today: lim = {"day": today, "ep": 0, "sub": 0}
+    if lim.get("day") != today: lim = {"day": today, "ep": 0, "sub": 0, "auto": lim.get("auto", 0)}
     log = []
     try:
         msgs = read_ntfy(topic_of(k))
@@ -289,13 +291,17 @@ def inbox():
                 if enqueue(queue, s, it, True): log.append("排入 " + it["title"][:60])
         except Exception as e:
             log.append("處理請求失敗 %s" % e)
-    if os.environ.get("AUTO") == "1":                     # 每日：追蹤中的節目各抓最新一集
+    # 每日：GitHub 排程常被延後或略過，所以不靠某個固定時刻——任何一輪只要距上次檢查超過 20 小時就檢查
+    if os.environ.get("AUTO") == "1" or now() - lim.get("auto", 0) > 20 * 3600:
+        lim["auto"] = now()
         for s in shows:
             if not s.get("sub"): continue
             try:
                 s2, items = ensure_show(shows, s["feed"], True)
-                for it in items[:1]:
-                    if enqueue(queue, s2, it, False): log.append("每日新集 " + s2["name"])
+                recent = [it for j, it in enumerate(items[:3])
+                          if j == 0 or not it.get("date") or it["date"] >= (datetime.date.today() - datetime.timedelta(days=10)).isoformat()]
+                for it in recent:
+                    if enqueue(queue, s2, it, False): log.append("每日新集 " + s2["name"] + "：" + it["title"][:50])
             except Exception as e:
                 log.append("RSS 失敗 %s %s" % (s["sid"], e))
     cutoff = now() - 13 * 3600
@@ -439,7 +445,7 @@ def gh(*args, check=True):
 
 def publish(art):
     queue, audio, shows = jload(P_QUEUE, []), jload(P_AUDIO, {}), load_shows()
-    got, errs = set(), {}
+    got, errs, newbins = set(), {}, {}
     for root, _, files in os.walk(art):
         for fn in files:
             p = os.path.join(root, fn)
@@ -452,7 +458,7 @@ def publish(art):
                 shutil.copy(js, os.path.join(DATA, sid, eid + ".json"))
                 q = next((q for q in queue if q["sid"] == sid and q["eid"] == eid), {})
                 audio[sid + "__" + eid] = {"size": os.path.getsize(p), "made": now(), "req": bool(q.get("req"))}
-                got.add((sid, eid))
+                got.add((sid, eid)); newbins[sid + "__" + eid] = p
             elif fn.endswith(".err"):
                 errs[fn[:-4]] = open(p, encoding="utf-8").read()[:300]
     for q in queue:
@@ -462,20 +468,63 @@ def publish(art):
             q.update(status="failed", tries=q.get("tries", 0) + 1,
                      err=errs.get(q["sid"] + "__" + q["eid"], "雲端處理失敗"))
     queue = [q for q in queue if q["status"] != "done"]
+    try:
+        arch = jload(P_ARCH, {}); arch.update(archive(newbins)); jsave(P_ARCH, arch, True)
+    except Exception as e:
+        print("⚠️ 封存失敗（下次再補）", e, file=sys.stderr)
     prune(audio, shows)
     jsave(P_QUEUE, queue, True); jsave(P_AUDIO, audio, True)
     index()
 
+P_ARCH = os.path.join(STATE, "arch.json")
+
+def git(*args, cwd=None, check=True):
+    return subprocess.run(["git", *args], cwd=cwd or ROOT, check=check, capture_output=True, text=True).stdout.strip()
+
+def archive(files):
+    """把加密音檔（{key: 路徑}）切段 commit 到 arch 分支，回傳 {key: {sha, parts, size}}。永久保存，不受 Pages 1GB 限制。"""
+    if not files: return {}
+    wt = os.path.join(tempfile.mkdtemp(), "arch")
+    have = git("ls-remote", "--heads", "origin", ARCH_BRANCH, check=False)
+    if have:
+        git("fetch", "--depth=1", "origin", "%s:refs/remotes/origin/%s" % (ARCH_BRANCH, ARCH_BRANCH))
+        git("worktree", "add", "-f", "-B", ARCH_BRANCH, wt, "origin/" + ARCH_BRANCH)
+    else:
+        git("worktree", "add", "-f", "--detach", wt)
+        git("checkout", "--orphan", ARCH_BRANCH, cwd=wt)
+        git("rm", "-rf", "-q", ".", cwd=wt, check=False)
+        open(os.path.join(wt, "README.md"), "w").write("加密音檔封存（AES-GCM），手機 App 解密播放。\n")
+    os.makedirs(os.path.join(wt, "a"), exist_ok=True)
+    meta = {}
+    for key, path in files.items():
+        data = open(path, "rb").read()
+        n = (len(data) + PART - 1) // PART
+        for i in range(n):
+            open(os.path.join(wt, "a", "%s.%d" % (key, i)), "wb").write(data[i * PART:(i + 1) * PART])
+        meta[key] = {"parts": n, "size": len(data)}
+    git("add", "-A", cwd=wt)
+    if git("status", "--porcelain", cwd=wt):
+        git("-c", "user.name=github-actions[bot]", "-c", "user.email=github-actions[bot]@users.noreply.github.com",
+            "commit", "-q", "-m", "封存 %d 集" % len(files), cwd=wt)
+        git("push", "-q", "origin", "HEAD:" + ARCH_BRANCH, cwd=wt)
+    sha = git("rev-parse", "HEAD", cwd=wt)
+    git("worktree", "remove", "--force", wt, check=False)
+    for k in meta: meta[k]["sha"] = sha
+    print("封存 %d 集 → %s@%s" % (len(meta), ARCH_BRANCH, sha[:8]))
+    return meta
+
 def drop(audio, key):
     sid, eid = key.split("__")
     gh("release", "delete-asset", RELEASE, key + ".bin", "-y", check=False)
-    try: os.remove(os.path.join(DATA, sid, eid + ".json"))
-    except OSError: pass
+    if key not in jload(P_ARCH, {}):           # 沒封存的才連字幕一起刪
+        try: os.remove(os.path.join(DATA, sid, eid + ".json"))
+        except OSError: pass
     audio.pop(key, None)
-    print("清掉", key)
+    print("Pages 移除音檔", key)
 
 def prune(audio, shows):
     sub = {s["sid"] for s in shows if s.get("sub")}
+    arch_keys = set(jload(P_ARCH, {}))
     by = {}
     for k, v in audio.items():
         sid, eid = k.split("__")
@@ -498,7 +547,8 @@ def prune(audio, shows):
         d = os.path.join(DATA, sid)
         if sid == "feeds" or not os.path.isdir(d): continue
         for fn in os.listdir(d):
-            if fn.endswith(".json") and sid + "__" + fn[:-5] not in audio: os.remove(os.path.join(d, fn))
+            k2 = sid + "__" + fn[:-5]
+            if fn.endswith(".json") and k2 not in audio and k2 not in arch_keys: os.remove(os.path.join(d, fn))
 
 # ── 常出現的詞與句型（跨所有單集）──────────────────────────────────────
 PATTERNS = [
@@ -637,16 +687,20 @@ def build_terms(eps):
     print("常出現的詞 %d、句型 %d" % (len(terms), len(pats)))
 
 def index():
-    shows, audio = load_shows(), jload(P_AUDIO, {})
+    shows, audio, arch = load_shows(), jload(P_AUDIO, {}), jload(P_ARCH, {})
     eps = []
-    for k, v in audio.items():
+    allk = dict((k, dict(v, local=True)) for k, v in audio.items())
+    for k, v in arch.items():
+        if k not in allk: allk[k] = dict(size=v["size"], req=False, local=False)
+    for k, v in allk.items():
         sid, eid = k.split("__")
         r = jload(os.path.join(DATA, sid, eid + ".json"), None)
         if not r: continue
         eps.append({"eid": eid, "show": sid, "guid": r.get("guid", ""), "title": r["title"], "title_zh": r.get("title_zh", ""),
                     "date": r["date"], "total": r["total"], "cut": r.get("cut", False), "n": len(r["segs"]),
                     "nv": len(r.get("voc", [])), "size": v["size"], "req": v.get("req", False), "made": r.get("made", ""),
-                    "art": r.get("art", "")})
+                    "art": r.get("art", ""), "local": v.get("local", True),
+                    "arch": ([arch[k]["sha"], arch[k]["parts"]] if k in arch else None)})
     eps.sort(key=lambda e: e["date"], reverse=True)
     used = {e["show"] for e in eps}
     out = {"updated": utc(),

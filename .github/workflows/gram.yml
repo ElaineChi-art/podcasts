@@ -1,0 +1,45 @@
+name: 句構筆記全部重算
+
+# 規則或模型更新時手動執行：用 en_core_web_trf 重算所有單集的句構筆記（欄位 n），然後重新發佈網站
+on:
+  workflow_dispatch:
+    inputs:
+      sample:
+        description: "只印出範例句的分析結果（不寫入）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: podcast-build
+  cancel-in-progress: false
+
+jobs:
+  gram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-gram-trf-v1
+      - run: pip install --quiet "spacy>=3.8,<3.9" torch --extra-index-url https://download.pytorch.org/whl/cpu && python -m spacy download en_core_web_trf -q
+      - if: inputs.sample
+        run: python _gen/gram2.py < _gen/gram_samples.txt
+      - if: ${{ !inputs.sample }}
+        run: |
+          python _gen/gramfill2.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          git diff --staged --quiet || git commit -q -m "句構筆記重算（en_core_web_trf）"
+          git push
+      - if: ${{ !inputs.sample }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run build.yml -f deploy=true
