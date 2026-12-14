@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14 18:09 UTC",
+ "updated": "2026-12-14 18:24 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -110,9 +110,41 @@
    "feed": "https://feeds.npr.org/510289/podcast.xml",
    "sub": false,
    "df": false
+  },
+  {
+   "sid": "f05ca35f1",
+   "name": "The Indicator from Planet Money",
+   "by": "NPR",
+   "zh": "",
+   "apple": "",
+   "art": "https://media.npr.org/assets/img/2024/03/25/the-indicator_2024_sq-121249a297878ab2327b321c997ab870300ec659.jpg?s=1400&c=66&f=jpg",
+   "feed": "https://feeds.npr.org/510325/podcast.xml",
+   "sub": false,
+   "df": false
   }
  ],
  "episodes": [
+  {
+   "eid": "052c72e852",
+   "show": "f05ca35f1",
+   "guid": "737056e2-12a3-4dbd-bae1-b88856a3ae1a",
+   "title": "Does it cost more to be buried next to grandma?",
+   "title_zh": "埋在奶奶旁邊會不會比較貴？",
+   "date": "2026-12-14",
+   "total": 576.2,
+   "cut": false,
+   "n": 127,
+   "nv": 0,
+   "size": 2397227,
+   "req": true,
+   "made": "2026-12-14 18:23 UTC",
+   "art": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x3000+1+0/resize/3000/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fc5%2Fce%2Fbc768e3b46f1a8cf0b4ea74eaf36%2F662d6847-94ed-407e-a516-7c3c1928f5d0.jpg",
+   "local": true,
+   "arch": [
+    "04ab459579aa395b39a1da2ae3370869ccc31b04",
+    1
+   ]
+  },
   {
    "eid": "febe72ed8e",
    "show": "f7ce5b183",
