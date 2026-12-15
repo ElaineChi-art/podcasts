@@ -1,6 +1,6 @@
 // 介面離線可開；資料走網路優先；加密音檔由頁面自己存在 pc-audio-v1（不經過這裡的快取）
 // 新：/sealed/… 是「解密代理」——播放器照常發 Range 請求，這裡只抓需要的幾塊 PCA2 加密區塊、逐塊解密串流回去（邊下載邊播）
-const C='pc2-v10', SHELL=['./','index.html','toeic.js','icon180.png','icon512.png'];
+const C='pc2-v11', SHELL=['./','index.html','toeic.js','icon180.png','icon512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!=='pc-audio-v1').map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);

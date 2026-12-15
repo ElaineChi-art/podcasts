@@ -1,4 +1,4 @@
-/* 多益文法考點：正在念的句子上，用紅筆標出新制多益 Part 5/6 常考的文法，點開看規則、用原句作答。
+/* 多益文法考點：正在念的句子上，用紅筆標出新制多益 Part 5/6 常考的文法，句子下方直接寫規則口訣，點開看完整規則。
    資料在每句的 t 欄位（雲端用 spaCy 句法分析產生，_gen/toeic.py）：[起點, 長度, 代碼, 選項, 正解]。 */
 (function () {
   const TP = {
@@ -25,8 +25,8 @@
   const css = `
   .ln .en .tqw{text-decoration:underline wavy rgba(255,99,99,.95);text-decoration-thickness:1.6px;text-underline-offset:5px}
   .ln .en sup.tqn{font:700 12px/1 -apple-system,system-ui,sans-serif;color:#ff6b6b;margin-left:1px;vertical-align:super;cursor:pointer}
-  .ln .tqrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-  .ln .tqrow button{font:400 14px/1.1 "LXGW WenKai TC","Kaiti TC","STKaiti",serif;color:#ff8a80;border:1.3px solid rgba(255,138,128,.75);border-radius:14px 16px 13px 15px;padding:5px 10px 4px;background:rgba(255,107,107,.08)}
+  .ln .tqrow{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:8px 0 2px}
+  .ln .tqrow button{font:400 14px/1.1 "LXGW WenKai TC","Kaiti TC","STKaiti",serif;color:#ff8a80;border:1.3px solid rgba(255,138,128,.75);border-radius:14px 16px 13px 15px;padding:5px 10px 4px;background:rgba(255,107,107,.08);text-align:left;line-height:1.35}
   .ln .tqrow button b{font-family:-apple-system,system-ui,sans-serif;font-size:12px;margin-right:3px}
   #np.m-zh .ln .tqrow,#np.m-none .ln .tqrow{display:none}
   #tqc{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;background:rgba(0,0,0,.45)}
@@ -61,11 +61,11 @@
   const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* 卡片：規則＋這句＋原句出題 */
-  function card(s, p, { quizOnly = false, next = null, src = '' } = {}) {
+  function card(s, p, { quizOnly = false, next = null, src = '', noQuiz = false } = {}) {
     const [a, ln, code, op, ans] = p; const T = TP[code]; if (!T) return;
     const en = s.en, hi = `${E(en.slice(0, a))}<mark>${E(en.slice(a, a + ln))}</mark>${E(en.slice(a + ln))}`;
     const blank = `${E(en.slice(0, a))}<span class="blk">＿＿＿</span>${E(en.slice(a + ln))}`;
-    const q = op && op.length === 4;
+    const q = !noQuiz && op && op.length === 4;
     const cd = box.querySelector('.cd');
     const ruleHTML = `<div class="rl">${E(T.r)}</div><div class="trap"><b>多益怎麼考</b>　${E(T.t)}</div><div class="kk">口訣：${E(T.k)}</div>`;
     cd.innerHTML = `<div class="tg">多益文法考點${src ? '・' + E(src) : ''}</div><h3>${E(T.n)}</h3>
@@ -87,8 +87,8 @@
 
   /* 播放中：裝飾正在念的那一句 */
   function deco(el, i) {
-    document.querySelectorAll('#npLy .tqrow').forEach(x => { if (x.parentNode !== el) x.remove() });
-    const s = P.tr && P.tr.segs[i]; const pts = s && s.t; const old = el.querySelector('.tqrow'); if (old) old.remove();
+    document.querySelectorAll('#npLy .tqrow').forEach(x => { if (!el.contains(x)) x.remove() });
+    const s = P.tr && P.tr.segs[i]; const pts = s && s.t; el.querySelectorAll('.tqrow').forEach(x => x.remove());
     if (!pts || !pts.length) return;
     const ws = s.en.split(' '); let pos = 0; const R = ws.map(x => { const r = [pos, pos + x.length]; pos += x.length + 1; return r });
     const spans = [...el.querySelectorAll('.en span.w')]; if (spans.length !== ws.length) return;
@@ -98,10 +98,18 @@
       const last = spans[js[js.length - 1]]; const sup = document.createElement('sup'); sup.className = 'tqn'; sup.textContent = CIRC[k] || '•'; sup.dataset.tq = k;
       last.after(sup);
     });
-    const row = document.createElement('div'); row.className = 'tqrow';
-    row.innerHTML = pts.map((p, k) => TP[p[2]] ? `<button data-tq="${k}"><b>${CIRC[k] || '•'}</b>${E(TP[p[2]].n)}${p[3] ? '・考考你' : ''}</button>` : '').join('');
-    el.querySelector('.en').after(row);
-    el.querySelectorAll('[data-tq]').forEach(b => b.onclick = ev => { ev.stopPropagation(); wasPlaying = !au.paused; if (wasPlaying) au.pause(); card(s, pts[+b.dataset.tq]) });
+    /* 規則口訣直接寫在「那一小段字幕」正下方（長句分段時不會跑到畫面外） */
+    const groups = new Map();
+    pts.forEach((p, k) => { if (!TP[p[2]]) return; const sup = el.querySelector(`sup.tqn[data-tq="${k}"]`); if (!sup) return;
+      let n = sup.closest('.lb') || sup; while (n.nextSibling && !(n.nextSibling.classList && n.nextSibling.classList.contains('cz'))) n = n.nextSibling;
+      const anchor = n.nextSibling || null; const key = anchor || el.querySelector('.en');
+      if (!groups.has(key)) groups.set(key, { anchor, ks: [] }); groups.get(key).ks.push(k); });
+    groups.forEach(({ anchor, ks }) => {
+      const row = document.createElement('div'); row.className = 'tqrow';
+      row.innerHTML = ks.map(k => `<button data-tq="${k}"><b>${CIRC[k] || '•'}</b>${E(TP[pts[k][2]].n)}｜${E(TP[pts[k][2]].k)}</button>`).join('');
+      if (anchor) anchor.after(row); else el.querySelector('.en').after(row);
+    });
+    el.querySelectorAll('[data-tq]').forEach(b => b.onclick = ev => { ev.stopPropagation(); wasPlaying = !au.paused; if (wasPlaying) au.pause(); card(s, pts[+b.dataset.tq], { noQuiz: true }) });
   }
 
   /* 資料庫：考點收集冊＋用聽過的原句練習 */
@@ -113,7 +121,7 @@
   }
   async function build(b) {
     const S = stat();
-    b.innerHTML = `<div class="lt">多益文法</div><p class="sub pad" style="margin:0 0 8px">播放時，正在念的句子會用紅色波浪線標出新制多益 Part 5／6 常考的文法，點紅色標籤看規則、直接用那句原文作答。這裡統計你的答題，並用聽過的句子出題練習。</p>
+    b.innerHTML = `<div class="lt">多益文法</div><p class="sub pad" style="margin:0 0 8px">播放時，正在念的句子會用紅色波浪線標出新制多益 Part 5／6 常考的文法，句子下方直接寫出規則口訣，點一下看完整規則和多益常見陷阱。這裡統計你的答題，並用聽過的句子出題練習。</p>
       <div class="cbtns" style="margin:4px 20px 12px"><button class="btn pri" id="tqgo">用聽過的句子練 10 題</button></div>
       <div class="sec"><h2>考點收集冊</h2><span class="sub">答對率</span></div><div style="margin:0 20px">${Object.entries(TP).map(([k, T]) => { const x = S[k] || { n: 0, ok: 0, seen: 0 }; const r = x.n ? Math.round(x.ok / x.n * 100) : 0;
         return `<div class="tqbar" data-k="${k}"><b>${E(T.n)}</b><span class="bb"><i style="width:${r}%;background:${x.n ? (r >= 80 ? '#22a55a' : r >= 50 ? '#e8890c' : '#e5484d') : 'transparent'}"></i></span><small>${x.n ? r + '%・' + x.n + '題' : x.seen ? '看過 ' + x.seen : '未遇到'}</small></div>` }).join('')}</div>` + (typeof foot === 'function' ? foot() : '');
