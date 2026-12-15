@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 07:59 UTC",
+ "updated": "2026-12-15 15:05 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -124,6 +124,27 @@
   }
  ],
  "episodes": [
+  {
+   "eid": "85129e94b1",
+   "show": "scaling",
+   "guid": "6b20a856c2e591e20668fdcd",
+   "title": "Live at Johns Hopkins with Ben Buchanan and Dean Ball",
+   "title_zh": "本·布坎南 (Ben Buchanan) 和迪安·鮑爾 (Dean Ball) 在約翰·霍普金斯大學現場直播",
+   "date": "2026-12-15",
+   "total": 4567.3,
+   "cut": false,
+   "n": 790,
+   "nv": 18,
+   "size": 18931775,
+   "req": false,
+   "made": "2026-12-15 15:05 UTC",
+   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
+   "local": true,
+   "arch": [
+    "a57701435efa85c2e9dea748f34db963ae61ff91",
+    2
+   ]
+  },
   {
    "eid": "052c72e852",
    "show": "f05ca35f1",
