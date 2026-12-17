@@ -1,1 +1,17 @@
-[]
+[
+ {
+  "sid": "ltw",
+  "eid": "6c40f870ed",
+  "guid": "996dc202-3415-41b4-812a-cb5cd63e903b",
+  "feed": "https://rss.libsyn.com/shows/259733/destinations/1970093.xml",
+  "title": "12/11/2026: Study estimates 2% of federal opinions written by AI, AI regulation in Canada, and more",
+  "date": "2026-12-16",
+  "dur": 3689,
+  "req": false,
+  "status": "making",
+  "at": 1797470644,
+  "tries": 0,
+  "err": "",
+  "start": 1797470646
+ }
+]
