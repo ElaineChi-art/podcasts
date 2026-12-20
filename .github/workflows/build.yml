@@ -57,7 +57,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.jobs != '[]' && needs.plan.outputs.jobs != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30   # 一段通常 2–5 分鐘；卡住就放棄這段，不拖住整批發布
     strategy:
       fail-fast: false
       max-parallel: 20
