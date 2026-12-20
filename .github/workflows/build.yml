@@ -102,7 +102,7 @@ jobs:
         with:
           path: ~/.cache/pip
           key: pip-gram-trf-v1
-      - run: pip install --quiet wordfreq lemminflect opencc-python-reimplemented "spacy>=3.8,<3.9" torch --extra-index-url https://download.pytorch.org/whl/cpu && python -m spacy download en_core_web_trf -q && python -m spacy download en_core_web_sm -q
+      - run: pip install --quiet wordfreq lemminflect opencc-python-reimplemented "spacy>=3.8,<3.9" "torch>=2.4,<2.9" --extra-index-url https://download.pytorch.org/whl/cpu && python -m spacy download en_core_web_trf -q && python -m spacy download en_core_web_sm -q
       - uses: actions/download-artifact@v4
         with: { path: _art, pattern: "ep-*" }
       - env:
