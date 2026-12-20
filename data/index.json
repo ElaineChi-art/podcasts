@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 09:12 UTC",
+ "updated": "2026-12-20 19:11 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -124,6 +124,69 @@
   }
  ],
  "episodes": [
+  {
+   "eid": "696414700e",
+   "show": "hardfork",
+   "guid": "4097caca-31ef-4059-aad8-87b69730e2de",
+   "title": "2026: The Most Surprising Year Ever in Tech",
+   "title_zh": "2026 年：科技領域有史以來最令人驚訝的一年",
+   "date": "2026-12-18",
+   "total": 4176.2,
+   "cut": false,
+   "n": 790,
+   "nv": 18,
+   "size": 17417274,
+   "req": false,
+   "made": "2026-12-20 19:10 UTC",
+   "art": "",
+   "local": true,
+   "arch": [
+    "bf379ae16c096a13fde13aec766396741ebd27d5",
+    2
+   ]
+  },
+  {
+   "eid": "f2ffe5975d",
+   "show": "ipf",
+   "guid": "https://www.ipfridays.com/?p=1538",
+   "title": "AI in Patent Litigation: What Litigators and Funders See Right Now – Interview With Patent Litigators Phil Goter and Brad Micsky – Holiday Season Episode 182 – IP Fridays Podcast",
+   "title_zh": "專利訴訟中的人工智慧：訴訟律師和資助者現在所看到的 – 專訪專利訴訟律師 Phil Goter 和 Brad Micsky – 假期季節第 182 集 – IP Fridays Podcast",
+   "date": "2026-12-18",
+   "total": 1554.7,
+   "cut": false,
+   "n": 179,
+   "nv": 18,
+   "size": 6468797,
+   "req": false,
+   "made": "2026-12-20 19:10 UTC",
+   "art": "",
+   "local": true,
+   "arch": [
+    "bf379ae16c096a13fde13aec766396741ebd27d5",
+    1
+   ]
+  },
+  {
+   "eid": "6c40f870ed",
+   "show": "ltw",
+   "guid": "996dc202-3415-41b4-812a-cb5cd63e903b",
+   "title": "12/11/2026: Study estimates 2% of federal opinions written by AI, AI regulation in Canada, and more",
+   "title_zh": "2026 年 12 月 11 日：研究估計 2% 的聯邦意見由人工智慧、加拿大人工智慧監管等撰寫",
+   "date": "2026-12-16",
+   "total": 3688.2,
+   "cut": false,
+   "n": 654,
+   "nv": 18,
+   "size": 15271444,
+   "req": false,
+   "made": "2026-12-20 19:11 UTC",
+   "art": "",
+   "local": true,
+   "arch": [
+    "bf379ae16c096a13fde13aec766396741ebd27d5",
+    1
+   ]
+  },
   {
    "eid": "85129e94b1",
    "show": "scaling",
