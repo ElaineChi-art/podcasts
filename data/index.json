@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 00:14 UTC",
+ "updated": "2026-12-23 00:42 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -124,6 +124,27 @@
   }
  ],
  "episodes": [
+  {
+   "eid": "f33b125953",
+   "show": "scaling",
+   "guid": "6b29edaa61fd82b086000a3a",
+   "title": "Tenn. AG Jonathan Skrmetti on the Role of AGs in Governing AI",
+   "title_zh": "Tenn. AG Jonathan Skrmetti 談 AG 在人工智慧治理中的作用",
+   "date": "2026-12-22",
+   "total": 3201.8,
+   "cut": false,
+   "n": 468,
+   "nv": 0,
+   "size": 13279392,
+   "req": false,
+   "made": "2026-12-23 00:42 UTC",
+   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
+   "local": true,
+   "arch": [
+    "ec6c7fb85f0290f7d5660090e777ebde20d62843",
+    1
+   ]
+  },
   {
    "eid": "696414700e",
    "show": "hardfork",
