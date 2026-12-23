@@ -8,10 +8,10 @@
   "date": "2026-12-22",
   "dur": 3201,
   "req": false,
-  "status": "making",
+  "status": "failed",
   "at": 1797977573,
-  "tries": 0,
-  "err": "",
+  "tries": 1,
+  "err": "雲端處理失敗",
   "start": 1797977577
  }
 ]
