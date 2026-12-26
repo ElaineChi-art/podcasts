@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 00:14 UTC",
+ "updated": "2026-12-26 23:47 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -124,6 +124,27 @@
   }
  ],
  "episodes": [
+  {
+   "eid": "6cfbc17c39",
+   "show": "hardfork",
+   "guid": "14968483-5ab5-48a9-b429-0f820180fdb4",
+   "title": "A Spoiler-Filled Guide to ‘You Can See Everything’ [Re-Air]",
+   "title_zh": "充滿劇透的“你可以看到一切”指南 [重播]",
+   "date": "2026-12-26",
+   "total": 3314.4,
+   "cut": false,
+   "n": 570,
+   "nv": 0,
+   "size": 13814818,
+   "req": false,
+   "made": "2026-12-26 23:47 UTC",
+   "art": "",
+   "local": true,
+   "arch": [
+    "4c9ed78bbc2e022f2146efffbc592eb99e04e2d3",
+    1
+   ]
+  },
   {
    "eid": "f33b125953",
    "show": "scaling",
