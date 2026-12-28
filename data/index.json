@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 11:42 UTC",
+ "updated": "2026-12-28 12:22 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -158,6 +158,27 @@
  ],
  "episodes": [
   {
+   "eid": "4cfc2c2098",
+   "show": "fc9fdce2d",
+   "guid": "b05636f2-884a-4382-a25f-b52a015146f8",
+   "title": "Why We're Still Learning From Perry Mehrling (1959-2026)",
+   "title_zh": "為什麼我們仍在向 Perry Mehrling 學習（1959-2026）",
+   "date": "2026-12-28",
+   "total": 4839.5,
+   "cut": false,
+   "n": 873,
+   "nv": 18,
+   "size": 20128276,
+   "req": false,
+   "made": "2026-12-28 12:21 UTC",
+   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
+   "local": true,
+   "arch": [
+    "e28e24c28e404b1ba8d121d416f2014ce8a11407",
+    2
+   ]
+  },
+  {
    "eid": "6956a3118b",
    "show": "semianalysis",
    "guid": "0b7cde68-1ffd-4bec-bfe2-1acb40446427",
@@ -238,6 +259,27 @@
    "local": true,
    "arch": [
     "2e7043a496a7c24c37f18f34aadc7cd32909b7af",
+    1
+   ]
+  },
+  {
+   "eid": "1c8f5b5951",
+   "show": "fc9fdce2d",
+   "guid": "24bffb37-1230-4bf7-b34b-b529013285e3",
+   "title": "How Pablo Torre Transformed Sports Media",
+   "title_zh": "巴勃羅·託雷如何改變體育媒體",
+   "date": "2026-12-24",
+   "total": 2115.6,
+   "cut": false,
+   "n": 361,
+   "nv": 18,
+   "size": 8767526,
+   "req": false,
+   "made": "2026-12-28 12:20 UTC",
+   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
+   "local": true,
+   "arch": [
+    "e28e24c28e404b1ba8d121d416f2014ce8a11407",
     1
    ]
   },
