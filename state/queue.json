@@ -8,11 +8,11 @@
   "date": "2026-12-28",
   "dur": 4203,
   "req": false,
-  "status": "failed",
+  "status": "making",
   "at": 1798455982,
   "tries": 1,
   "err": "分段處理有 1/6 段失敗",
-  "start": 1798455983
+  "start": 1798459987
  },
  {
   "sid": "fc9fdce2d",
@@ -23,10 +23,10 @@
   "date": "2026-12-24",
   "dur": 1749,
   "req": false,
-  "status": "failed",
+  "status": "making",
   "at": 1798455982,
   "tries": 1,
   "err": "分段處理有 1/3 段失敗",
-  "start": 1798455983
+  "start": 1798459987
  }
 ]
