@@ -54,7 +54,7 @@
   "zh": "法律科技週報",
   "feed": "https://rss.libsyn.com/shows/259733/destinations/1970093.xml",
   "apple": "1505615678",
-  "sub": true,
+  "sub": false,
   "df": true,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/b8/63/67/b86367ab-c040-1578-19f2-5eb2e57f549c/mza_3790941445148291757.png/600x600bb.jpg",
   "at": 1797093104
@@ -87,10 +87,10 @@
   "sid": "fc9fdce2d",
   "name": "Odd Lots",
   "by": "Bloomberg",
-  "zh": "",
+  "zh": "總經、供應鏈與資本市場",
   "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
   "apple": "",
-  "sub": false,
+  "sub": true,
   "df": false,
   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
   "at": 1797096630
@@ -102,7 +102,7 @@
   "zh": "",
   "feed": "https://feeds.megaphone.fm/PFC4377488303",
   "apple": "",
-  "sub": true,
+  "sub": false,
   "df": false,
   "art": "https://megaphone.imgix.net/podcasts/c6f4b0f8-ac38-11eb-a692-7fc08d8b6132/image/Legaltech_lawpodcast__2_-min.jpeg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
   "at": 1797270980
@@ -130,5 +130,41 @@
   "df": false,
   "art": "https://media.npr.org/assets/img/2024/03/25/the-indicator_2024_sq-121249a297878ab2327b321c997ab870300ec659.jpg?s=1400&c=66&f=jpg",
   "at": 1797272333
+ },
+ {
+  "sid": "semianalysis",
+  "name": "SemiAnalysis Weekly",
+  "by": "Jordan Nanos, Doug O'Laughlin",
+  "zh": "半導體與 HBM 分析",
+  "feed": "https://anchor.fm/s/10fbee758/podcast/rss",
+  "apple": "1877544643",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/7e/ec/ba/7eecbaee-76d4-bb26-63ca-c0a670096a00/mza_13367512261452304576.jpg/600x600bb.jpg",
+  "at": 1798455956
+ },
+ {
+  "sid": "mascience",
+  "name": "M&A Science",
+  "by": "Kison Patel",
+  "zh": "企業發展與併購實務",
+  "feed": "https://rss.libsyn.com/shows/88604/destinations/435438.xml",
+  "apple": "1203521153",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/dc/5e/9f/dc5e9f60-1a86-6e8d-bbd4-99db54ef910a/mza_1914754774832833781.png/600x600bb.jpg",
+  "at": 1798455956
+ },
+ {
+  "sid": "acquired",
+  "name": "Acquired",
+  "by": "Ben Gilbert and David Rosenthal",
+  "zh": "科技巨頭策略與併購",
+  "feed": "https://feeds.transistor.fm/acquired",
+  "apple": "1050462261",
+  "sub": true,
+  "df": true,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts211/v4/a8/e1/de/a8e1deff-9f88-4e55-a541-b0dc793c0cdc/mza_11539673419613154037.jpg/600x600bb.jpg",
+  "at": 1798455956
  }
 ]
