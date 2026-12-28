@@ -72,7 +72,12 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-small-en
-      - run: pip install --quiet faster-whisper wordfreq imageio-ffmpeg opencc-python-reimplemented cryptography "spacy>=3.8,<3.9" && python -m spacy download en_core_web_sm -q
+      - run: |
+          for i in 1 2 3; do
+            pip install --quiet --retries 5 --timeout 60 faster-whisper wordfreq imageio-ffmpeg opencc-python-reimplemented cryptography "spacy>=3.8,<3.9" && python -m spacy download en_core_web_sm -q && break
+            [ "$i" -eq 3 ] && exit 1
+            echo "spacy/pip 暫時失敗，第 $i 次重試..." && sleep $((i*15))
+          done
       - env:
           PODCAST_KEY: ${{ secrets.PODCAST_KEY }}
           GRAM_MODEL: en_core_web_sm
@@ -102,7 +107,12 @@ jobs:
         with:
           path: ~/.cache/pip
           key: pip-gram-trf-v1
-      - run: pip install --quiet wordfreq lemminflect opencc-python-reimplemented "spacy>=3.8,<3.9" "torch>=2.4,<2.9" --extra-index-url https://download.pytorch.org/whl/cpu && python -m spacy download en_core_web_trf -q && python -m spacy download en_core_web_sm -q
+      - run: |
+          for i in 1 2 3; do
+            pip install --quiet --retries 5 --timeout 60 wordfreq lemminflect opencc-python-reimplemented "spacy>=3.8,<3.9" "torch>=2.4,<2.9" --extra-index-url https://download.pytorch.org/whl/cpu && python -m spacy download en_core_web_trf -q && python -m spacy download en_core_web_sm -q && break
+            [ "$i" -eq 3 ] && exit 1
+            echo "spacy/pip 暫時失敗，第 $i 次重試..." && sleep $((i*15))
+          done
       - uses: actions/download-artifact@v4
         with: { path: _art, pattern: "ep-*" }
       - env:
