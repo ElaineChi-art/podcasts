@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 10:00 UTC",
+ "updated": "2026-12-29 23:24 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -157,6 +157,27 @@
   }
  ],
  "episodes": [
+  {
+   "eid": "8d92b4fd85",
+   "show": "scaling",
+   "guid": "6b2ae62a83f1f99f6428363a",
+   "title": "Rebecca Bauer-Kahan, California Assemblymember, on the AI Legislative Docket",
+   "title_zh": "加州議員麗貝卡·鮑爾·卡漢 (Rebecca Bauer-Kahan) 談人工智慧立法案卷",
+   "date": "2026-12-29",
+   "total": 2974.0,
+   "cut": false,
+   "n": 517,
+   "nv": 18,
+   "size": 12328218,
+   "req": false,
+   "made": "2026-12-29 23:23 UTC",
+   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
+   "local": true,
+   "arch": [
+    "e052158d04870251d708b618baa1fcb9a0954104",
+    1
+   ]
+  },
   {
    "eid": "4cfc2c2098",
    "show": "fc9fdce2d",
@@ -620,27 +641,6 @@
    ]
   },
   {
-   "eid": "6bb3fa207e",
-   "show": "scaling",
-   "guid": "6b0d9a62ac85fa8cb3be6ed3",
-   "title": "Covering AI: How Journalists Contribute to Accountability with Rocket Drew and Jared Perlo",
-   "title_zh": "報導人工智慧：記者如何與 Rocket Drew 和 Jared Perlo 一起為問責做出貢獻",
-   "date": "2026-12-01",
-   "total": 2926.5,
-   "cut": false,
-   "n": 497,
-   "nv": 18,
-   "size": 18294177,
-   "req": false,
-   "made": "2026-12-12 16:42 UTC",
-   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
-   "local": true,
-   "arch": [
-    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
-    2
-   ]
-  },
-  {
    "eid": "82e1adb533",
    "show": "lawnext",
    "guid": "c1f6844c-2e1d-44bd-aab0-b31e9b44419f",
@@ -659,6 +659,27 @@
    "arch": [
     "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
     1
+   ]
+  },
+  {
+   "eid": "6bb3fa207e",
+   "show": "scaling",
+   "guid": "6b0d9a62ac85fa8cb3be6ed3",
+   "title": "Covering AI: How Journalists Contribute to Accountability with Rocket Drew and Jared Perlo",
+   "title_zh": "報導人工智慧：記者如何與 Rocket Drew 和 Jared Perlo 一起為問責做出貢獻",
+   "date": "2026-12-01",
+   "total": 2926.5,
+   "cut": false,
+   "n": 497,
+   "nv": 18,
+   "size": 18294177,
+   "req": false,
+   "made": "2026-12-12 16:42 UTC",
+   "art": "https://assets.pippa.io/shows/61e878a1419a9b0013b27134/1751056469851-7ca89c10-0303-4832-afd6-41fa8890ede7.jpeg",
+   "local": false,
+   "arch": [
+    "d4a6e4c22078b3d3a97614dc4e68b4b89a674e1c",
+    2
    ]
   },
   {
