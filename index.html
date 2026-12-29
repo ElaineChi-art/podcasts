@@ -586,7 +586,6 @@ function buildHome(b){
   const pendLocal=Object.entries(LS.get('req',{})).filter(([k,t])=>Date.now()-t<6*3600e3&&!EPS.get(k)?.ready&&!QUEUE.some(q=>q.sid+'/'+q.eid===k));
   const due=LS.get('stars',[]).filter(x=>(x.due||0)<=Date.now()).length;
   let h=`<div class="lt">首頁</div>`;
-  if(!KEY)h+=keyNote();
   if(hist.length)h+=`<div class="sec"><h2>繼續收聽</h2></div><div class="rail">${hist.map(e=>{const p=LS.get('pos',{})[e.sid+'/'+e.eid]||0;return `<button class="cont" data-ep="${esc(e.sid+'/'+e.eid)}"><img src="${esc(artOf(e))}" alt=""><div class="ct"><small>${esc(showName(e.sid))}</small><b>${esc(e.title)}</b><small style="margin-top:4px">剩 ${mins((e.dur||0)-p)}${e.ready?' · 有字幕':''}</small><div class="pbar"><i style="width:${e.dur?Math.min(100,p/e.dur*100):0}%"></i></div></div></button>`}).join('')}</div>`;
   if(making.length||pendLocal.length)h+=`<div class="sec"><h2>字幕製作中</h2><span class="sub">${making.length+pendLocal.length} 集</span></div><div class="list">${[...making.map(q=>{const k=q.sid+'/'+q.eid;if(!EPS.get(k))EPS.set(k,{sid:q.sid,eid:q.eid,guid:q.guid,title:q.title,date:q.date,dur:q.dur});return EPS.get(k)}),...pendLocal.map(([k])=>EPS.get(k)).filter(Boolean)].slice(0,6).map(e=>epRow(e)).join('')}</div>`;
   if(due)h+=`<div class="note" style="display:flex;align-items:center;gap:12px" data-go="review"><span style="color:var(--acc)">${ICON.cards}</span><div style="flex:1"><b>今天有 ${due} 句要複習</b><br>收藏的句子會隔 1、3、7、14 天再出現</div>${ICON.chev}</div>`;
@@ -824,8 +823,9 @@ async function play(e,{seg=null,rep=false}={}){
   fillNP();renderLyrics();
   const start=seg!=null?null:(LS.get('pos',{})[e.sid+'/'+e.eid]||0);
   if(e.ready){
-    if(!KEY){stat(`這集有字幕，但這台裝置還沒安裝鑰匙，所以打不開對齊音檔。<br><button onclick="switchTab('library');GO.device();closeNP()">去安裝鑰匙</button>　或　<button id="npOrig">先播原始音檔（字幕可能對不上）</button>`);
-      const o=$('#npOrig');if(o)o.onclick=()=>playStream(e,start,id);transcript(e.sid,e.eid).then(tr=>{if(id!==P.loadId)return;P.tr=tr;renderLyrics()}).catch(()=>{});return}
+    if(!KEY){stat(`<span style="font-size:12.5px;opacity:.8">播放節目原始音檔；字幕時間可能差幾秒，點句子可以跳過去</span>`);
+      (async()=>{try{const tr=await transcript(e.sid,e.eid);if(id!==P.loadId)return;P.tr=tr;e.audio=e.audio||tr.audio;renderLyrics();setTab(LS.get('npTab','ly'))}catch(x){}
+        if(id===P.loadId)playStream(e,start,id)})();return}
     stat(`<span class="spin" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span>　正在載入對齊音檔…<div class="lbar"><i id="npLb"></i></div><div style="margin-top:6px;font-size:12.5px;opacity:.8">字幕先看得到；網路慢等不及可以 <button id="npOrig0" style="text-decoration:underline">先播原始音檔</button>（時間可能差幾秒）</div>`);
     {const o=$('#npOrig0');if(o)o.onclick=async()=>{const my=++P.loadId;stat('');
       try{const tr=await transcript(e.sid,e.eid);if(my!==P.loadId)return;P.tr=tr;e.audio=e.audio||tr.audio;renderLyrics();setTab(LS.get('npTab','ly'))}catch(x){}
