@@ -1,17 +1,1 @@
-[
- {
-  "sid": "mascience",
-  "eid": "569c6de091",
-  "guid": "6e55f5de-1ef4-41b8-9b30-cf1624e873a3",
-  "feed": "https://rss.libsyn.com/shows/88604/destinations/435438.xml",
-  "title": "How Jeff Ransdell Raised $600M and Opened Private Tech Deals Through Employee Stock Options",
-  "date": "2026-12-30",
-  "dur": 3630,
-  "req": false,
-  "status": "making",
-  "at": 1798668780,
-  "tries": 1,
-  "err": "分段處理有 1/6 段失敗",
-  "start": 1798671169
- }
-]
+[]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 22:46 UTC",
+ "updated": "2026-12-30 23:03 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -176,6 +176,27 @@
    "arch": [
     "54aa9d3fa52ca2c36e5638edc28ab2168d68258f",
     1
+   ]
+  },
+  {
+   "eid": "569c6de091",
+   "show": "mascience",
+   "guid": "6e55f5de-1ef4-41b8-9b30-cf1624e873a3",
+   "title": "How Jeff Ransdell Raised $600M and Opened Private Tech Deals Through Employee Stock Options",
+   "title_zh": "Jeff Ransdell 如何透過員工股票選擇權籌集 6 億美元並開啟私人科技交易",
+   "date": "2026-12-30",
+   "total": 3635.3,
+   "cut": false,
+   "n": 859,
+   "nv": 16,
+   "size": 16355374,
+   "req": false,
+   "made": "2026-12-30 23:02 UTC",
+   "art": "https://static.libsyn.com/p/assets/9/7/f/6/97f64013f9ac4a73e55e3c100dce7605/Jeff_Ransdell_square.png",
+   "local": true,
+   "arch": [
+    "1109855c2000a2bb319a15b22a5ae1ca8e755a5e",
+    2
    ]
   },
   {
