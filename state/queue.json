@@ -8,10 +8,10 @@
   "date": "2026-12-30",
   "dur": 3630,
   "req": false,
-  "status": "failed",
+  "status": "making",
   "at": 1798668780,
   "tries": 1,
   "err": "分段處理有 1/6 段失敗",
-  "start": 1798668781
+  "start": 1798671169
  }
 ]
