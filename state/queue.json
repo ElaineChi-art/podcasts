@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "sid": "semianalysis",
+  "eid": "a0a100b4f6",
+  "guid": "76ebbf24-f15e-4657-96b1-9741237252b6",
+  "feed": "https://anchor.fm/s/10fbee758/podcast/rss",
+  "title": "2027 Outlook - Anthropic Hit $2 Trillion. Can It Double? (Year-End Special: Models, Money, Memory) | Andrew Megalaa, Joey Brookhart, Sagar Kumathe, Jordan Nanos",
+  "date": "2026-12-30",
+  "dur": 2641,
+  "req": false,
+  "status": "making",
+  "at": 1798668780,
+  "tries": 0,
+  "err": "",
+  "start": 1798668781
+ },
+ {
+  "sid": "mascience",
+  "eid": "569c6de091",
+  "guid": "6e55f5de-1ef4-41b8-9b30-cf1624e873a3",
+  "feed": "https://rss.libsyn.com/shows/88604/destinations/435438.xml",
+  "title": "How Jeff Ransdell Raised $600M and Opened Private Tech Deals Through Employee Stock Options",
+  "date": "2026-12-30",
+  "dur": 3630,
+  "req": false,
+  "status": "making",
+  "at": 1798668780,
+  "tries": 0,
+  "err": "",
+  "start": 1798668781
+ }
+]
