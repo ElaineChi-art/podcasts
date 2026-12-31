@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 01:01 UTC",
+ "updated": "2026-12-31 21:24 UTC",
  "shows": [
   {
    "sid": "hardfork",
@@ -157,6 +157,27 @@
   }
  ],
  "episodes": [
+  {
+   "eid": "0599d1a64f",
+   "show": "fc9fdce2d",
+   "guid": "446b88aa-c7ac-4a51-bb59-b530012d3d76",
+   "title": "What Legendary Fed Watcher Lou Crandall Learned in His 44-Year Career",
+   "title_zh": "傳奇聯準會觀察員 Lou Crandall 在 44 年的職業生涯中學到了什麼",
+   "date": "2026-12-31",
+   "total": 4706.6,
+   "cut": false,
+   "n": 836,
+   "nv": 18,
+   "size": 19530882,
+   "req": false,
+   "made": "2026-12-31 21:23 UTC",
+   "art": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large",
+   "local": true,
+   "arch": [
+    "88e0fa94228b796bf5e72898ff1d40a8376c4d20",
+    2
+   ]
+  },
   {
    "eid": "a0a100b4f6",
    "show": "semianalysis",
