@@ -8,9 +8,9 @@
   "date": "2027-01-01",
   "dur": 3355,
   "req": false,
-  "status": "making",
+  "status": "failed",
   "at": 1798841566,
-  "tries": 1,
+  "tries": 2,
   "err": "open() got an unexpected keyword argument 'metadata_errors'",
   "start": 1798845164
  },
@@ -23,9 +23,9 @@
   "date": "2027-01-01",
   "dur": 2780,
   "req": false,
-  "status": "making",
+  "status": "failed",
   "at": 1798841571,
-  "tries": 1,
+  "tries": 2,
   "err": "open() got an unexpected keyword argument 'metadata_errors'",
   "start": 1798845164
  }
