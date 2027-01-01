@@ -8,11 +8,11 @@
   "date": "2027-01-01",
   "dur": 3355,
   "req": false,
-  "status": "failed",
+  "status": "making",
   "at": 1798841566,
   "tries": 1,
   "err": "open() got an unexpected keyword argument 'metadata_errors'",
-  "start": 1798841572
+  "start": 1798845164
  },
  {
   "sid": "fc9fdce2d",
@@ -23,10 +23,10 @@
   "date": "2027-01-01",
   "dur": 2780,
   "req": false,
-  "status": "failed",
+  "status": "making",
   "at": 1798841571,
   "tries": 1,
   "err": "open() got an unexpected keyword argument 'metadata_errors'",
-  "start": 1798841572
+  "start": 1798845164
  }
 ]
